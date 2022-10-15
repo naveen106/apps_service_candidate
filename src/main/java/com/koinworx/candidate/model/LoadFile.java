@@ -1,0 +1,19 @@
+package com.koinworx.candidate.model;
+
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Document(collection = "files")
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class LoadFile {
+
+	private String filename;
+	private String fileType;
+	private String fileSize;
+	private byte[] file;
+}
