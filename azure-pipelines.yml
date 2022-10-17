@@ -1,0 +1,61 @@
+# Maven
+# Build your Java project and run tests with Apache Maven.
+# Add steps that analyze code, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/java
+
+trigger:
+- feature/candidate
+
+variables:
+  source: '.'
+  targetArtifact: '$(source)/target'
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- task: Maven@3
+  inputs:
+    mavenPomFile: 'pom.xml'
+    mavenOptions: '-Xmx3072m'
+    javaHomeOption: 'JDKVersion'
+    jdkVersionOption: '1.8'
+    jdkArchitectureOption: 'x64'
+    publishJUnitResults: true
+    testResultsFiles: '**/surefire-reports/TEST-*.xml'
+    goals: 'package'
+
+- task: CopyFiles@2
+  inputs:
+    SourceFolder: '$(targetArtifact)'
+    Contents: '**.jar'
+    TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+    ArtifactName: 'drop'
+    publishLocation: 'Container'
+
+- task: Docker@2
+  inputs:
+    containerRegistry: 'koinworx_dockerhub_connection'
+    command: 'login'
+
+- task: Docker@2
+  inputs:
+    containerRegistry: 'koinworx_dockerhub_connection'
+    repository: 'suryavanshikoinworx/apps_front_repo'
+    command: 'buildAndPush'
+    Dockerfile: '**/Dockerfile'
+    tags: 'candidate-$(Build.BuildId)'
+
+- task: AzureRmWebAppDeployment@4
+  inputs:
+    ConnectionType: 'AzureRM'
+    azureSubscription: 'Pay-As-You-Go (786d466d-1ee0-43d9-b3b4-86aa20e170d4)'
+    appType: 'webAppContainer'
+    WebAppName: 'koinworx-app-candidate-dev'
+    DockerNamespace: 'suryavanshikoinworx'
+    DockerRepository: 'apps_front_repo'
+    DockerImageTag: 'candidate-$(Build.BuildId)'
