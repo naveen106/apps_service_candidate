@@ -34,10 +34,8 @@ public class CandidateController {
 		
 		ObjectMapper mapper = new ObjectMapper();
 		Candidate candidateEntity = mapper.readValue(candidate, Candidate.class);
-
-		ResponseEntity<?> responseEntity = new ResponseEntity<>(fileService.addFile(file), HttpStatus.OK);
-
-		candidateEntity.setFileId(responseEntity.toString());
+		String fileId = fileService.addFile(file);
+		candidateEntity.setFileId(fileId);
 		return candidateService.saveCandidate(candidateEntity);
 	}
 	
