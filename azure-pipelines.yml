@@ -6,6 +6,10 @@
 trigger:
 - feature/candidate
 
+variables:
+  source: '.'
+  targetArtifact: '$(source)/target'
+
 pool:
   vmImage: ubuntu-latest
 
