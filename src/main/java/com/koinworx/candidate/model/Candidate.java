@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 public class Candidate {
 	
 	@Id
-	private Long id;
+	private String id;
 	private String firstName;
 	private String lastName;
 	private String phone;

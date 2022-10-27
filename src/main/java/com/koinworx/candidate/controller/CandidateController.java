@@ -31,7 +31,7 @@ public class CandidateController {
 	
 	@PostMapping("/add")
 	public Candidate saveCandidate(@RequestParam("candidate") String candidate, @RequestParam("file")MultipartFile file) throws IOException{
-		
+
 		ObjectMapper mapper = new ObjectMapper();
 		Candidate candidateEntity = mapper.readValue(candidate, Candidate.class);
 		String fileId = fileService.addFile(file);

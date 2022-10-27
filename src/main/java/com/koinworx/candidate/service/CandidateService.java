@@ -11,4 +11,6 @@ public interface CandidateService {
 	public List<Candidate> getCandidate();
 
 	public Candidate getCandidate(Long id);
+	
+	public long getCandidateSequenceNo();
 }
