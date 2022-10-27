@@ -3,8 +3,20 @@ package com.koinworx.candidate.service;
 import java.util.List;
 
 import com.koinworx.candidate.model.Candidate;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.web.bind.annotation.GetMapping;
 
 public interface CandidateService {
+	Logger logger = LoggerFactory.getLogger(CandidateService.class);
+	@GetMapping("/test")
+	public static String testloga(){
+		logger.info ("in info");
+		logger.debug (" debug happened");
+		logger.warn ("in warn");
+		return "Hello logger";
+	}
+
 
 	public Candidate saveCandidate(Candidate candidate);
 
