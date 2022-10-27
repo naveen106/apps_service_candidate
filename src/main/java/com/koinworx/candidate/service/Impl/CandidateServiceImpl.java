@@ -1,9 +1,17 @@
 package com.koinworx.candidate.service.Impl;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
+import com.koinworx.candidate.model.Constants;
+import com.koinworx.candidate.model.SequenceGenerator;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.mongodb.core.FindAndModifyOptions;
+import org.springframework.data.mongodb.core.MongoOperations;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
 
 import com.koinworx.candidate.model.Candidate;
@@ -13,11 +21,15 @@ import com.koinworx.candidate.service.CandidateService;
 @Service
 public class CandidateServiceImpl implements CandidateService {
 
-	@Autowired
-	private CandidateRepository candidateRepository;
+	@Autowired private CandidateRepository candidateRepository;
+	@Autowired private MongoOperations mongoOperations;
+	SequenceGenerator seqGenerator = new SequenceGenerator();
 	
 	@Override
 	public Candidate saveCandidate(Candidate candidate){
+		long lastSeqNumber = getCandidateSequenceNo();
+		String id =  Constants.candidateSeqName + lastSeqNumber;  //prefix + sequenceNumber
+		candidate.setId(id);
 		return candidateRepository.save(candidate);
 	}
 
@@ -36,5 +48,22 @@ public class CandidateServiceImpl implements CandidateService {
 		}
 		return null;
 	}
-
+	
+	@Override
+	public long getCandidateSequenceNo() {
+		
+		final long increaseBy = 1;
+		
+		Query query = new Query(Criteria.where("candidateSeqName").is(Constants.candidateSeqName));
+		Update update = new Update().inc("candidateSeqNum", increaseBy);
+		
+		FindAndModifyOptions options  = new FindAndModifyOptions();
+		options.returnNew(true);
+		options.upsert(true);
+		
+		SequenceGenerator count = mongoOperations.findAndModify(query, update, options, SequenceGenerator.class);
+		
+		return !Objects.isNull(count)? count.getCandidateSeqNum() : increaseBy;
+		
+	}
 }
