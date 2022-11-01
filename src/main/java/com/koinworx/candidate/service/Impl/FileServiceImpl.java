@@ -1,22 +1,27 @@
 package com.koinworx.candidate.service.Impl;
 
+import com.koinworx.candidate.controller.CandidateController;
 import com.koinworx.candidate.model.LoadFile;
 import com.koinworx.candidate.service.FileService;
 import com.mongodb.BasicDBObject;
 import com.mongodb.DBObject;
 import com.mongodb.client.gridfs.model.GridFSFile;
 import org.apache.commons.io.IOUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.gridfs.GridFsOperations;
 import org.springframework.data.mongodb.gridfs.GridFsTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 @Service
 public class FileServiceImpl implements FileService {
+    Logger logger = LoggerFactory.getLogger(FileServiceImpl.class);
 
 	@Autowired
     private GridFsTemplate template;
