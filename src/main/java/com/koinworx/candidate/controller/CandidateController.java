@@ -24,13 +24,6 @@ import com.koinworx.candidate.service.FileService;
 public class CandidateController {
 	Logger logger = LoggerFactory.getLogger(CandidateController.class);
 
-	@GetMapping("/test")
-    public String log(){
-		logger.info ("in info");
-		logger.debug (" debug happened");
-		logger.warn ("in warn");
-		return "Hello logger";
-	}
 		@Autowired
 	private CandidateService candidateService;
 
