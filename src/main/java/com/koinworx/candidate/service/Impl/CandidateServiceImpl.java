@@ -24,13 +24,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Service
 public class CandidateServiceImpl implements CandidateService {
 	Logger logger = LoggerFactory.getLogger(CandidateService.class);
-	@GetMapping("/test")
-	public String hello(){
-		logger.info ("in info");
-		logger.debug (" debug happened");
-		logger.warn ("in warn");
-		return "Hello logger";
-	}
 
 	@Autowired private CandidateRepository candidateRepository;
 	@Autowired private MongoOperations mongoOperations;
