@@ -47,7 +47,7 @@ public class CandidateController {
 	}
 	
 	@GetMapping("/list/{id}")
-	public Candidate getCandidate(@PathVariable("id") Long id) {
+	public Candidate getCandidate(@PathVariable("id") String id) {
 		return candidateService.getCandidate(id);
 	}
 	
