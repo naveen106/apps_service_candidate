@@ -43,7 +43,7 @@ public class CandidateServiceImpl implements CandidateService {
 	}
 
 	@Override
-	public Candidate getCandidate(Long id) {
+	public Candidate getCandidate(String id) {
 		Optional<Candidate> findById = candidateRepository.findById(id);
 
 		if (findById.isPresent()) {
