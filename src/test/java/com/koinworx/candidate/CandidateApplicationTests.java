@@ -1,11 +1,9 @@
 package com.koinworx.candidate;
 
-import static com.mongodb.assertions.Assertions.*;
-import static org.junit.Assert.assertThat;
+
 import com.koinworx.candidate.model.Candidate;
 import com.koinworx.candidate.repository.CandidateRepository;
 import com.koinworx.candidate.service.CandidateService;
-import com.mongodb.assertions.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mockito;
@@ -21,8 +19,7 @@ import java.util.stream.Stream;
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 
-import java.util.ArrayList;
-import java.util.List;
+
 
 
 @RunWith(SpringRunner.class)
@@ -39,7 +36,7 @@ class CandidateApplicationTests {
 	public void saveCandidateTest(){
 
 		Candidate candidate=new Candidate();
-		candidate.setId(101L);
+		candidate.setId("koinworx101");
 		candidate.setFirstName("Arvind");
 		candidate.setLastName("Bhandari");
 		candidate.setPhone("5789857556");
@@ -63,15 +60,15 @@ class CandidateApplicationTests {
 	public void getCandidateTest()
 	{
 		when(repository.findAll()).thenReturn(Stream
-				.of(new Candidate(101L,"test","test","7895654452","test@gmail.com",1L, "2","2","2 month","250000","450000", "47500000", "45000000", 5L,"NA", "7895")).collect(Collectors.toList()));
+				.of(new Candidate("Koinworx101","test","test","7895654452","test@gmail.com",1L, "2","2","2 month","250000","450000", "47500000", "45000000", 5L,"NA", "7895")).collect(Collectors.toList()));
 		assertEquals(1,service.getCandidate().size());
 	}
 	@Test
 	public void getCandidateIdTest()
 	{
-		Long id=101L;
+		String id="Koinworx101";
 		Candidate candidate=new Candidate();
-		candidate.setId(101L);
+		candidate.setId(id);
 		candidate.setFirstName("Arvind");
 		candidate.setLastName("Bhandari");
 		candidate.setPhone("5789857556");
@@ -92,6 +89,5 @@ class CandidateApplicationTests {
 		assertEquals("Arvind",service.getCandidate(id).getFirstName());
 
 	}
-
 
 }
