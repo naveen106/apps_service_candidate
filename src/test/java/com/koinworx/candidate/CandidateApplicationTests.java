@@ -60,14 +60,28 @@ class CandidateApplicationTests {
 	@Test
 	public void getCandidateTest() {
 		when(repository.findAll()).thenReturn(Stream
+<<<<<<< Updated upstream
 				.of(new Candidate("Koinworx101", "test", "test", "7895654452", "test@gmail.com", 1L, "2", "2", "2 month", "250000", "450000", "47500000", "45000000", 5L, "NA", "7895")).collect(Collectors.toList()));
 		assertEquals(1, service.getCandidate().size());
+=======
+				.of(new Candidate("Koinworx101","test","test","7895654452","test@gmail.com",1L, "2","2","2 month","250000","450000", "47500000", "45000000", 5L,"NA", "7895")).collect(Collectors.toList()));
+		assertEquals(1,service.getCandidate().size());
+
+>>>>>>> Stashed changes
 	}
 
 	@Test
+<<<<<<< Updated upstream
 	public void getCandidateIdTest() {
 		String id = "Koinworx101";
 		Candidate candidate = new Candidate();
+=======
+	public void getCandidateIdTest()
+	{
+
+		String id="Koinworx1";
+		Candidate candidate=new Candidate();
+>>>>>>> Stashed changes
 		candidate.setId(id);
 		candidate.setFirstName("Arvind");
 		candidate.setLastName("Bhandari");
