@@ -6,15 +6,21 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.unbrokendome.jackson.beanvalidation.JsonValidated;
+
+import javax.validation.constraints.NotNull;
+
 
 @Document(collection = "candidate")
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@JsonValidated
 public class Candidate {
 	
 	@Id
 	private String id;
+	@NotNull(message = "candidate name should not be null")
 	private String firstName;
 	private String lastName;
 	private String phone;
