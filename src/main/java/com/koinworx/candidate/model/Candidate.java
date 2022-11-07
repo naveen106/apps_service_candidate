@@ -20,7 +20,7 @@ public class Candidate {
 	
 	@Id
 	private String id;
-	@NotNull(message = "first name should not be null")
+	@NotNull(message = "candidate name should not be null")
 	private String firstName;
 	private String lastName;
 	private String phone;

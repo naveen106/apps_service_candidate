@@ -71,7 +71,14 @@
 			<groupId>commons-io</groupId>   <artifactId>commons-io</artifactId>   <version>2.11.0</version>
 		</dependency>
 		<dependency><groupId>org.unbroken-dome.jackson-bean-validation</groupId><artifactId>jackson-bean-validation</artifactId><version>0.6.0</version></dependency>
-	</dependencies>
+
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
 
 	<build>
 		<plugins>
