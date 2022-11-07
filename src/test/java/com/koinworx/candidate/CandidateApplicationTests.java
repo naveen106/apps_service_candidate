@@ -4,7 +4,7 @@ package com.koinworx.candidate;
 import com.koinworx.candidate.model.Candidate;
 import com.koinworx.candidate.repository.CandidateRepository;
 import com.koinworx.candidate.service.CandidateService;
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -60,28 +60,16 @@ class CandidateApplicationTests {
 	@Test
 	public void getCandidateTest() {
 		when(repository.findAll()).thenReturn(Stream
-<<<<<<< Updated upstream
 				.of(new Candidate("Koinworx101", "test", "test", "7895654452", "test@gmail.com", 1L, "2", "2", "2 month", "250000", "450000", "47500000", "45000000", 5L, "NA", "7895")).collect(Collectors.toList()));
 		assertEquals(1, service.getCandidate().size());
-=======
-				.of(new Candidate("Koinworx101","test","test","7895654452","test@gmail.com",1L, "2","2","2 month","250000","450000", "47500000", "45000000", 5L,"NA", "7895")).collect(Collectors.toList()));
-		assertEquals(1,service.getCandidate().size());
 
->>>>>>> Stashed changes
 	}
 
 	@Test
-<<<<<<< Updated upstream
-	public void getCandidateIdTest() {
-		String id = "Koinworx101";
-		Candidate candidate = new Candidate();
-=======
 	public void getCandidateIdTest()
 	{
-
 		String id="Koinworx1";
 		Candidate candidate=new Candidate();
->>>>>>> Stashed changes
 		candidate.setId(id);
 		candidate.setFirstName("Arvind");
 		candidate.setLastName("Bhandari");
@@ -105,7 +93,7 @@ class CandidateApplicationTests {
 	}
 
 	@Test
-	public void getCandidateIdTestNotNull() {
+	public void getCandidateNameTestNotNull() {
 		Candidate candidate = new Candidate();
 		candidate.setId("CAN101");
 		candidate.setFirstName(null);
@@ -128,7 +116,8 @@ class CandidateApplicationTests {
 
 	}
 	@Test
-	public void getCandidateIdTestNegative(){
+	public void getCandidateSkillTestNegative()
+	{
 		Candidate candidate=new Candidate();
 		candidate.setId("CAN101");
 		candidate.setFirstName("Arvind");
