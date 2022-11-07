@@ -32,10 +32,6 @@ public class CandidateController {
 	@Autowired
 	private FileService fileService;
 
-	@PostMapping("/new/candidate")
-	public Candidate newCandidate(@Valid @RequestBody Candidate candidate) {
-		return candidate;
-	}
 	@PostMapping("/add")
 	public Candidate saveCandidate(@RequestParam("candidate") String candidate, @RequestParam("file")MultipartFile file) throws IOException{
 		ValidatorFactory factory = Validation.byDefaultProvider().configure().buildValidatorFactory();
@@ -49,11 +45,12 @@ public class CandidateController {
 	
 	@GetMapping("/list")
 	public List<Candidate> getCandidates() {
-
-
-		return candidateService.getCandidate();}
-
+		return candidateService.getCandidate();
+	}
+	
 	@GetMapping("/list/{id}")
-	public Candidate getCandidate(@PathVariable("id") Long id) {return candidateService.getCandidate(id);}
+	public Candidate getCandidate(@PathVariable("id") String id) {
+		return candidateService.getCandidate(id);
+	}
 	
 }

@@ -22,7 +22,7 @@ public interface CandidateService {
 
 	public List<Candidate> getCandidate();
 
-	public Candidate getCandidate(Long id);
+	public Candidate getCandidate(String id);
 	
 	public long getCandidateSequenceNo();
 }
