@@ -6,7 +6,6 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -16,7 +15,6 @@ import com.koinworx.candidate.service.CandidateService;
 import com.koinworx.candidate.service.FileService;
 import org.unbrokendome.jackson.beanvalidation.BeanValidationModule;
 
-import javax.validation.Valid;
 import javax.validation.Validation;
 import javax.validation.ValidatorFactory;
 
@@ -40,6 +38,7 @@ public class CandidateController {
 		Candidate candidateEntity = mapper.readValue(candidate, Candidate.class);
 		String fileId = fileService.addFile(file);
 		candidateEntity.setFileId(fileId);
+		candidateEntity.setCreatedDate(candidateService.getCurrentDate());
 		return candidateService.saveCandidate(candidateEntity);
 	}
 	
