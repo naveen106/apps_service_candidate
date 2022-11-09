@@ -9,6 +9,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.unbrokendome.jackson.beanvalidation.JsonValidated;
 
+import java.util.Date;
+
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
@@ -56,4 +58,10 @@ public class Candidate {
 	@NotNull(message = "value should not be null")
 	private String applicationInProcessWithAnyCompany;
 	private String fileId;
+
+	private String createdDate;
+	private Integer createdBy;
+	private Date updatedDate;
+	private Integer updatedBy;
+	private Boolean deleted;
 }

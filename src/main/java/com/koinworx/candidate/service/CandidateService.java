@@ -25,4 +25,6 @@ public interface CandidateService {
 	public Candidate getCandidate(String id);
 	
 	public long getCandidateSequenceNo();
+
+	public String getCurrentDate();
 }
