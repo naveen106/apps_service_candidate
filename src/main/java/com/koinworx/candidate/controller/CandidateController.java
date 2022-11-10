@@ -1,11 +1,16 @@
 package com.koinworx.candidate.controller;
 
 import java.io.IOException;
+import java.security.Principal;
 import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -25,12 +30,12 @@ import javax.validation.ValidatorFactory;
 public class CandidateController {
 	Logger logger = LoggerFactory.getLogger(CandidateController.class);
 
-		@Autowired
+	@Autowired
 	private CandidateService candidateService;
-
-
 	@Autowired
 	private FileService fileService;
+	@Autowired
+	private MongoTemplate mongoTemplate;
 
 	@PostMapping("/add")
 	public Candidate saveCandidate(@RequestParam("candidate") String candidate, @RequestParam("file")MultipartFile file) throws IOException{
@@ -51,6 +56,11 @@ public class CandidateController {
 	@GetMapping("/list/{id}")
 	public Candidate getCandidate(@PathVariable("id") String id) {
 		return candidateService.getCandidate(id);
+	}
+
+	@GetMapping("/search/{firstName}")
+	public List<Candidate> getCandidateName(@PathVariable("firstName") String firstName){
+		return candidateService.getCandidateName(firstName);
 	}
 	
 }

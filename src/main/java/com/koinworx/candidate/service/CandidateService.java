@@ -23,6 +23,6 @@ public interface CandidateService {
 	public List<Candidate> getCandidate();
 
 	public Candidate getCandidate(String id);
-	
+	public List<Candidate> getCandidateName(String firstName);
 	public long getCandidateSequenceNo();
 }

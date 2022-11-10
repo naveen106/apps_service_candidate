@@ -1,5 +1,6 @@
 package com.koinworx.candidate.service.Impl;
 
+import java.security.Principal;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -11,9 +12,11 @@ import com.koinworx.candidate.model.SequenceGenerator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoOperations;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import com.koinworx.candidate.model.Candidate;
@@ -26,7 +29,11 @@ public class CandidateServiceImpl implements CandidateService {
 	Logger logger = LoggerFactory.getLogger(CandidateService.class);
 
 	@Autowired private CandidateRepository candidateRepository;
-	@Autowired private MongoOperations mongoOperations;
+	@Autowired
+	private MongoOperations mongoOperations;
+
+	@Autowired
+	private MongoTemplate mongoTemplate;
 	SequenceGenerator seqGenerator = new SequenceGenerator();
 	
 	@Override
@@ -52,7 +59,16 @@ public class CandidateServiceImpl implements CandidateService {
 		}
 		return null;
 	}
-	
+
+	@Override
+	public List<Candidate> getCandidateName(String firstName){
+			Query query = new Query();
+			query.addCriteria(Criteria.where("firstName").is(firstName));
+			return mongoTemplate.find(query,Candidate.class);
+
+
+	}
+
 	@Override
 	public long getCandidateSequenceNo() {
 		
@@ -70,4 +86,6 @@ public class CandidateServiceImpl implements CandidateService {
 		return !Objects.isNull(count)? count.getCandidateSeqNum() : increaseBy;
 		
 	}
+
+
 }
