@@ -48,7 +48,7 @@ steps:
     repository: 'suryavanshikoinworx/apps_front_repo'
     command: 'buildAndPush'
     Dockerfile: '**/Dockerfile'
-    tags: 'candidate:v$(Build.BuildId)'
+    tags: 'candidate$(Build.BuildId)'
 
 # - task: AzureRmWebAppDeployment@4
 #   inputs:
