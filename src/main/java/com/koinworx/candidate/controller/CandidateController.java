@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.security.Principal;
 import java.util.List;
 
+import com.koinworx.candidate.repository.CandidateRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,6 +38,9 @@ public class CandidateController {
 	@Autowired
 	private MongoTemplate mongoTemplate;
 
+	@Autowired
+	private CandidateRepository candidateRepository;
+
 	@PostMapping("/add")
 	public Candidate saveCandidate(@RequestParam("candidate") String candidate, @RequestParam("file")MultipartFile file) throws IOException{
 		ValidatorFactory factory = Validation.byDefaultProvider().configure().buildValidatorFactory();
@@ -62,5 +66,6 @@ public class CandidateController {
 	public List<Candidate> getCandidateName(@PathVariable("firstName") String firstName){
 		return candidateService.getCandidateName(firstName);
 	}
-	
+
+
 }

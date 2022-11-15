@@ -60,11 +60,20 @@ public class CandidateServiceImpl implements CandidateService {
 		return null;
 	}
 
+
 	@Override
 	public List<Candidate> getCandidateName(String firstName){
-			Query query = new Query();
-			query.addCriteria(Criteria.where("firstName").is(firstName));
-			return mongoTemplate.find(query,Candidate.class);
+//		Query query = new Query();
+//		query.addCriteria(Criteria.where("firstName").regex(".*a-z.*","i"));
+//		return mongoOperations.find(query,Candidate.class);
+
+		Query query = new Query();
+		query.addCriteria(Criteria.where("firstName").regex("^"+firstName));
+		List<Candidate> users = mongoTemplate.find(query,Candidate.class);
+		logger.info("users_"+users.toString());
+		return users;
+
+
 
 
 	}
