@@ -11,14 +11,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 public interface CandidateService {
 	Logger logger = LoggerFactory.getLogger(CandidateService.class);
-	@GetMapping("/test")
-	public static String testloga(){
-		logger.info ("in info");
-		logger.debug (" debug happened");
-		logger.warn ("in warn");
-		return "Hello logger";
-	}
-
 
 	public Candidate saveCandidate(Candidate candidate);
 
