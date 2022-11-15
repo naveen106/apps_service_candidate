@@ -1,5 +1,7 @@
 package com.koinworx.candidate.service.Impl;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.security.Principal;
 import java.util.List;
 import java.util.Objects;
@@ -96,5 +98,10 @@ public class CandidateServiceImpl implements CandidateService {
 		
 	}
 
-
+	@Override
+	public String getCurrentDate() {
+		SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss");
+		Date date = new Date();
+		return formatter.format(date);
+	}
 }

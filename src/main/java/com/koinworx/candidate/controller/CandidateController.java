@@ -49,6 +49,7 @@ public class CandidateController {
 		Candidate candidateEntity = mapper.readValue(candidate, Candidate.class);
 		String fileId = fileService.addFile(file);
 		candidateEntity.setFileId(fileId);
+		candidateEntity.setCreatedDate(candidateService.getCurrentDate());
 		return candidateService.saveCandidate(candidateEntity);
 	}
 	
