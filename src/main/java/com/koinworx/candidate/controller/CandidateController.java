@@ -1,32 +1,32 @@
 package com.koinworx.candidate.controller;
 
-import java.io.IOException;
-import java.security.Principal;
-import java.util.List;
-
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.koinworx.candidate.exception.ErrorDetails;
+import com.koinworx.candidate.model.Candidate;
 import com.koinworx.candidate.repository.CandidateRepository;
+import com.koinworx.candidate.service.CandidateService;
+import com.koinworx.candidate.service.FileService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.query.Criteria;
-import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.koinworx.candidate.model.Candidate;
-import com.koinworx.candidate.service.CandidateService;
-import com.koinworx.candidate.service.FileService;
 import org.unbrokendome.jackson.beanvalidation.BeanValidationModule;
 
-import javax.validation.Valid;
 import javax.validation.Validation;
 import javax.validation.ValidatorFactory;
+import java.io.IOException;
+import java.util.Date;
+import java.util.List;
+
+
 
 @RestController
+@Validated
 @RequestMapping("/candidate")
 public class CandidateController {
 	Logger logger = LoggerFactory.getLogger(CandidateController.class);
@@ -65,8 +65,15 @@ public class CandidateController {
 
 	@GetMapping("/search/{firstName}")
 	public List<Candidate> getCandidateName(@PathVariable("firstName") String firstName){
+
 		return candidateService.getCandidateName(firstName);
 	}
+	@GetMapping("/search")
+	public ResponseEntity<ErrorDetails> getCandidateName(){
 
+		String errorMessageDescription = "please Enter first letter";
+		ErrorDetails errorDetails = new ErrorDetails(new Date(), errorMessageDescription);
+		return new ResponseEntity<>(errorDetails, HttpStatus.BAD_REQUEST);
 
+	}
 }

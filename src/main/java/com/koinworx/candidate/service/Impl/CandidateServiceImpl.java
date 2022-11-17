@@ -1,16 +1,12 @@
 package com.koinworx.candidate.service.Impl;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.security.Principal;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import com.koinworx.candidate.model.Candidate;
 import com.koinworx.candidate.model.Constants;
 import com.koinworx.candidate.model.SequenceGenerator;
+import com.koinworx.candidate.repository.CandidateRepository;
+import com.koinworx.candidate.service.CandidateService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoOperations;
@@ -18,13 +14,13 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
-import com.koinworx.candidate.model.Candidate;
-import com.koinworx.candidate.repository.CandidateRepository;
-import com.koinworx.candidate.service.CandidateService;
-import org.springframework.web.bind.annotation.GetMapping;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 
 @Service
 public class CandidateServiceImpl implements CandidateService {
@@ -104,4 +100,5 @@ public class CandidateServiceImpl implements CandidateService {
 		Date date = new Date();
 		return formatter.format(date);
 	}
+
 }

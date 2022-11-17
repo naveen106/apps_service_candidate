@@ -5,12 +5,9 @@ import java.util.Date;
 public class ErrorDetails {
     private Date timestamp;
     private String message;
-    private String details;
-
-    public ErrorDetails(Date timestamp, String message, String details) {
+    public ErrorDetails(Date timestamp, String message) {
         this.timestamp = timestamp;
         this.message = message;
-        this.details = details;
     }
 
     public Date getTimestamp() {
@@ -27,14 +24,6 @@ public class ErrorDetails {
 
     public void setMessage(String message) {
         this.message = message;
-    }
-
-    public String getDetails() {
-        return details;
-    }
-
-    public void setDetails(String details) {
-        this.details = details;
     }
 }
 
