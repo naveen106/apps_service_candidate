@@ -1,0 +1,25 @@
+package com.koinworx.candidate.controller;
+
+import com.koinworx.candidate.model.OnboardingEmail;
+import com.koinworx.candidate.service.OnboardingEmailService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+public class OnboardingEmailController {
+
+      private final OnboardingEmailService onboardingEmailService;
+
+      public OnboardingEmailController(OnboardingEmailService onboardingEmailService){
+            this.onboardingEmailService=onboardingEmailService;
+      }
+      @PostMapping("/sendmail")
+      public ResponseEntity<String> sendEmail(@RequestBody OnboardingEmail onboardingemail)
+      {
+               this.onboardingEmailService.sendEmail(onboardingemail.getTo(),onboardingemail.getCc(),onboardingemail.getBcc(),onboardingemail.getSubject(),onboardingemail.getBodyText(), onboardingemail.getLink());
+               this.onboardingEmailService.saveEmail(onboardingemail);
+               return ResponseEntity.ok("success");
+
+      }
+
+}
