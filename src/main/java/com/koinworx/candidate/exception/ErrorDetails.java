@@ -1,6 +1,9 @@
 package com.koinworx.candidate.exception;
 
+import lombok.*;
+
 import java.util.Date;
+
 
 public class ErrorDetails {
     private Date timestamp;
