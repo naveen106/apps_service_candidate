@@ -52,22 +52,28 @@ List<Integer> addSkills;
 
 		Candidate candidate = new Candidate();
 
-		candidate.setId("koinworx101");
-		candidate.setFirstName("Arvind");
-		candidate.setLastName("Bhandari");
-		candidate.setPhone("5789857556");
+		candidate.setId("1");
+		candidate.setFirstName("Asif");
+		candidate.setLastName("Pathan");
+		candidate.setPhone("1234");
 		candidate.setEmail("arvind.bhandari@koinworx.com");
 	    candidate.setSkills(getAddSkills());
 		candidate.setExperienceInYear("2");
 		candidate.setExperienceInMonth("2");
-		candidate.setNoticePeriod("6 month");
-		candidate.setCurrentCTC("20000");
-		candidate.setExpectedCTCRS("25000");
-		candidate.setExpectedCTCEuroGross("350000");
-		candidate.setExpectedCTCEuroInHand("300000");
+		candidate.setNoticePeriod("6");
+		candidate.setCurrentCTC("2");
+		candidate.setExpectedCTCRS("2");
+		candidate.setExpectedCTCEuroGross("3");
+		candidate.setExpectedCTCEuroInHand("3");
 		candidate.setLocation(12L);
 		candidate.setApplicationInProcessWithAnyCompany("na");
-		candidate.setFileId("7898");
+		candidate.setFileId("7");
+		candidate.setCreatedDate("12");
+		candidate.setCreatedBy(1);
+		candidate.setUpdatedDate("12");
+		candidate.setUpdatedBy(1);
+
+
 
 		when(repository.save(candidate)).thenReturn(candidate);
 		assertEquals(candidate, service.saveCandidate(candidate));
@@ -75,11 +81,12 @@ List<Integer> addSkills;
 
 	@Test
 	public void getCandidateTest() {
-		when(repository.findAll()).thenReturn(Stream
-				.of(new Candidate("Koinworx101", "test", "test", "7895654452", "test@gmail.com", 1L, "2", "2", "2 month", "250000", "450000", "47500000", "45000000", 5L, "NA", "7895")).collect(Collectors.toList()));
-		assertEquals(1, service.getCandidate().size());
+		when(repository.findAll()).thenReturn(Stream.of(new Candidate("1","Asif","Pathan","1234","arvind.bhandari@koinworx.com",getAddSkills(),"3","2","2","6","2","3","3",12L,"na","7","12",1,"12",1,Boolean.TRUE)).collect(Collectors.toList()));
+		assertEquals(1,service.getCandidate().size());
 
 	}
+
+
 
 	@Test
 	public void getCandidateIdTest()
