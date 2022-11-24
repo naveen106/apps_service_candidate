@@ -63,12 +63,10 @@ public class Candidate {
 	@NotNull(message ="createdBy should not be null")
 	private Integer createdBy;
 	@NotNull(message ="updatedDate should not be null")
-	private Date updatedDate;
+	private String updatedDate;
 	@NotNull(message ="updatedBy should not be null")
 	private Integer updatedBy;
 	private Boolean deleted;
 
-	public Candidate(String koinworx101, String test, String test1, String s, String s1, long l, String s2, String s3, String s4, String s5, String s6, String s7, String s8, long l1, String na, String s9) {
 
-	}
 }
