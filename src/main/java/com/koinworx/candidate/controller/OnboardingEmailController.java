@@ -13,12 +13,12 @@ public class OnboardingEmailController {
       public OnboardingEmailController(OnboardingEmailService onboardingEmailService){
             this.onboardingEmailService=onboardingEmailService;
       }
-      @PostMapping("/sendmail")
+      @PostMapping("candidate/sendmail")
       public ResponseEntity<String> sendEmail(@RequestBody OnboardingEmail onboardingemail)
       {
                this.onboardingEmailService.sendEmail(onboardingemail.getTo(),onboardingemail.getCc(),onboardingemail.getBcc(),onboardingemail.getSubject(),onboardingemail.getBodyText(), onboardingemail.getLink());
                this.onboardingEmailService.saveEmail(onboardingemail);
-               return ResponseEntity.ok("success");
+               return ResponseEntity.ok("mail has been sent successfully");
 
       }
 

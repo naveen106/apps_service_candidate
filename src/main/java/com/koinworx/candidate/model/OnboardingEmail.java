@@ -2,11 +2,19 @@ package com.koinworx.candidate.model;
 
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import javax.validation.constraints.Email;
+import javax.validation.constraints.NotNull;
+
 @Document(collection = "onboradingemail")
 public class OnboardingEmail{
+    @Email
     private String to;
+    @NotNull
+    @Email
     private String cc;
+    @Email
     private String bcc;
+    @Email
     private String subject;
     private String bodyText;
     private String link;

@@ -1,6 +1,5 @@
 package com.koinworx.candidate;
 
-
 import com.koinworx.candidate.model.Candidate;
 import com.koinworx.candidate.repository.CandidateRepository;
 import com.koinworx.candidate.service.CandidateService;
@@ -12,15 +11,12 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.junit4.SpringRunner;
 
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
-
-
-
 
 @RunWith(SpringRunner.class)
 @SpringBootTest
@@ -31,18 +27,15 @@ public class CandidateApplicationTests {
 	@MockBean
 	private CandidateRepository repository;
 
-
 	@Test
 	public void saveCandidateTest() {
-
 		Candidate candidate = new Candidate();
 		candidate.setId("koinworx101");
 		candidate.setFirstName("Arvind");
 		candidate.setLastName("Bhandari");
 		candidate.setPhone("5789857556");
 		candidate.setEmail("arvind.bhandari@koinworx.com");
-		candidate.setSkills(1L);
-		candidate.setExperienceInYear("2");
+    	candidate.setSkills(1L);
 		candidate.setExperienceInMonth("2");
 		candidate.setNoticePeriod("6 month");
 		candidate.setCurrentCTC("20000");
@@ -52,6 +45,11 @@ public class CandidateApplicationTests {
 		candidate.setLocation(12L);
 		candidate.setApplicationInProcessWithAnyCompany("na");
 		candidate.setFileId("7898");
+		candidate.setCreatedDate("24-11-2022");
+		candidate.setCreatedBy(1);
+		candidate.setUpdatedDate(new Date(2022-11-22));
+		candidate.setUpdatedBy(1);
+		candidate.setDeleted(true);
 
 		when(repository.save(candidate)).thenReturn(candidate);
 		assertEquals(candidate, service.saveCandidate(candidate));
@@ -60,7 +58,7 @@ public class CandidateApplicationTests {
 	@Test
 	public void getCandidateTest() {
 		when(repository.findAll()).thenReturn(Stream
-				.of(new Candidate("Koinworx101", "test", "test", "7895654452", "test@gmail.com", 1L, "2", "2", "2 month", "250000", "450000", "47500000", "45000000", 5L, "NA", "7895")).collect(Collectors.toList()));
+				.of(new Candidate("Koinworx101", "test", "test", "7895654452", "test@gmail.com", 1L, "2", "2", "2 month", "250000", "450000", "47500000", "45000000", 5L, "NA", "7895","2022-11-24",1, new Date(2022-11-24),1,true)).collect(Collectors.toList()));
 		assertEquals(1, service.getCandidate().size());
 
 	}
@@ -86,12 +84,16 @@ public class CandidateApplicationTests {
 		candidate.setLocation(12L);
 		candidate.setApplicationInProcessWithAnyCompany("na");
 		candidate.setFileId("7898");
+		candidate.setCreatedDate("24-11-2022");
+		candidate.setCreatedBy(1);
+		candidate.setUpdatedDate(null);
+		candidate.setUpdatedBy(1);
+		candidate.setDeleted(true);
 
 		Mockito.when(repository.findById(id)).thenReturn(Optional.of(candidate));
 		assertEquals("Arvind", service.getCandidate(id).getFirstName());
 
 	}
-
 	@Test
 	public void getCandidateNameTestNotNull() {
 		Candidate candidate = new Candidate();
@@ -111,6 +113,11 @@ public class CandidateApplicationTests {
 		candidate.setLocation(null);
 		candidate.setApplicationInProcessWithAnyCompany(null);
 		candidate.setFileId("7898");
+		candidate.setCreatedDate("24-11-2022");
+		candidate.setCreatedBy(null);
+		candidate.setUpdatedDate(null);
+		candidate.setUpdatedBy(null);
+		candidate.setDeleted(true);
 		Mockito.when(repository.save(candidate)).thenReturn(candidate);
 		assertNull("Candidate First name should not be null", service.saveCandidate(candidate).getFirstName());
 		assertNull("Candidate Last name should not be null", service.saveCandidate(candidate).getLastName());
@@ -126,6 +133,9 @@ public class CandidateApplicationTests {
 		assertNull("Expected Ctc Euro in hand should not be null", service.saveCandidate(candidate).getExpectedCTCEuroInHand());
 		assertNull("Location should not be null", service.saveCandidate(candidate).getLocation());
 		assertNull("Company name should not be null", service.saveCandidate(candidate).getApplicationInProcessWithAnyCompany());
+		assertNull("Created by should not be null", service.saveCandidate(candidate).getCreatedBy());
+		assertNull("update date should not be null", service.saveCandidate(candidate).getUpdatedDate());
+		assertNull("updated by should not be null", service.saveCandidate(candidate).getUpdatedBy());
 
 	}
 	@Test
@@ -148,9 +158,13 @@ public class CandidateApplicationTests {
 		candidate.setLocation(12L);
 		candidate.setApplicationInProcessWithAnyCompany("na");
 		candidate.setFileId("7898");
+		candidate.setCreatedDate("24-11-2022");
+		candidate.setCreatedBy(1);
+		candidate.setUpdatedDate(null);
+		candidate.setUpdatedBy(1);
+		candidate.setDeleted(true);
 
 		Mockito.when(repository.save(candidate)).thenReturn(candidate);
 		assertFalse("id can not be negative",service.saveCandidate(candidate).getSkills()>=0);
 	}
-
 }
