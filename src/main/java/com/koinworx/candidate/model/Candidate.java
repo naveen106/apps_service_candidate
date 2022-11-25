@@ -1,14 +1,18 @@
 package com.koinworx.candidate.model;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.unbrokendome.jackson.beanvalidation.JsonValidated;
 
+import java.util.Date;
+
 import javax.validation.constraints.Email;
+import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Pattern;
 import java.util.ArrayList;
@@ -56,17 +60,14 @@ public class Candidate {
 	private Long location;
 	@NotNull(message = "value should not be null")
 	private String applicationInProcessWithAnyCompany;
-	@NotNull(message = "field should not be null")
 	private String fileId;
-	@NotNull(message ="createdDate should not be null")
+
 	private String createdDate;
-	@NotNull(message ="createdBy should not be null")
+	@NotNull(message = "created by should not be null")
 	private Integer createdBy;
-	@NotNull(message ="updatedDate should not be null")
-	private String updatedDate;
-	@NotNull(message ="updatedBy should not be null")
+	@NotNull(message = "updated date should not be null")
+	private Date updatedDate;
+	@NotNull(message = "update by should not be null")
 	private Integer updatedBy;
 	private Boolean deleted;
-
-
 }
