@@ -27,15 +27,29 @@ public class CandidateApplicationTests {
 	@MockBean
 	private CandidateRepository repository;
 
+List<Integer> addSkills;
+
+	public void setAddSkills(List<Integer> addSkills) {
+		addSkills.add(1);
+		addSkills.add(2);
+		addSkills.add(3);
+	}
+
+	public List<Integer> getAddSkills() {
+		return addSkills;
+	}
+
 	@Test
 	public void saveCandidateTest() {
+
 		Candidate candidate = new Candidate();
 		candidate.setId("koinworx101");
 		candidate.setFirstName("Arvind");
 		candidate.setLastName("Bhandari");
 		candidate.setPhone("5789857556");
 		candidate.setEmail("arvind.bhandari@koinworx.com");
-    	candidate.setSkills(1L);
+	    candidate.setSkills(getAddSkills());
+		candidate.setExperienceInYear("2");
 		candidate.setExperienceInMonth("2");
 		candidate.setNoticePeriod("6 month");
 		candidate.setCurrentCTC("20000");
@@ -52,14 +66,12 @@ public class CandidateApplicationTests {
 		candidate.setDeleted(true);
 
 		when(repository.save(candidate)).thenReturn(candidate);
-		assertEquals(candidate, service.saveCandidate(candidate));
+		assertEquals(candidate,service.saveCandidate(candidate));
 	}
-
 	@Test
 	public void getCandidateTest() {
-		when(repository.findAll()).thenReturn(Stream
-				.of(new Candidate("Koinworx101", "test", "test", "7895654452", "test@gmail.com", 1L, "2", "2", "2 month", "250000", "450000", "47500000", "45000000", 5L, "NA", "7895","2022-11-24",1, new Date(2022-11-24),1,true)).collect(Collectors.toList()));
-		assertEquals(1, service.getCandidate().size());
+		when(repository.findAll()).thenReturn(Stream.of(new Candidate("1","Asif","Pathan","1234","arvind.bhandari@koinworx.com",getAddSkills(),"3","2","2","6","2","3","3",12L,"na","7","12",1,new Date(25-11-2022),1,Boolean.TRUE)).collect(Collectors.toList()));
+		assertEquals(1,service.getCandidate().size());
 
 	}
 
@@ -73,7 +85,7 @@ public class CandidateApplicationTests {
 		candidate.setLastName("Bhandari");
 		candidate.setPhone("5789857556");
 		candidate.setEmail("arvind.bhandari@koinworx.com");
-		candidate.setSkills(1L);
+        candidate.setSkills(getAddSkills());
 		candidate.setExperienceInYear("2");
 		candidate.setExperienceInMonth("2");
 		candidate.setNoticePeriod("6 month");
@@ -94,6 +106,7 @@ public class CandidateApplicationTests {
 		assertEquals("Arvind", service.getCandidate(id).getFirstName());
 
 	}
+
 	@Test
 	public void getCandidateNameTestNotNull() {
 		Candidate candidate = new Candidate();
@@ -139,7 +152,7 @@ public class CandidateApplicationTests {
 
 	}
 	@Test
-	public void getCandidateSkillTestNegative()
+	public void getCandidateCreatedByTestNegative()
 	{
 		Candidate candidate=new Candidate();
 		candidate.setId("CAN101");
@@ -147,7 +160,7 @@ public class CandidateApplicationTests {
 		candidate.setLastName("Bhandari");
 		candidate.setPhone("5789857556");
 		candidate.setEmail("arvind.bhandari@koinworx.com");
-		candidate.setSkills(-1L);
+		candidate.setSkills(getAddSkills());
 		candidate.setExperienceInYear("2");
 		candidate.setExperienceInMonth("2");
 		candidate.setNoticePeriod("6 month");
@@ -159,12 +172,13 @@ public class CandidateApplicationTests {
 		candidate.setApplicationInProcessWithAnyCompany("na");
 		candidate.setFileId("7898");
 		candidate.setCreatedDate("24-11-2022");
-		candidate.setCreatedBy(1);
-		candidate.setUpdatedDate(null);
+		candidate.setCreatedBy(-1);
+		candidate.setUpdatedDate(new Date(25-11-2022));
 		candidate.setUpdatedBy(1);
 		candidate.setDeleted(true);
 
 		Mockito.when(repository.save(candidate)).thenReturn(candidate);
-		assertFalse("id can not be negative",service.saveCandidate(candidate).getSkills()>=0);
+		assertFalse("created by can not be negative",service.saveCandidate(candidate).getCreatedBy()>=0);
 	}
+
 }

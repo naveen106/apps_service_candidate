@@ -10,10 +10,14 @@ import lombok.NoArgsConstructor;
 import org.unbrokendome.jackson.beanvalidation.JsonValidated;
 
 import java.util.Date;
+
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Pattern;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 
 @Document(collection = "candidate")
@@ -33,11 +37,11 @@ public class Candidate {
 	@NotNull(message = "Phone no should not be null")
 	private String phone;
 	@Email(regexp = "[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,3}",
-			flags = Pattern.Flag.CASE_INSENSITIVE)
+		flags = Pattern.Flag.CASE_INSENSITIVE)
 	@NotNull(message = "email should not be null")
 	private String email;
 	@NotNull(message = "skills should not be null")
-	private Long skills;
+	private  List<Integer> skills;
 	@NotNull(message = "year should not be null")
 	private String experienceInYear;
 	@NotNull(message = "month should not be null")
