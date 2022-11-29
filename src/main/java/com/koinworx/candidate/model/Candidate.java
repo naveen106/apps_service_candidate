@@ -63,11 +63,8 @@ public class Candidate {
 	private String fileId;
 
 	private String createdDate;
-	@NotNull(message = "created by should not be null")
 	private Integer createdBy;
-	@NotNull(message = "updated date should not be null")
 	private Date updatedDate;
-	@NotNull(message = "update by should not be null")
 	private Integer updatedBy;
 	private Boolean deleted;
 }
