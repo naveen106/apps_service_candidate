@@ -24,7 +24,7 @@ public class OnboardingEmailServiceImpl implements OnboardingEmailService{
     @Override
     public void sendEmail(String To,String Cc,String Bcc,String Subject,String BodyText,String Link) throws MailException {
         SimpleMailMessage simpleMailMessage=new SimpleMailMessage();
-        simpleMailMessage.setFrom("arunhld001@gmail.com");
+        simpleMailMessage.setFrom("koinworxbv@gmail.com");
         simpleMailMessage.setTo(To);
         if(Cc!=null) {
             simpleMailMessage.setCc(Cc);
