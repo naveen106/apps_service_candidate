@@ -27,7 +27,8 @@ public class CandidateApplicationTests {
 	@MockBean
 	private CandidateRepository repository;
 
-List<Integer> addSkills;
+	List<Integer> addSkills;
+	List<Integer> addSkillsNegative;
 
 	public void setAddSkills(List<Integer> addSkills) {
 		addSkills.add(1);
@@ -38,6 +39,18 @@ List<Integer> addSkills;
 	public List<Integer> getAddSkills() {
 		return addSkills;
 	}
+
+	public void setaddSkillsNegative(List<Integer> addSkillsNegative){
+		addSkillsNegative.add(-1);
+		addSkillsNegative.add(-2);
+		addSkillsNegative.add(-3);
+	}
+
+	public List<Integer> getAddSkillsNegative(){
+		return addSkillsNegative;
+	}
+
+
 
 	@Test
 	public void saveCandidateTest() {
@@ -157,7 +170,7 @@ List<Integer> addSkills;
 		candidate.setLastName("Bhandari");
 		candidate.setPhone("5789857556");
 		candidate.setEmail("arvind.bhandari@koinworx.com");
-		candidate.setSkills(getAddSkills());
+		candidate.setSkills(getAddSkillsNegative());
 		candidate.setExperienceInYear("2");
 		candidate.setExperienceInMonth("2");
 		candidate.setNoticePeriod("6 month");
