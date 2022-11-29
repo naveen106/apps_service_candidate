@@ -8,13 +8,13 @@ import javax.validation.constraints.NotNull;
 @Document(collection = "onboradingemail")
 public class OnboardingEmail{
     @Email
+    @NotNull(message = "You need to enter email in to")
     private String to;
-    @NotNull
     @Email
     private String cc;
     @Email
     private String bcc;
-    @Email
+
     private String subject;
     private String bodyText;
     private String link;
