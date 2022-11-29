@@ -9,14 +9,13 @@ import javax.validation.Valid;
 
 @RestController
 public class OnboardingEmailController {
-
       private final OnboardingEmailService onboardingEmailService;
 
-      public OnboardingEmailController(OnboardingEmailService onboardingEmailService){
+      public OnboardingEmailController(@RequestBody @Valid OnboardingEmailService onboardingEmailService){
             this.onboardingEmailService=onboardingEmailService;
       }
       @PostMapping("candidate/sendmail")
-      public ResponseEntity<String> sendEmail(@Valid @RequestBody OnboardingEmail onboardingemail)
+      public ResponseEntity<String> sendEmail(@RequestBody @Valid OnboardingEmail onboardingemail)
       {
                this.onboardingEmailService.sendEmail(onboardingemail.getTo(),onboardingemail.getCc(),onboardingemail.getBcc(),onboardingemail.getSubject(),onboardingemail.getBodyText(), onboardingemail.getLink());
                this.onboardingEmailService.saveEmail(onboardingemail);

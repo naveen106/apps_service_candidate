@@ -159,9 +159,6 @@ public class CandidateApplicationTests {
 		assertNull("Expected Ctc Euro in hand should not be null", service.saveCandidate(candidate).getExpectedCTCEuroInHand());
 		assertNull("Location should not be null", service.saveCandidate(candidate).getLocation());
 		assertNull("Company name should not be null", service.saveCandidate(candidate).getApplicationInProcessWithAnyCompany());
-		assertNull("Created by should not be null", service.saveCandidate(candidate).getCreatedBy());
-		assertNull("update date should not be null", service.saveCandidate(candidate).getUpdatedDate());
-		assertNull("updated by should not be null", service.saveCandidate(candidate).getUpdatedBy());
 
 	}
 	@Test
