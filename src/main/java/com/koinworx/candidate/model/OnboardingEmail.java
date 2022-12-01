@@ -14,7 +14,6 @@ public class OnboardingEmail{
     private String cc;
     @Email
     private String bcc;
-    @Email
     private String subject;
     private String bodyText;
     private String link;
