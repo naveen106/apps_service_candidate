@@ -40,7 +40,7 @@ public class CandidateController {
 
 	@Autowired
 	private CandidateRepository candidateRepository;
-
+	@CrossOrigin(origins = "http://localhost:3000")
 	@PostMapping("/add")
 	public Candidate saveCandidate(@RequestParam("candidate") String candidate, @RequestParam("file")MultipartFile file) throws IOException{
 		ValidatorFactory factory = Validation.byDefaultProvider().configure().buildValidatorFactory();
