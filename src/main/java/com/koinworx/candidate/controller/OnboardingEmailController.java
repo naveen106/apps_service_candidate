@@ -15,7 +15,6 @@ public class OnboardingEmailController {
       public OnboardingEmailController(@RequestBody @Valid OnboardingEmailService onboardingEmailService){
             this.onboardingEmailService=onboardingEmailService;
       }
-      @CrossOrigin(origins = "http://localhost:3000")
       @PostMapping("candidate/sendmail")
       public ResponseEntity<String> sendEmail(@RequestBody @Valid OnboardingEmail onboardingemail)
       {

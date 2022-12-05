@@ -23,14 +23,11 @@ import java.io.IOException;
 import java.util.Date;
 import java.util.List;
 
-
-
 @RestController
 @Validated
 @RequestMapping("/candidate")
 public class CandidateController {
 	Logger logger = LoggerFactory.getLogger(CandidateController.class);
-
 	@Autowired
 	private CandidateService candidateService;
 	@Autowired
@@ -40,7 +37,6 @@ public class CandidateController {
 
 	@Autowired
 	private CandidateRepository candidateRepository;
-	@CrossOrigin(origins = "http://localhost:3000")
 	@PostMapping("/add")
 	public Candidate saveCandidate(@RequestParam("candidate") String candidate, @RequestParam("file")MultipartFile file) throws IOException{
 		ValidatorFactory factory = Validation.byDefaultProvider().configure().buildValidatorFactory();
@@ -52,17 +48,14 @@ public class CandidateController {
 		candidateEntity.setCreatedDate(candidateService.getCurrentDate());
 		return candidateService.saveCandidate(candidateEntity);
 	}
-	
 	@GetMapping("/list")
 	public List<Candidate> getCandidates() {
 		return candidateService.getCandidate();
 	}
-	
 	@GetMapping("/list/{id}")
 	public Candidate getCandidate(@PathVariable("id") String id) {
 		return candidateService.getCandidate(id);
 	}
-
 	@GetMapping("/search/{firstName}")
 	public List<Candidate> getCandidateName(@PathVariable("firstName") String firstName){
 
