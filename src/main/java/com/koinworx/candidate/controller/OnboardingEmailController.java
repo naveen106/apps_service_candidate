@@ -9,6 +9,7 @@ import javax.validation.Valid;
 
 @RestController
 public class OnboardingEmailController {
+
       private final OnboardingEmailService onboardingEmailService;
 
       public OnboardingEmailController(@RequestBody @Valid OnboardingEmailService onboardingEmailService){
