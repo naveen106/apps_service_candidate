@@ -16,7 +16,6 @@ import com.koinworx.candidate.model.LoadFile;
 import com.koinworx.candidate.service.FileService;
 
 @RestController
-@CrossOrigin("*")
 @RequestMapping("/file")
 public class FileController {
 
@@ -24,7 +23,6 @@ public class FileController {
 
 	@Autowired
     private FileService fileService;
-
     @PostMapping("/upload")
     public ResponseEntity<?> upload(@RequestParam("file")MultipartFile file) throws IOException {
         return new ResponseEntity<>(fileService.addFile(file), HttpStatus.OK);
