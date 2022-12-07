@@ -22,17 +22,11 @@ public class CandidateOnboarding {
   private long phone;
   @Email
   private String email;
-  private String document;
-  
+  private ArrayList<String> documents;
   private ArrayList<String> expCertificates;
   private ArrayList<String> eduCertificates;
-  
-  @DBRef
-  private ArrayList<COExperience> expList;
-  
-  @DBRef
-  private ArrayList<COEducation> eduList;
-  
+  @DBRef  private ArrayList<COExperience> expList;
+  @DBRef  private ArrayList<COEducation> eduList;
   private Boolean submitted = false;   //submitted(true) or saved(false)
   
 }

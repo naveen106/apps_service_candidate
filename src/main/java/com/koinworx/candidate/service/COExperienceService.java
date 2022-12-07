@@ -9,6 +9,6 @@ import java.util.ArrayList;
 
 public interface COExperienceService {
   
-  CandidateOnboarding saveExperience(CandidateOnboarding co, ArrayList<MultipartFile> expFileList) throws IOException;
+  void saveExperience(CandidateOnboarding co, ArrayList<MultipartFile> expFileList) throws IOException;
   
 }

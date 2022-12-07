@@ -32,7 +32,6 @@ public class CandidateServiceImpl implements CandidateService {
 
 	@Autowired
 	private MongoTemplate mongoTemplate;
-	SequenceGenerator seqGenerator = new SequenceGenerator();
 	
 	@Override
 	public Candidate saveCandidate(Candidate candidate){

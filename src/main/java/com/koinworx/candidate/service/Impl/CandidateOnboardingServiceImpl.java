@@ -1,15 +1,20 @@
 package com.koinworx.candidate.service.Impl;
 
-import com.koinworx.candidate.model.COEducation;
-import com.koinworx.candidate.model.COExperience;
-import com.koinworx.candidate.model.CandidateOnboarding;
+import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.CandidateOnboardingRepository;
 import com.koinworx.candidate.service.CandidateOnboardingService;
+import com.koinworx.candidate.service.FileService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoOperations;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+import java.lang.reflect.Array;
 import java.util.*;
 
 @Service
@@ -17,9 +22,10 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
   
   @Autowired
   CandidateOnboardingRepository coRepo;
-  
   @Autowired
   MongoOperations mongoOperations;
+  @Autowired
+  FileService fileService;
   
   @Override
   public CandidateOnboarding save(CandidateOnboarding co, boolean submit) {
@@ -27,24 +33,10 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
     Query query = new Query(Criteria.where("referenceId").is(co.getReferenceId()));
     CandidateOnboarding co2 = mongoOperations.findOne(query, CandidateOnboarding.class);
     
-    //if there is no document, create one.
-    if(co2 == null) {
-      coRepo.save(co);
-      return co;
-    }
-    
-    co.setReferenceId(co2.getReferenceId()); //set id
-    
-    //if provided experienceList is not null
-    if(co.getExpList() != null)
-      setExperienceList(co, co2);
-  
-    //if provided educationList is not null
-    if(co.getEduList() != null)
-      setEducationList(co,co2);
-    
-    //System.out.println("\n\n"+co+"\n\n");
-    
+    //if there is no document in db, set new id.
+    if(co2 == null)
+      setId(co);
+
     if(submit)
       co.setSubmitted(true);
     
@@ -52,15 +44,47 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
     return co;
   }
   
-  private void setExperienceList(CandidateOnboarding providedCO, CandidateOnboarding mainCO){
-    ArrayList<COExperience> expList = (mainCO.getExpList() == null)? new ArrayList<>() : mainCO.getExpList();
-    expList.addAll(providedCO.getExpList());
-    mainCO.setExpList(expList);
+  
+  private void setId(CandidateOnboarding co){
+    final long idsuffix = getOnboardingCandidateSequenceNo();
+    final String id = Constants.candidateOnboardingSeqName + idsuffix;
+    co.setReferenceId(id);
   }
-  private void setEducationList(CandidateOnboarding providedCO, CandidateOnboarding mainCO){
-    ArrayList<COEducation> eduList = (mainCO.getEduList() == null)? new ArrayList<>() : mainCO.getEduList();
-    eduList.addAll(providedCO.getEduList());
-    mainCO.setEduList(eduList);
+  
+  private long getOnboardingCandidateSequenceNo() {
+  
+    final long increaseBy = 1;
+  
+    Query query = new Query(Criteria.where("candidateOnboardingSeqName").is(Constants.candidateOnboardingSeqName));
+    Update update = new Update().inc("candidateOnboardingSeqNum", increaseBy);
+  
+    FindAndModifyOptions options  = new FindAndModifyOptions();
+    options.returnNew(true);
+    options.upsert(true);
+  
+    SequenceGenerator count = mongoOperations.findAndModify(query, update, options, SequenceGenerator.class);
+    return count != null ? count.getCandidateOnboardingSeqNum() : increaseBy;
   }
+  
+  public boolean alreadyExists(CandidateOnboarding co){
+    Query query = new Query(Criteria.where("referenceId").is(co.getReferenceId()));
+    CandidateOnboarding temp = mongoOperations.findOne(query, CandidateOnboarding.class);
+    return temp != null && temp.getSubmitted();
+  }
+  
+  public void addDocuments(CandidateOnboarding co, ArrayList<MultipartFile> docs)throws IOException {
+    
+    if(docs == null)return;
+  
+    ArrayList<String> fileIdList = new ArrayList<>();
+  
+    //upload file and store ids of files in fileIdList
+    for(MultipartFile file : docs){
+      String fId = fileService.addFile(file);
+      fileIdList.add(fId);
+    }
+    co.setDocuments(fileIdList);
+  }
+  
   
 }

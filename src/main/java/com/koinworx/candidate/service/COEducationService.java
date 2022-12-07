@@ -8,5 +8,5 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public interface COEducationService {
-  CandidateOnboarding saveEducation(CandidateOnboarding co, ArrayList<MultipartFile> eduFileList) throws IOException;
+  void saveEducation(CandidateOnboarding co, ArrayList<MultipartFile> eduFileList) throws IOException;
 }
