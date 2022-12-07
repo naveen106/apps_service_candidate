@@ -20,7 +20,7 @@ public class COExperience {
     private String designation;
     private String startDate;
     private String endDate;
-    private ArrayList<String> certificates;
+    
     private String refName;          //ref = reference
     private String refDesignation;
     @Email

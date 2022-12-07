@@ -1,6 +1,7 @@
 package com.koinworx.candidate.service.Impl;
 
 import com.koinworx.candidate.model.COEducation;
+
 import com.koinworx.candidate.model.CandidateOnboarding;
 import com.koinworx.candidate.repository.COEducationRepository;
 import com.koinworx.candidate.service.COEducationService;
@@ -29,47 +30,37 @@ public class COEducationServiceImpl implements COEducationService {
   
   @Override
   public CandidateOnboarding saveEducation(CandidateOnboarding co, ArrayList<MultipartFile> eduFileList) throws IOException {
-    
+  
     ArrayList<COEducation> educations = co.getEduList();
+    //if there is no education provided with candidate details, return same object;
+    if(educations == null) return co;
+    
+    addEduCertificates(co, eduFileList);
   
-    //if there is no education provided with candidate details, return null
-    if(educations == null) return null;
+    //save all educations in db
+    for(COEducation edu : educations){
+      final String id = edu.getId();
+      Query query = new Query(Criteria.where("id").is(id));
+      COEducation education = mongoOperations.findOne(query, COEducation.class);
+      
+      if(education == null) education = new COEducation();
+      
+      BeanUtils.copyProperties(edu, education, COEducation.class);  //copy all properties, from->to
+      coEduRepo.save(education);
+    }
   
-    final COEducation lastEducation = educations.get(educations.size()-1); //last in provided list of education
-    final String id = lastEducation.getId(); //getting id of last education in list
-  
-    addCertificates(lastEducation, eduFileList);
-  
-    Query query = new Query(Criteria.where("id").is(id));
-    COEducation education = mongoOperations.findOne(query, COEducation.class);
-  
-    if(education != null)
-      lastEducation.getCertificates().addAll(education.getCertificates());
-    else
-      education = new COEducation();
-  
-    BeanUtils.copyProperties(lastEducation, education, COEducation.class);  //copy all properties, from->to
-    coEduRepo.save(education);
-  
-    //add the created/updated education to the provided candidate's property "eduList".
-    ArrayList<COEducation> list = new ArrayList<>();
-    list.add(education);
-    co.setEduList(list);
+    co.setEduList(educations); //set saved educations
     return co;
-  
   }
   
-  private void addCertificates(COEducation education, ArrayList<MultipartFile> eduFileList )throws IOException{
-    ArrayList<String> fileIdList = education.getCertificates();
-    if(fileIdList==null) fileIdList = new ArrayList<>();
-    
+  private void addEduCertificates(CandidateOnboarding co, ArrayList<MultipartFile> eduFileList )throws IOException{
+    if(eduFileList == null)return;
+    ArrayList<String> fileIdList = new ArrayList<>();
     //upload file and store ids of files in fileIdList
     for(MultipartFile file : eduFileList){
       String fId = fileService.addFile(file);
       fileIdList.add(fId);
     }
-    education.setCertificates(fileIdList);
-    
+    co.setEduCertificates(fileIdList);
   }
-  
 }

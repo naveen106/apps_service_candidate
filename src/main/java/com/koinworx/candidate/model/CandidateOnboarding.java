@@ -24,11 +24,15 @@ public class CandidateOnboarding {
   private String email;
   private String document;
   
+  private ArrayList<String> expCertificates;
+  private ArrayList<String> eduCertificates;
+  
   @DBRef
   private ArrayList<COExperience> expList;
   
   @DBRef
   private ArrayList<COEducation> eduList;
+  
   private Boolean submitted = false;   //submitted(true) or saved(false)
   
 }

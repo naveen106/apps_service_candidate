@@ -12,66 +12,53 @@ import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-
 import java.io.IOException;
 import java.util.ArrayList;
 
 @Service
 public class COExperienceServiceImpl implements COExperienceService {
-  
   @Autowired
   COExperienceRepository coExpRepo;
   @Autowired
   MongoOperations mongoOperations;
   @Autowired
   FileService fileService;
-  
   @Override
   public CandidateOnboarding saveExperience(CandidateOnboarding co, ArrayList<MultipartFile> expFileList) throws IOException {
-  
+    
     ArrayList<COExperience> experiences = co.getExpList();
-  
-    //if there is no experience provided with candidate details, return null
-    if(experiences == null) return null;
-  
-    final COExperience lastExperience = experiences.get(experiences.size()-1); //last in provided list of experience
-    final String id = lastExperience.getId(); //getting id of last experience in list
+    //if there is no experience provided with candidate details, return same object
+    if(experiences == null) return co;
     
-    addCertificates(lastExperience, expFileList);
+    addExpCertificates(co, expFileList);
     
-    Query query = new Query(Criteria.where("id").is(id));
-    COExperience experience = mongoOperations.findOne(query, COExperience.class);
+    //save all experiences in db
+    for(COExperience exp : experiences){
+      
+      final String id = exp.getId();
+      Query query = new Query(Criteria.where("id").is(id));
+      COExperience experience = mongoOperations.findOne(query, COExperience.class);
+      
+      if (experience == null) experience = new COExperience();
+      
+      BeanUtils.copyProperties(exp, experience, COExperience.class);  //copy all properties, from->to
+      coExpRepo.save(experience);
+    }
     
-    if(experience != null)
-      lastExperience.getCertificates().addAll(experience.getCertificates());
-    else
-      experience = new COExperience();
-    
-    BeanUtils.copyProperties(lastExperience, experience, COExperience.class);  //copy all properties, from->to
-    
-    coExpRepo.save(experience);
-    
-    //add the created/updated experience to the provided candidate's property "expList".
-    ArrayList<COExperience> list = new ArrayList<>();
-    list.add(experience);
-    co.setExpList(list);
+    co.setExpList(experiences); //set saved experiences
     return co;
-    
   }
-  
-  private void addCertificates(COExperience experience, ArrayList<MultipartFile> expFileList )throws IOException{
-   
-    ArrayList<String> fileIdList = experience.getCertificates();
-    if(fileIdList==null) fileIdList = new ArrayList<>();
-  
+  private void addExpCertificates(CandidateOnboarding co, ArrayList<MultipartFile> expFileList )throws IOException{
+    
+    if(expFileList == null)return;
+    
+    ArrayList<String> fileIdList = new ArrayList<>();
+    
     //upload file and store ids of files in fileIdList
     for(MultipartFile file : expFileList){
       String fId = fileService.addFile(file);
       fileIdList.add(fId);
     }
-    
-    
-    experience.setCertificates(fileIdList);
-    
+    co.setExpCertificates(fileIdList);
   }
 }

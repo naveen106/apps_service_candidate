@@ -18,5 +18,5 @@ public class COEducation {
     private long passingYear;
     private String university;
     private String country;
-    private ArrayList<String> certificates;
+    //private ArrayList<String> certificates;
 }

@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 
 @Service
-public class CandidateOnboardingImpl implements CandidateOnboardingService {
+public class CandidateOnboardingServiceImpl implements CandidateOnboardingService {
   
   @Autowired
   CandidateOnboardingRepository coRepo;
@@ -22,13 +22,13 @@ public class CandidateOnboardingImpl implements CandidateOnboardingService {
   MongoOperations mongoOperations;
   
   @Override
-  public CandidateOnboarding save(CandidateOnboarding co) {
+  public CandidateOnboarding save(CandidateOnboarding co, boolean submit) {
     
     Query query = new Query(Criteria.where("referenceId").is(co.getReferenceId()));
     CandidateOnboarding co2 = mongoOperations.findOne(query, CandidateOnboarding.class);
-  
+    
     //if there is no document, create one.
-    if(Objects.isNull(co2)) {
+    if(co2 == null) {
       coRepo.save(co);
       return co;
     }
@@ -43,39 +43,24 @@ public class CandidateOnboardingImpl implements CandidateOnboardingService {
     if(co.getEduList() != null)
       setEducationList(co,co2);
     
-    System.out.println("\n\n"+co+"\n\n");
+    //System.out.println("\n\n"+co+"\n\n");
+    
+    if(submit)
+      co.setSubmitted(true);
     
     coRepo.save(co);
     return co;
   }
   
-  private void setExperienceList(CandidateOnboarding co1, CandidateOnboarding co2){
-    ArrayList<COExperience> expList = (co2.getExpList() == null)? new ArrayList<>() : co2.getExpList();
-    expList.addAll(co1.getExpList());
-    co2.setExpList(expList);
+  private void setExperienceList(CandidateOnboarding providedCO, CandidateOnboarding mainCO){
+    ArrayList<COExperience> expList = (mainCO.getExpList() == null)? new ArrayList<>() : mainCO.getExpList();
+    expList.addAll(providedCO.getExpList());
+    mainCO.setExpList(expList);
   }
-  private void setEducationList(CandidateOnboarding co1, CandidateOnboarding co2){
-    ArrayList<COEducation> eduList = (co2.getEduList() == null)? new ArrayList<>() : co2.getEduList();
-    eduList.addAll(co1.getEduList());
-    co2.setEduList(eduList);
+  private void setEducationList(CandidateOnboarding providedCO, CandidateOnboarding mainCO){
+    ArrayList<COEducation> eduList = (mainCO.getEduList() == null)? new ArrayList<>() : mainCO.getEduList();
+    eduList.addAll(providedCO.getEduList());
+    mainCO.setEduList(eduList);
   }
-  
-  public boolean submit(CandidateOnboarding co){
-    
-    Query query = new Query(Criteria.where("referenceId").is(co.getReferenceId()));
-    CandidateOnboarding co2 = mongoOperations.findOne(query, CandidateOnboarding.class);
-  
-    System.out.println( "\n\n" + co2 + "\n\n");
-    
-    //if already submitted
-    if(!Objects.isNull(co2) && co2.getSubmitted())
-      return false;
-    
-    co.setSubmitted(true);
-    coRepo.save(co); //upsert;
-    return true;
-  }
-  
-  
   
 }
