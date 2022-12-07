@@ -71,9 +71,6 @@ public class CandidateServiceImpl implements CandidateService {
 		logger.info("users_"+users.toString());
 		return users;
 
-
-
-
 	}
 
 	@Override
