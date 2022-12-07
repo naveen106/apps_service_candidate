@@ -29,11 +29,9 @@ services:
     image: koinworx_candidate:1.0
     container_name: koinworx_candidate
     ports:
-      - 8080:8080
+      - 8282:8080
     links:
       - mongodb_apps
-
-
 
 volumes:
     data: {}
