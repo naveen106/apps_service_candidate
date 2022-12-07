@@ -1,0 +1,31 @@
+package com.koinworx.candidate.model;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Document(collection = "onboarding_candidate")
+
+public class OnboardingCandidate {
+    @Id
+    private String id;
+    private String onboardingEmailStatus;
+    private String documentUploadStatus;
+    private String offerLetterStatus;
+    private String offerAcceptedStatus;
+    private String BGC;
+    private String visaApplicationStatus;
+    private String visaApprovedStatus;
+    private String documentStampingStatus;
+    private String dateOfTravellingStatus;
+    private String joiningStatus;
+    private Object onboardingStatus;
+}
