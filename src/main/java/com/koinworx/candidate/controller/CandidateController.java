@@ -9,6 +9,7 @@ import com.koinworx.candidate.service.FileService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,6 +31,9 @@ public class CandidateController {
 	Logger logger = LoggerFactory.getLogger(CandidateController.class);
 	@Autowired
 	private CandidateService candidateService;
+
+	@Autowired
+	private FilterRegistrationBean filterRegistrationBean;
 	@Autowired
 	private FileService fileService;
 	@Autowired
