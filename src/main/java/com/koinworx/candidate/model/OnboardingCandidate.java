@@ -15,8 +15,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @Document(collection = "onboarding_candidate")
 
 public class OnboardingCandidate {
-    @Id
-    private String id;
+    @Id private String id;
     private String onboardingEmailStatus;
     private String documentUploadStatus;
     private String offerLetterStatus;
