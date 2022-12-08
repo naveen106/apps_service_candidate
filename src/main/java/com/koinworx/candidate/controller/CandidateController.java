@@ -29,7 +29,6 @@ import java.util.List;
 @Validated
 @CrossOrigin(origins = "http://localhost:3000")
 @RequestMapping("/candidate")
-@CrossOrigin(origins = "http://localhost:3000")
 public class CandidateController {
 	Logger logger = LoggerFactory.getLogger(CandidateController.class);
 	@Autowired
