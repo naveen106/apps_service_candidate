@@ -16,6 +16,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.unbrokendome.jackson.beanvalidation.BeanValidationModule;
+import org.springframework.web.bind.annotation.CrossOrigin;
 
 import javax.validation.Validation;
 import javax.validation.ValidatorFactory;
@@ -25,6 +26,7 @@ import java.util.List;
 
 @RestController
 @Validated
+@CrossOrigin(origins = "http://localhost:3000")
 @RequestMapping("/candidate")
 public class CandidateController {
 	Logger logger = LoggerFactory.getLogger(CandidateController.class);
