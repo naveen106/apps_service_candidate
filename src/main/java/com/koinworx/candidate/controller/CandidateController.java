@@ -32,8 +32,7 @@ public class CandidateController {
 	@Autowired
 	private CandidateService candidateService;
 
-	@Autowired
-	private FilterRegistrationBean filterRegistrationBean;
+
 	@Autowired
 	private FileService fileService;
 	@Autowired

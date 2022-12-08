@@ -1,0 +1,82 @@
+package com.koinworx.candidate.controller;
+
+import com.koinworx.candidate.model.ProposeRequirement;
+import com.koinworx.candidate.repository.ProposeRequirementRepository;
+import com.koinworx.candidate.service.ProposeRequirementService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.mongodb.core.MongoOperations;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
+import java.util.List;
+
+
+@RestController
+@Validated
+@RequestMapping("/propose_requirement")
+public class ProposeRequirementController {
+
+    @Autowired
+    private ProposeRequirementService proposeRequirementService;
+
+    @Autowired
+    private ProposeRequirementRepository proposeRequirementRepository;
+
+    @Autowired
+    private MongoOperations mongoOperations;
+
+    @Autowired
+    private MongoTemplate mongoTemplate;
+
+    @PostMapping("/add")
+    public ProposeRequirement saveProposedRequirement(@Valid @RequestBody ProposeRequirement proposeRequirement){
+        return proposeRequirementService.saveProposedRequirement(proposeRequirement);
+    }
+
+    @GetMapping("/list")
+    public List<ProposeRequirement> getProposedRequirement(){
+        return proposeRequirementService.getProposedRequirement();
+    }
+
+    @GetMapping("/list/{id}")
+    public ProposeRequirement getProposed(@PathVariable("id") String id) {
+        return proposeRequirementService.getProposedRequirement(id);
+    }
+
+
+    @GetMapping("/search_candidateId/{candidateId}")
+    public List<ProposeRequirement> getCandidateByCandidateId(@PathVariable("candidateId") String candidateId){
+        return proposeRequirementService.getCandidateRequirmentByCandidateId(candidateId);
+    }
+
+
+    @GetMapping("/search_requirementId/{requirementId}")
+    public List<ProposeRequirement> getCandidateByRequirementId(@PathVariable("requirementId") String requirementId){
+        return proposeRequirementService.getCandidateRequirmentByRequirementId(requirementId);
+    }
+
+    @GetMapping("/search_firstName/{firstName}")
+    public List<ProposeRequirement> getCandidateRequirementFirstName(@PathVariable("firstName") String firstName){
+
+        return proposeRequirementService.getCandidateRequirmentFirstName(firstName);
+    }
+
+    @GetMapping("/search_lastName/{lastName}")
+    public List<ProposeRequirement> getCandidateRequirementLastName(@PathVariable("lastName") String lastName){
+
+        return proposeRequirementService.getCandidateRequirmentLastName(lastName);
+    }
+
+
+
+
+    @GetMapping("/search_requirementName/{requirementName}")
+    public List<ProposeRequirement> getCandidateByRequirementName(@PathVariable("requirementName") String requirementName){
+
+        return proposeRequirementService.getCandidateByRequirementName(requirementName);
+    }
+
+
+}

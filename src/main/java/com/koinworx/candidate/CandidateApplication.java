@@ -23,9 +23,6 @@ import java.util.List;
 @SpringBootApplication
 @EnableMongoRepositories
 @EnableSwagger2
-@EnableAutoConfiguration
-@EnableConfigurationProperties
-@EnableSpringDataWebSupport
 public class CandidateApplication {
 
 	public static void main(String[] args) {
@@ -35,20 +32,6 @@ public class CandidateApplication {
 	@Bean
 	public RestTemplate restTemplate(){
 		return new RestTemplate();
-	}
-
-	@Bean
-	public WebMvcConfigurer corsConfigurer(){
-		return new WebMvcConfigurer() {
-			@Override
-			public void addCorsMappings(CorsRegistry registry) {
-				registry.addMapping("/**")
-						.allowedOrigins(
-								"http://192.168.1.12:3000",
-								"http://localhost:3000");
-
-			}
-		};
 	}
 
 }

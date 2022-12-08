@@ -10,5 +10,5 @@ import lombok.NoArgsConstructor;
 public class SequenceGenerator {
   
   public long candidateSeqNum; //count or suffix
-  
+  public long candidateRequirementSeqNum;
 }
