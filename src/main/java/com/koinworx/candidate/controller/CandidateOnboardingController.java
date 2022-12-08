@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.unbrokendome.jackson.beanvalidation.BeanValidationModule;
+import org.springframework.web.bind.annotation.CrossOrigin;
 
 import javax.validation.Validation;
 import javax.validation.ValidatorFactory;
@@ -16,6 +17,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:3000")
 @RequestMapping(value = "candidate/onboarding")
 public class CandidateOnboardingController {
   

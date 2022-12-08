@@ -4,6 +4,7 @@ import com.koinworx.candidate.model.OnboardingEmail;
 import com.koinworx.candidate.service.OnboardingEmailService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.CrossOrigin;
 
 import javax.validation.Valid;
 
