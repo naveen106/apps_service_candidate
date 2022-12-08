@@ -16,6 +16,7 @@ import com.koinworx.candidate.model.LoadFile;
 import com.koinworx.candidate.service.FileService;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:3000")
 @RequestMapping("/file")
 public class FileController {
 
