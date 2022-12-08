@@ -56,6 +56,9 @@ public class CandidateController {
 	public List<Candidate> getCandidates() {
 		return candidateService.getCandidate();
 	}
+
+
+
 	@GetMapping("/list/{id}")
 	public Candidate getCandidate(@PathVariable("id") String id) {
 		return candidateService.getCandidate(id);
@@ -65,6 +68,7 @@ public class CandidateController {
 
 		return candidateService.getCandidateName(firstName);
 	}
+
 	@GetMapping("/search")
 	public ResponseEntity<ErrorDetails> getCandidateName(){
 
