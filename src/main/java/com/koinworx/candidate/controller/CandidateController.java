@@ -9,6 +9,7 @@ import com.koinworx.candidate.service.FileService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,10 +29,13 @@ import java.util.List;
 @Validated
 @CrossOrigin(origins = "http://localhost:3000")
 @RequestMapping("/candidate")
+@CrossOrigin(origins = "http://localhost:3000")
 public class CandidateController {
 	Logger logger = LoggerFactory.getLogger(CandidateController.class);
 	@Autowired
 	private CandidateService candidateService;
+
+
 	@Autowired
 	private FileService fileService;
 	@Autowired
@@ -54,6 +58,9 @@ public class CandidateController {
 	public List<Candidate> getCandidates() {
 		return candidateService.getCandidate();
 	}
+
+
+
 	@GetMapping("/list/{id}")
 	public Candidate getCandidate(@PathVariable("id") String id) {
 		return candidateService.getCandidate(id);
@@ -63,6 +70,7 @@ public class CandidateController {
 
 		return candidateService.getCandidateName(firstName);
 	}
+
 	@GetMapping("/search")
 	public ResponseEntity<ErrorDetails> getCandidateName(){
 
