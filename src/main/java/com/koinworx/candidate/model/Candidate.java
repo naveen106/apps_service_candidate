@@ -42,7 +42,7 @@ public class Candidate {
 	@NotNull(message = "email should not be null")
 	private String email;
 	@NotNull(message = "skills should not be null")
-	private  List<String> skills;
+	private List<String> skills;
 	@NotNull(message = "year should not be null")
 	private String experienceInYear;
 	@NotNull(message = "month should not be null")
