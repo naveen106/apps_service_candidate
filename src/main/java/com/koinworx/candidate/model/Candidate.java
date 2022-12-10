@@ -59,6 +59,7 @@ public class Candidate {
 	private String expectedCTCEuroInHand;
 	@NotNull(message = "location should not be null")
 	private String location;
+	
 	@NotNull(message = "value should not be null")
 	private String applicationInProcessWithAnyCompany;
 	private String fileId;
