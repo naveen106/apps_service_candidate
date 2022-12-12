@@ -78,4 +78,26 @@ public class CandidateController {
 		return new ResponseEntity<>(errorDetails, HttpStatus.BAD_REQUEST);
 
 	}
+	
+	@PutMapping("/update")
+	@ResponseBody
+	public String updateCandidate(@RequestBody Candidate candidate){
+		if(candidate == null)
+			 return "candidate must not be null";
+		candidateService.updateCandidate(candidate);
+		return null;
+	}
+	
+	@DeleteMapping("/remove")
+	@ResponseBody
+	public String deleteCandidate(@RequestBody Candidate candidate){
+		if(candidate == null)
+			return "candidate must not be null";
+		candidateService.deleteCandidate(candidate);
+		return null;
+	}
+	
+	
+	
+	
 }
