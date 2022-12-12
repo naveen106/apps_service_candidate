@@ -42,7 +42,7 @@ public class ProposeRequirementController {
         return proposeRequirementService.getProposedRequirement();
     }
 
-    @GetMapping("/list/{id}")
+    @GetMapping("/{id}")
     public ProposeRequirement getProposed(@PathVariable("id") String id) {
         return proposeRequirementService.getProposedRequirement(id);
     }
@@ -74,7 +74,7 @@ public class ProposeRequirementController {
 
 
 
-    @GetMapping("/search_requirementName/{requirementName}")
+    @GetMapping("/requirementName/{requirementName}")
     public List<ProposeRequirement> getCandidateByRequirementName(@PathVariable("requirementName") String requirementName){
 
         return proposeRequirementService.getCandidateByRequirementName(requirementName);

@@ -43,7 +43,7 @@ public class OnboardingCandidateController {
         return onboardingCandidateService.saveOnboardingCandidate(onboardingCandidate);
     }
 
-    @GetMapping("/list/{id}")
+    @GetMapping("/{id}")
     public Object getOnboardingCandidateById(@PathVariable("id") String id) {
         Object list =  restTemplate.getForObject(
                 "http://localhost:8083/proposed/list/"+id,Object.class);
