@@ -18,7 +18,10 @@ public interface CandidateService {
 
 	public Candidate getCandidate(String id);
 	public List<Candidate> getCandidateName(String firstName);
-
+	
+	public void updateCandidate(Candidate candidate);
+	
+	public void deleteCandidate(Candidate candidate);
 
 	public long getCandidateSequenceNo();
 
