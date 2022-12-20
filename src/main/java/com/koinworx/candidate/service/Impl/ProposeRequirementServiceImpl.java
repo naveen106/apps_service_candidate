@@ -5,6 +5,7 @@ import com.koinworx.candidate.model.ProposeRequirement;
 import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.ProposeRequirementRepository;
 import com.koinworx.candidate.service.ProposeRequirementService;
+import com.koinworx.candidate.service.RequirementModuleRestClient;
 import org.apache.tomcat.util.bcel.classfile.Constant;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
@@ -14,6 +15,7 @@ import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
 
 import java.util.List;
 import java.util.Objects;
@@ -32,6 +34,11 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
     @Autowired
     private MongoTemplate mongoTemplate;
 
+    @Autowired
+    RequirementModuleRestClient requirementModuleRestClient;
+    
+    
+    
 
     @Override
     public ProposeRequirement saveProposedRequirement(ProposeRequirement proposeRequirement) {
@@ -85,14 +92,16 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
     }
 
     @Override
-    public List<ProposeRequirement> getCandidateByRequirementName(String requirementName, String candidateId){
+    public List<ProposeRequirement> getRequirements(String requirementName, String candidateId){
     
         Criteria criteria1 = Criteria.where("requirementName").regex(requirementName);
         Criteria criteria2 = Criteria.where("candidateId").ne(candidateId);
         Criteria criteria = new Criteria().andOperator(criteria1,criteria2);
         
         Query query = new Query(criteria);
-        return mongoOperations.find(query,ProposeRequirement.class);
+        List<ProposeRequirement> proposeRequirements = mongoOperations.find(query,ProposeRequirement.class);
+        
+        
     }
 
 

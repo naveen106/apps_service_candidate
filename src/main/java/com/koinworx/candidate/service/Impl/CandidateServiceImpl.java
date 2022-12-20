@@ -62,26 +62,12 @@ public class CandidateServiceImpl implements CandidateService {
 //		query.addCriteria(Criteria.where("firstName").regex(".*a-z.*","i"));
 //		return mongoOperations.find(query,Candidate.class);
 //
-//		Query query = new Query();
-//		query.addCriteria(Criteria.where("firstName").regex("^"+firstName));
-//		List<Candidate> users = mongoTemplate.find(query,Candidate.class);
-//		logger.info("users_"+users.toString());
-//		return users;
-		
-		
-		Criteria criteria1 = Criteria.where("firstName").regex(firstName);
-		Criteria criteria2 = Criteria.where("requirementId").ne(reqId);
-		Criteria criteria = new Criteria().andOperator(criteria1,criteria2);
-		
-		final Query query = new Query(criteria);
-		final List<ProposeRequirement> pr = mongoOperations.find(query, ProposeRequirement.class);
-		
-		final List<Candidate> candidates = new ArrayList<>();
-		for(ProposeRequirement proposeReq : pr){
-			Optional<Candidate> candidate = candidateRepository.findById(proposeReq.getCandidateId());
-			candidate.ifPresent(candidates::add);
-		}
-		return candidates;
+		Query query = new Query();
+		query.addCriteria(Criteria.where("firstName").regex("^"+firstName));
+		List<Candidate> users = mongoTemplate.find(query,Candidate.class);
+		logger.info("users_"+users.toString());
+		return users;
+	
 	}
 
 	@Override
