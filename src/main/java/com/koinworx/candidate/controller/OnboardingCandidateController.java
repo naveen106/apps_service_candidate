@@ -84,6 +84,28 @@ public class OnboardingCandidateController {
         return list;
     }
 
+    @PutMapping("/update")
+    @ResponseBody
+    public String updateOnboardingCandidate(@RequestBody OnboardingCandidate onboardingCandidate ){
+        if(onboardingCandidate == null)
+            return "OnboardingCandidate can't be null";
+        onboardingCandidateService.updateOnboardingCandidate(onboardingCandidate);
+        return null;
+    }
+
+    @DeleteMapping("/remove")
+    @ResponseBody
+    public String deleteOnboardingCandidate(@RequestBody OnboardingCandidate onboardingCandidate ){
+        if(onboardingCandidate == null)
+            return "OnboardingCandidate can't be null";
+        onboardingCandidateService.deleteOnboardingCandidate(onboardingCandidate);
+        return null;
+    }
+
+
+
+
+
 
 
 

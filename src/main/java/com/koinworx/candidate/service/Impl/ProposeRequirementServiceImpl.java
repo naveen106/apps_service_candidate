@@ -113,5 +113,27 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
 
     }
 
+    @Override
+    public void updateProposeRequirement(ProposeRequirement proposeRequirement){
+        Query query = new Query(Criteria.where("id").is(proposeRequirement.getId()));
+        ProposeRequirement dbProposeRequirement = mongoOperations.findOne(query,ProposeRequirement.class);
+
+        if(dbProposeRequirement != null){
+            proposeRequirementRepository.save(proposeRequirement);
+        }
+    }
+
+    @Override
+    public void deleteProposeRequirement (ProposeRequirement  proposeRequirement ){
+        Query query = new Query(Criteria.where("id").is(proposeRequirement.getId()));
+        ProposeRequirement  dbProposeRequirement  = mongoOperations.findOne(query, ProposeRequirement .class);
+
+        if(dbProposeRequirement != null){
+            proposeRequirementRepository.deleteById(proposeRequirement .getId());
+        }
+    }
+
+
+
 
 }

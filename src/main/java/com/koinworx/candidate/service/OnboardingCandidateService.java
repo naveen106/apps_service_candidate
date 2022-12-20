@@ -10,5 +10,9 @@ public interface OnboardingCandidateService {
 
     public long getOnboardingCandidateSequenceNo();
 
+    public void updateOnboardingCandidate(OnboardingCandidate onboardingCandidate);
+
+    public void deleteOnboardingCandidate(OnboardingCandidate onboardingCandidate);
+
 
 }
