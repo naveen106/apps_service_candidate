@@ -8,5 +8,7 @@ public interface OnboardingCandidateService {
 
     public OnboardingCandidate getOnboardingCandidateById(String id);
 
+    public long getOnboardingCandidateSequenceNo();
+
 
 }
