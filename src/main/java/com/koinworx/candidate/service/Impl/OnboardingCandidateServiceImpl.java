@@ -44,4 +44,9 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
         }
         return null;
     }
+    @Override
+    public void updateOnboardingCandidate(OnboardingCandidate onboardingCandidate)
+    {
+
+    }
 }
