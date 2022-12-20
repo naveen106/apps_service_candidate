@@ -17,13 +17,15 @@ public interface CandidateService {
 	public List<Candidate> getCandidate();
 
 	public Candidate getCandidate(String id);
-	public List<Candidate> getCandidateName(String firstName, String reqId);
+	public List<Candidate> getCandidateByName(String firstName, String reqId);
 	
 	public void updateCandidate(Candidate candidate);
 	
 	public void deleteCandidate(Candidate candidate);
-
-	public long getCandidateSequenceNo();
+  
+  List<Candidate> getCandidateName(String firstName);
+  
+  public long getCandidateSequenceNo();
 
 	public String getCurrentDate();
 }

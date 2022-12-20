@@ -1,5 +1,6 @@
 package com.koinworx.candidate.service.Impl;
 
+import com.fasterxml.jackson.databind.annotation.JsonAppend;
 import com.koinworx.candidate.model.Constants;
 import com.koinworx.candidate.model.ProposeRequirement;
 import com.koinworx.candidate.model.SequenceGenerator;
@@ -17,6 +18,7 @@ import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -86,9 +88,8 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
 
         Query query = new Query();
         query.addCriteria(Criteria.where("firstName").regex(firstName));
-        List<ProposeRequirement> users = mongoTemplate.find(query,ProposeRequirement.class);
-//        logger.info("users_"+users.toString());
-        return users;
+        List<ProposeRequirement> proposeRequirement = mongoTemplate.find(query,ProposeRequirement.class);
+        return proposeRequirement;
     }
 
     @Override
@@ -100,7 +101,13 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
         
         Query query = new Query(criteria);
         List<ProposeRequirement> proposeRequirements = mongoOperations.find(query,ProposeRequirement.class);
+        List<String> reqIds = new ArrayList<>();
         
+        for(ProposeRequirement proposeRequirement : proposeRequirements){
+            reqIds.add(proposeRequirement.getRequirementId());
+        }
+        
+        return (List<ProposeRequirement>)requirementModuleRestClient.retreiveRequirementsByIds(reqIds);
         
     }
 

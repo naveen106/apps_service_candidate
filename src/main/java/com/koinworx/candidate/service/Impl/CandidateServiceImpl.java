@@ -2,7 +2,6 @@ package com.koinworx.candidate.service.Impl;
 
 import com.koinworx.candidate.model.Candidate;
 import com.koinworx.candidate.model.Constants;
-import com.koinworx.candidate.model.ProposeRequirement;
 import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.CandidateRepository;
 import com.koinworx.candidate.service.CandidateService;
@@ -57,17 +56,17 @@ public class CandidateServiceImpl implements CandidateService {
 
 
 	@Override
-	public List<Candidate> getCandidateName(String firstName, String reqId){
+	public List<Candidate> getCandidateName(String firstName){
 //		Query query = new Query();
 //		query.addCriteria(Criteria.where("firstName").regex(".*a-z.*","i"));
 //		return mongoOperations.find(query,Candidate.class);
-//
+
 		Query query = new Query();
 		query.addCriteria(Criteria.where("firstName").regex("^"+firstName));
-		List<Candidate> users = mongoTemplate.find(query,Candidate.class);
-		logger.info("users_"+users.toString());
-		return users;
-	
+		List<Candidate> candidate = mongoTemplate.find(query,Candidate.class);
+		logger.info("users_"+candidate.toString());
+		return candidate;
+
 	}
 
 	@Override
@@ -86,6 +85,11 @@ public class CandidateServiceImpl implements CandidateService {
 		
 		return !Objects.isNull(count)? count.getCandidateSeqNum() : increaseBy;
 		
+	}
+	
+	@Override
+	public List<Candidate> getCandidateByName(String firstName, String reqId) {
+		return null;
 	}
 	
 	@Override
