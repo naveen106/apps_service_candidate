@@ -1,9 +1,6 @@
 package com.koinworx.candidate.service;
 
-import com.koinworx.candidate.model.Candidate;
 import com.koinworx.candidate.model.OnboardingCandidate;
-
-import java.util.List;
 
 public interface OnboardingCandidateService {
 
@@ -11,7 +8,11 @@ public interface OnboardingCandidateService {
 
     public OnboardingCandidate getOnboardingCandidateById(String id);
 
-
     public long getOnboardingCandidateSequenceNo();
+
+    public void updateOnboardingCandidate(OnboardingCandidate onboardingCandidate);
+
+    public void deleteOnboardingCandidate(OnboardingCandidate onboardingCandidate);
+
 
 }

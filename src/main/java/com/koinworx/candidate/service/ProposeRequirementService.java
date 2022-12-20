@@ -22,4 +22,9 @@ public interface ProposeRequirementService {
 
     public long getCandidateRequirementSequenceNo();
 
+
+    public void updateProposeRequirement(ProposeRequirement proposeRequirement);
+
+
+    public void  deleteProposeRequirement(ProposeRequirement proposeRequirement );
 }

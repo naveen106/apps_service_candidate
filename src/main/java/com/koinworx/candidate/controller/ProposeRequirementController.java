@@ -70,5 +70,23 @@ public class ProposeRequirementController {
 //        return proposeRequirementService.getCandidateByRequirementName(requirementName, candidateId);
 //    }
 
+    @PutMapping("/update")
+    @ResponseBody
+    public String updateProposeRequirement(@RequestBody ProposeRequirement proposeRequirement ){
+        if(proposeRequirement == null)
+            return "proposeRequirement can't be null";
+        proposeRequirementService.updateProposeRequirement(proposeRequirement);
+        return null;
+    }
+
+    @DeleteMapping("/remove")
+    @ResponseBody
+    public String deleteProposeRequirement(@RequestBody ProposeRequirement proposeRequirement ){
+        if(proposeRequirement == null)
+            return "proposeRequirement can't be null";
+        proposeRequirementService.deleteProposeRequirement(proposeRequirement);
+        return null;
+    }
+
 
 }
