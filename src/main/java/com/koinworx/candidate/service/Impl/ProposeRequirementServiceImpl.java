@@ -79,9 +79,8 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
 
         Query query = new Query();
         query.addCriteria(Criteria.where("firstName").regex(firstName));
-        List<ProposeRequirement> users = mongoTemplate.find(query,ProposeRequirement.class);
-//        logger.info("users_"+users.toString());
-        return users;
+        List<ProposeRequirement> proposeRequirement = mongoTemplate.find(query,ProposeRequirement.class);
+        return proposeRequirement;
     }
 
     @Override
