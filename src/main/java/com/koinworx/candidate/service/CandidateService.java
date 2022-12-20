@@ -17,7 +17,7 @@ public interface CandidateService {
 	public List<Candidate> getCandidate();
 
 	public Candidate getCandidate(String id);
-	public List<Candidate> getCandidateName(String firstName);
+	public List<Candidate> getCandidateName(String firstName, String reqId);
 	
 	public void updateCandidate(Candidate candidate);
 	

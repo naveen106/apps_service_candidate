@@ -2,6 +2,7 @@ package com.koinworx.candidate.service.Impl;
 
 import com.koinworx.candidate.model.Candidate;
 import com.koinworx.candidate.model.Constants;
+import com.koinworx.candidate.model.ProposeRequirement;
 import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.CandidateRepository;
 import com.koinworx.candidate.service.CandidateService;
@@ -17,10 +18,7 @@ import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
 
 import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class CandidateServiceImpl implements CandidateService {
@@ -59,17 +57,31 @@ public class CandidateServiceImpl implements CandidateService {
 
 
 	@Override
-	public List<Candidate> getCandidateName(String firstName){
+	public List<Candidate> getCandidateName(String firstName, String reqId){
 //		Query query = new Query();
 //		query.addCriteria(Criteria.where("firstName").regex(".*a-z.*","i"));
 //		return mongoOperations.find(query,Candidate.class);
-
-		Query query = new Query();
-		query.addCriteria(Criteria.where("firstName").regex("^"+firstName));
-		List<Candidate> users = mongoTemplate.find(query,Candidate.class);
-		logger.info("users_"+users.toString());
-		return users;
-
+//
+//		Query query = new Query();
+//		query.addCriteria(Criteria.where("firstName").regex("^"+firstName));
+//		List<Candidate> users = mongoTemplate.find(query,Candidate.class);
+//		logger.info("users_"+users.toString());
+//		return users;
+		
+		
+		Criteria criteria1 = Criteria.where("firstName").regex(firstName);
+		Criteria criteria2 = Criteria.where("requirementId").ne(reqId);
+		Criteria criteria = new Criteria().andOperator(criteria1,criteria2);
+		
+		final Query query = new Query(criteria);
+		final List<ProposeRequirement> pr = mongoOperations.find(query, ProposeRequirement.class);
+		
+		final List<Candidate> candidates = new ArrayList<>();
+		for(ProposeRequirement proposeReq : pr){
+			Optional<Candidate> candidate = candidateRepository.findById(proposeReq.getCandidateId());
+			candidate.ifPresent(candidates::add);
+		}
+		return candidates;
 	}
 
 	@Override

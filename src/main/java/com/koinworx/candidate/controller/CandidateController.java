@@ -64,10 +64,10 @@ public class CandidateController {
 	public Candidate getCandidate(@PathVariable("id") String id) {
 		return candidateService.getCandidate(id);
 	}
-	@GetMapping("/search/{firstName}")
-	public List<Candidate> getCandidateName(@PathVariable("firstName") String firstName){
+	@GetMapping("/search/{firstName}/{reqId}")
+	public List<Candidate> getCandidateName(@PathVariable("firstName") String firstName, @PathVariable("reqId") String reqId){
 
-		return candidateService.getCandidateName(firstName);
+		return candidateService.getCandidateName(firstName, reqId);
 	}
 
 	@GetMapping("/search")
