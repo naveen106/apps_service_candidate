@@ -107,6 +107,7 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
             reqIds.add(proposeRequirement.getRequirementId());
         }
         
+        
         return (List<ProposeRequirement>)requirementModuleRestClient.retreiveRequirementsByIds(reqIds);
         
     }
