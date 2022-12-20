@@ -59,25 +59,15 @@ public class ProposeRequirementController {
         return proposeRequirementService.getCandidateRequirmentByRequirementId(requirementId);
     }
 
-    @GetMapping("/search_firstName/{firstName}")
+    @GetMapping("/search_firstName/{firstName}/")
     public List<ProposeRequirement> getCandidateRequirementFirstName(@PathVariable("firstName") String firstName){
-
         return proposeRequirementService.getCandidateRequirmentFirstName(firstName);
     }
+    
 
-    @GetMapping("/search_lastName/{lastName}")
-    public List<ProposeRequirement> getCandidateRequirementLastName(@PathVariable("lastName") String lastName){
-
-        return proposeRequirementService.getCandidateRequirmentLastName(lastName);
-    }
-
-
-
-
-    @GetMapping("/requirementName/{requirementName}")
-    public List<ProposeRequirement> getCandidateByRequirementName(@PathVariable("requirementName") String requirementName){
-
-        return proposeRequirementService.getCandidateByRequirementName(requirementName);
+    @GetMapping("/{requirementName}/{candidateId}")
+    public List<ProposeRequirement> getCandidateByRequirementName(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId){
+        return proposeRequirementService.getCandidateByRequirementName(requirementName, candidateId);
     }
 
 

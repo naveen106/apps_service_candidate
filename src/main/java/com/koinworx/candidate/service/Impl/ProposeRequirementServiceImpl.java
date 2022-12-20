@@ -78,44 +78,27 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
 //		return mongoOperations.find(query,Candidate.class);
 
         Query query = new Query();
-        query.addCriteria(Criteria.where("firstName").regex("^"+firstName));
+        query.addCriteria(Criteria.where("firstName").regex(firstName));
         List<ProposeRequirement> users = mongoTemplate.find(query,ProposeRequirement.class);
 //        logger.info("users_"+users.toString());
         return users;
     }
 
     @Override
-    public List<ProposeRequirement> getCandidateRequirmentLastName(String lastName){
-//		Query query = new Query();
-//		query.addCriteria(Criteria.where("firstName").regex(".*a-z.*","i"));
-//		return mongoOperations.find(query,Candidate.class);
-
-        Query query = new Query();
-        query.addCriteria(Criteria.where("lastName").regex("^"+lastName));
-        List<ProposeRequirement> users = mongoTemplate.find(query,ProposeRequirement.class);
-//        logger.info("users_"+users.toString());
-        return users;
-    }
-
-
-
-    @Override
-    public List<ProposeRequirement> getCandidateByRequirementName(String requirementName){
-//		Query query = new Query();
-//		query.addCriteria(Criteria.where("firstName").regex(".*a-z.*","i"));
-//		return mongoOperations.find(query,Candidate.class);
-
-        Query query = new Query();
-        query.addCriteria(Criteria.where("requirementName").regex("^"+requirementName));
-        List<ProposeRequirement> users = mongoTemplate.find(query,ProposeRequirement.class);
-//        logger.info("users_"+users.toString());
-        return users;
+    public List<ProposeRequirement> getCandidateByRequirementName(String requirementName, String candidateId){
+    
+        Criteria criteria1 = Criteria.where("requirementName").regex(requirementName);
+        Criteria criteria2 = Criteria.where("candidateId").ne(candidateId);
+        Criteria criteria = new Criteria().andOperator(criteria1,criteria2);
+        
+        Query query = new Query(criteria);
+        return mongoOperations.find(query,ProposeRequirement.class);
     }
 
 
     @Override
     public long getCandidateRequirementSequenceNo() {
-
+        
         final long increaseBy = 1;
 
         Query query = new Query(Criteria.where("candidateRequirmentSeqName").is(Constants.candidateRequirmentSeqName));
