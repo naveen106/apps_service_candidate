@@ -27,8 +27,8 @@ public class CandidateApplicationTests {
 	@MockBean
 	private CandidateRepository repository;
 
-	List<Integer> addSkills;
-	List<Integer> addSkillsNegative;
+	List<String> addSkills;
+	List<String> addSkillsNegative;
 
 	public void setAddSkills(List<Integer> addSkills) {
 		addSkills.add(1);
@@ -36,21 +36,19 @@ public class CandidateApplicationTests {
 		addSkills.add(3);
 	}
 
-	public List<Integer> getAddSkills() {
+	public List<String> getAddSkills() {
 		return addSkills;
 	}
 
-	public void setaddSkillsNegative(List<Integer> addSkillsNegative){
-		addSkillsNegative.add(-1);
-		addSkillsNegative.add(-2);
-		addSkillsNegative.add(-3);
+	public void setaddSkillsNegative(List<String> addSkillsNegative){
+		addSkillsNegative.add("Web Developer");
+		//addSkillsNegative.add(-2);
+		//addSkillsNegative.add(-3);
 	}
 
-	public List<Integer> getAddSkillsNegative(){
+	public List<String> getAddSkillsNegative(){
 		return addSkillsNegative;
 	}
-
-
 
 	@Test
 	public void saveCandidateTest() {
@@ -61,7 +59,7 @@ public class CandidateApplicationTests {
 		candidate.setLastName("Bhandari");
 		candidate.setPhone("5789857556");
 		candidate.setEmail("arvind.bhandari@koinworx.com");
-	    candidate.setSkills(getAddSkills());
+		candidate.setSkills(getAddSkills());
 		candidate.setExperienceInYear("2");
 		candidate.setExperienceInMonth("2");
 		candidate.setNoticePeriod("6 month");
@@ -69,7 +67,7 @@ public class CandidateApplicationTests {
 		candidate.setExpectedCTCRS("25000");
 		candidate.setExpectedCTCEuroGross("350000");
 		candidate.setExpectedCTCEuroInHand("300000");
-		candidate.setLocation(12L);
+		candidate.setLocation("India");
 		candidate.setApplicationInProcessWithAnyCompany("na");
 		candidate.setFileId("7898");
 		candidate.setCreatedDate("24-11-2022");
@@ -83,7 +81,7 @@ public class CandidateApplicationTests {
 	}
 	@Test
 	public void getCandidateTest() {
-		when(repository.findAll()).thenReturn(Stream.of(new Candidate("1","Asif","Pathan","1234","arvind.bhandari@koinworx.com",getAddSkills(),"3","2","2","6","2","3","3",12L,"na","7","12",1,new Date(25-11-2022),1,Boolean.TRUE)).collect(Collectors.toList()));
+		when(repository.findAll()).thenReturn(Stream.of(new Candidate("1","Asif","Pathan","1234","arvind.bhandari@koinworx.com",getAddSkills(),"3","2","2","6","2","3","3","na","na","7","12",1,new Date(25-11-2022),1,Boolean.TRUE)).collect(Collectors.toList()));
 		assertEquals(1,service.getCandidate().size());
 
 	}
@@ -98,7 +96,7 @@ public class CandidateApplicationTests {
 		candidate.setLastName("Bhandari");
 		candidate.setPhone("5789857556");
 		candidate.setEmail("arvind.bhandari@koinworx.com");
-        candidate.setSkills(getAddSkills());
+		candidate.setSkills(getAddSkills());
 		candidate.setExperienceInYear("2");
 		candidate.setExperienceInMonth("2");
 		candidate.setNoticePeriod("6 month");
@@ -106,7 +104,7 @@ public class CandidateApplicationTests {
 		candidate.setExpectedCTCRS("25000");
 		candidate.setExpectedCTCEuroGross("350000");
 		candidate.setExpectedCTCEuroInHand("300000");
-		candidate.setLocation(12L);
+		candidate.setLocation("India");
 		candidate.setApplicationInProcessWithAnyCompany("na");
 		candidate.setFileId("7898");
 		candidate.setCreatedDate("24-11-2022");
@@ -170,7 +168,8 @@ public class CandidateApplicationTests {
 		candidate.setLastName("Bhandari");
 		candidate.setPhone("5789857556");
 		candidate.setEmail("arvind.bhandari@koinworx.com");
-		candidate.setSkills(getAddSkillsNegative());
+		//candidate.setSkills(getAddSkillsNegative());
+		candidate.setSkills(addSkills);
 		candidate.setExperienceInYear("2");
 		candidate.setExperienceInMonth("2");
 		candidate.setNoticePeriod("6 month");
@@ -178,7 +177,7 @@ public class CandidateApplicationTests {
 		candidate.setExpectedCTCRS("25000");
 		candidate.setExpectedCTCEuroGross("350000");
 		candidate.setExpectedCTCEuroInHand("300000");
-		candidate.setLocation(12L);
+		candidate.setLocation("India");
 		candidate.setApplicationInProcessWithAnyCompany("na");
 		candidate.setFileId("7898");
 		candidate.setCreatedDate("24-11-2022");

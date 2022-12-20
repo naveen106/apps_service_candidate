@@ -17,10 +17,7 @@ import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
 
 import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class CandidateServiceImpl implements CandidateService {
@@ -66,9 +63,9 @@ public class CandidateServiceImpl implements CandidateService {
 
 		Query query = new Query();
 		query.addCriteria(Criteria.where("firstName").regex("^"+firstName));
-		List<Candidate> users = mongoTemplate.find(query,Candidate.class);
-		logger.info("users_"+users.toString());
-		return users;
+		List<Candidate> candidate = mongoTemplate.find(query,Candidate.class);
+		logger.info("users_"+candidate.toString());
+		return candidate;
 
 	}
 
@@ -89,7 +86,30 @@ public class CandidateServiceImpl implements CandidateService {
 		return !Objects.isNull(count)? count.getCandidateSeqNum() : increaseBy;
 		
 	}
-
+	
+	@Override
+	public List<Candidate> getCandidateByName(String firstName, String reqId) {
+		return null;
+	}
+	
+	@Override
+	public void updateCandidate(Candidate candidate) {
+		Query query = new Query(Criteria.where("id").is(candidate.getId()));
+		Candidate dbCandidate = mongoOperations.findOne(query,Candidate.class);
+		
+		if(dbCandidate != null)
+			candidateRepository.save(candidate);
+	}
+	
+	@Override
+	public void deleteCandidate(Candidate candidate) {
+		Query query = new Query(Criteria.where("id").is(candidate.getId()));
+		Candidate dbCandidate = mongoOperations.findOne(query,Candidate.class);
+		
+		if(dbCandidate != null)
+			candidateRepository.deleteById(candidate.getId());
+	}
+	
 	@Override
 	public String getCurrentDate() {
 		SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss");

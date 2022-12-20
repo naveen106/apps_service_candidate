@@ -1,10 +1,12 @@
 package com.koinworx.candidate.service.Impl;
 
+import com.fasterxml.jackson.databind.annotation.JsonAppend;
 import com.koinworx.candidate.model.Constants;
 import com.koinworx.candidate.model.ProposeRequirement;
 import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.ProposeRequirementRepository;
 import com.koinworx.candidate.service.ProposeRequirementService;
+import com.koinworx.candidate.service.RequirementModuleRestClient;
 import org.apache.tomcat.util.bcel.classfile.Constant;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
@@ -14,7 +16,9 @@ import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -32,6 +36,11 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
     @Autowired
     private MongoTemplate mongoTemplate;
 
+    @Autowired
+    RequirementModuleRestClient requirementModuleRestClient;
+    
+    
+    
 
     @Override
     public ProposeRequirement saveProposedRequirement(ProposeRequirement proposeRequirement) {
@@ -78,44 +87,35 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
 //		return mongoOperations.find(query,Candidate.class);
 
         Query query = new Query();
-        query.addCriteria(Criteria.where("firstName").regex("^"+firstName));
-        List<ProposeRequirement> users = mongoTemplate.find(query,ProposeRequirement.class);
-//        logger.info("users_"+users.toString());
-        return users;
+        query.addCriteria(Criteria.where("firstName").regex(firstName));
+        List<ProposeRequirement> proposeRequirement = mongoTemplate.find(query,ProposeRequirement.class);
+        return proposeRequirement;
     }
 
     @Override
-    public List<ProposeRequirement> getCandidateRequirmentLastName(String lastName){
-//		Query query = new Query();
-//		query.addCriteria(Criteria.where("firstName").regex(".*a-z.*","i"));
-//		return mongoOperations.find(query,Candidate.class);
-
-        Query query = new Query();
-        query.addCriteria(Criteria.where("lastName").regex("^"+lastName));
-        List<ProposeRequirement> users = mongoTemplate.find(query,ProposeRequirement.class);
-//        logger.info("users_"+users.toString());
-        return users;
-    }
-
-
-
-    @Override
-    public List<ProposeRequirement> getCandidateByRequirementName(String requirementName){
-//		Query query = new Query();
-//		query.addCriteria(Criteria.where("firstName").regex(".*a-z.*","i"));
-//		return mongoOperations.find(query,Candidate.class);
-
-        Query query = new Query();
-        query.addCriteria(Criteria.where("requirementName").regex("^"+requirementName));
-        List<ProposeRequirement> users = mongoTemplate.find(query,ProposeRequirement.class);
-//        logger.info("users_"+users.toString());
-        return users;
+    public List<ProposeRequirement> getRequirements(String requirementName, String candidateId){
+    
+        Criteria criteria1 = Criteria.where("requirementName").regex(requirementName);
+        Criteria criteria2 = Criteria.where("candidateId").ne(candidateId);
+        Criteria criteria = new Criteria().andOperator(criteria1,criteria2);
+        
+        Query query = new Query(criteria);
+        List<ProposeRequirement> proposeRequirements = mongoOperations.find(query,ProposeRequirement.class);
+        List<String> reqIds = new ArrayList<>();
+        
+        for(ProposeRequirement proposeRequirement : proposeRequirements){
+            reqIds.add(proposeRequirement.getRequirementId());
+        }
+        
+        
+        return (List<ProposeRequirement>)requirementModuleRestClient.retreiveRequirementsByIds(reqIds);
+        
     }
 
 
     @Override
     public long getCandidateRequirementSequenceNo() {
-
+        
         final long increaseBy = 1;
 
         Query query = new Query(Criteria.where("candidateRequirmentSeqName").is(Constants.candidateRequirmentSeqName));
