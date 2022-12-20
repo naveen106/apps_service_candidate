@@ -93,7 +93,7 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
     }
 
     @Override
-    public List<ProposeRequirement> getRequirements(String requirementName, String candidateId){
+    public Object getRequirements(String requirementName, String candidateId){
     
         Criteria criteria1 = Criteria.where("requirementName").regex(requirementName);
         Criteria criteria2 = Criteria.where("candidateId").ne(candidateId);
@@ -108,7 +108,7 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
         }
         
         
-        return (List<ProposeRequirement>)requirementModuleRestClient.retreiveRequirementsByIds(reqIds);
+        return requirementModuleRestClient.retreiveRequirementsByIds(reqIds);
         
     }
 

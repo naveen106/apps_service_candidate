@@ -76,7 +76,7 @@ public class CandidateController {
 //	}
 //
 	  @GetMapping("/{requirementName}/{candidateId}")
-    public List<ProposeRequirement> getRequirements(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId){
+    public Object getRequirements(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId){
         return proposeRequirementService.getRequirements(requirementName, candidateId);
     }
 	

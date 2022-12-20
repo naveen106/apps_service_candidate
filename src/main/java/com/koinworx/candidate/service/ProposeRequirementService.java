@@ -18,7 +18,7 @@ public interface ProposeRequirementService {
 
     public List<ProposeRequirement> getCandidateRequirmentFirstName(String firstName);
 
-    public List<ProposeRequirement> getRequirements(String requirementName, String candidateId);
+    public Object getRequirements(String requirementName, String candidateId);
 
     public long getCandidateRequirementSequenceNo();
 
