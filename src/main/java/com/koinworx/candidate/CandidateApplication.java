@@ -13,6 +13,7 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
+import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.PathMatchConfigurer;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -24,7 +25,8 @@ import java.util.List;
 @EnableMongoRepositories
 @EnableSwagger2
 public class CandidateApplication {
-
+	
+	private static String reqBaseUrl = "http://localhost:8181/requirement";
 	public static void main(String[] args) {
 		SpringApplication.run(CandidateApplication.class, args);
 	}
@@ -34,4 +36,9 @@ public class CandidateApplication {
 		return new RestTemplate();
 	}
 
+	@Bean
+	WebClient requirementWebClient(){
+		return	WebClient.create(reqBaseUrl);
+	}
+	
 }

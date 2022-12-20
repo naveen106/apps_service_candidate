@@ -36,8 +36,6 @@ public class ProposeRequirementTest {
         proposeRequirement.setId("1");
         proposeRequirement.setCandidateId("1");
         proposeRequirement.setRequirementId("1");
-        proposeRequirement.setFirstName("Asif");
-        proposeRequirement.setLastName("Pathan");
         proposeRequirement.setRequirementName("java");
         proposeRequirement.setOnboardingStatus("None");
 
@@ -48,7 +46,7 @@ public class ProposeRequirementTest {
 
     @Test
     public void getProposeRequirementTest() {
-        when(proposeRequirementRepository.findAll()).thenReturn(Stream.of(new ProposeRequirement("1","1","1","Asif","Pathan","java","None")).collect(Collectors.toList()));
+        when(proposeRequirementRepository.findAll()).thenReturn(Stream.of(new ProposeRequirement("1","1","1","java","None")).collect(Collectors.toList()));
         assertEquals(1,proposeRequirementService.getProposedRequirement().size());
 
     }
@@ -60,13 +58,11 @@ public class ProposeRequirementTest {
         proposeRequirement.setId(id);
         proposeRequirement.setCandidateId("1");
         proposeRequirement.setRequirementId("1");
-        proposeRequirement.setFirstName("Asif");
-        proposeRequirement.setLastName("Pathan");
         proposeRequirement.setRequirementName("java");
         proposeRequirement.setOnboardingStatus("None");
 
         Mockito.when(proposeRequirementRepository.findById(id)).thenReturn(Optional.of(proposeRequirement));
-        assertEquals("Asif", proposeRequirementService.getProposedRequirement(id).getFirstName());
+        assertEquals("Asif", proposeRequirementService.getProposedRequirement(id).getRequirementName());
 
     }
 
@@ -76,16 +72,12 @@ public class ProposeRequirementTest {
         proposeRequirement.setId("1");
         proposeRequirement.setCandidateId(null);
         proposeRequirement.setRequirementId(null);
-        proposeRequirement.setFirstName(null);
-        proposeRequirement.setLastName(null);
         proposeRequirement.setRequirementName(null);
         proposeRequirement.setOnboardingStatus(null);
 
         Mockito.when(proposeRequirementRepository.save(proposeRequirement)).thenReturn(proposeRequirement);
         assertNull("Candidate Id should not be null", proposeRequirementService.saveProposedRequirement(proposeRequirement).getCandidateId());
         assertNull("Requirement Id should not be null", proposeRequirementService.saveProposedRequirement(proposeRequirement).getRequirementId());
-        assertNull("First Name should not be null", proposeRequirementService.saveProposedRequirement(proposeRequirement).getFirstName());
-        assertNull("Last Name should not be null", proposeRequirementService.saveProposedRequirement(proposeRequirement).getLastName());
         assertNull("Requirement Name should not be null", proposeRequirementService.saveProposedRequirement(proposeRequirement).getRequirementName());
         assertNull("Onboarding Status should not be null", proposeRequirementService.saveProposedRequirement(proposeRequirement).getOnboardingStatus());
     }

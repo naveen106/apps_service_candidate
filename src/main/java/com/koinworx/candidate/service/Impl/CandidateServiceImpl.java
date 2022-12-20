@@ -17,10 +17,7 @@ import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
 
 import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class CandidateServiceImpl implements CandidateService {
@@ -88,6 +85,11 @@ public class CandidateServiceImpl implements CandidateService {
 		
 		return !Objects.isNull(count)? count.getCandidateSeqNum() : increaseBy;
 		
+	}
+	
+	@Override
+	public List<Candidate> getCandidateByName(String firstName, String reqId) {
+		return null;
 	}
 	
 	@Override
