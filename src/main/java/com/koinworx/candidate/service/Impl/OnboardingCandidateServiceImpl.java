@@ -72,4 +72,24 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
         return !Objects.isNull(count)? count.getCandidateOnboardingSeqNum() : increaseBy;
 
     }
+
+    @Override
+    public void updateOnboardingCandidate(OnboardingCandidate onboardingCandidate) {
+        Query query = new Query(Criteria.where("id").is(onboardingCandidate.getId()));
+        OnboardingCandidate dbOnboardingCandidate = mongoOperations.findOne(query, OnboardingCandidate.class);
+
+        if (dbOnboardingCandidate!= null) {
+            onboardingCandidateRepository.save(onboardingCandidate);
+        }
+    }
+
+    @Override
+    public void deleteOnboardingCandidate(OnboardingCandidate onboardingCandidate) {
+        Query query = new Query(Criteria.where("id").is(onboardingCandidate.getId()));
+        OnboardingCandidate dbOnboardingCandidate = mongoOperations.findOne(query,OnboardingCandidate.class);
+
+        if (dbOnboardingCandidate != null) {
+            onboardingCandidateRepository.deleteById(onboardingCandidate.getId());
+        }
+    }
 }
