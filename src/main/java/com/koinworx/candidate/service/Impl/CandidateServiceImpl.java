@@ -66,9 +66,9 @@ public class CandidateServiceImpl implements CandidateService {
 
 		Query query = new Query();
 		query.addCriteria(Criteria.where("firstName").regex("^"+firstName));
-		List<Candidate> users = mongoTemplate.find(query,Candidate.class);
-		logger.info("users_"+users.toString());
-		return users;
+		List<Candidate> candidate = mongoTemplate.find(query,Candidate.class);
+		logger.info("users_"+candidate.toString());
+		return candidate;
 
 	}
 
