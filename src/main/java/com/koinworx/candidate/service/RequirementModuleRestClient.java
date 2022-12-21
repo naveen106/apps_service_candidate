@@ -12,7 +12,7 @@ import java.util.Map;
 
 @Service
 public class RequirementModuleRestClient {
-  private final String baseUrl = "http://koinworx_requirement:8181/requirement";
+  private final String baseUrl = "http://koinworx_requirement:8080/requirement";
   private final WebClient webClient = WebClient.create(baseUrl);
   
   public List<Requirement> retreiveRequirementsByName(String name){
