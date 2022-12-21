@@ -1,10 +1,13 @@
 package com.koinworx.candidate.service.Impl;
 
+import com.fasterxml.jackson.databind.annotation.JsonAppend;
 import com.koinworx.candidate.model.Constants;
 import com.koinworx.candidate.model.ProposeRequirement;
+import com.koinworx.candidate.model.Requirement;
 import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.ProposeRequirementRepository;
 import com.koinworx.candidate.service.ProposeRequirementService;
+import com.koinworx.candidate.service.RequirementModuleRestClient;
 import org.apache.tomcat.util.bcel.classfile.Constant;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
@@ -14,10 +17,13 @@ import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 
 @Service
@@ -32,6 +38,11 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
     @Autowired
     private MongoTemplate mongoTemplate;
 
+    @Autowired
+    RequirementModuleRestClient requirementModuleRestClient;
+    
+    
+    
 
     @Override
     public ProposeRequirement saveProposedRequirement(ProposeRequirement proposeRequirement) {
@@ -83,17 +94,7 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
         return proposeRequirement;
     }
 
-    @Override
-    public List<ProposeRequirement> getCandidateByRequirementName(String requirementName, String candidateId){
-    
-        Criteria criteria1 = Criteria.where("requirementName").regex(requirementName);
-        Criteria criteria2 = Criteria.where("candidateId").ne(candidateId);
-        Criteria criteria = new Criteria().andOperator(criteria1,criteria2);
-        
-        Query query = new Query(criteria);
-        return mongoOperations.find(query,ProposeRequirement.class);
-    }
-
+   
 
     @Override
     public long getCandidateRequirementSequenceNo() {

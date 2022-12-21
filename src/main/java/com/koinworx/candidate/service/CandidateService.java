@@ -4,6 +4,7 @@ import java.security.Principal;
 import java.util.List;
 
 import com.koinworx.candidate.model.Candidate;
+import com.koinworx.candidate.model.Requirement;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -17,13 +18,16 @@ public interface CandidateService {
 	public List<Candidate> getCandidate();
 
 	public Candidate getCandidate(String id);
-	public List<Candidate> getCandidateName(String firstName);
+	
+	List<Requirement> getRequirements(String requirementName, String candidateId);
+	
+	public List<Candidate> getCandidateByFirstName(String firstName);
 	
 	public void updateCandidate(Candidate candidate);
 	
 	public void deleteCandidate(Candidate candidate);
-
-	public long getCandidateSequenceNo();
+  
+  public long getCandidateSequenceNo();
 
 	public String getCurrentDate();
 }

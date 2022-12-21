@@ -65,11 +65,7 @@ public class ProposeRequirementController {
     }
     
 
-    @GetMapping("/{requirementName}/{candidateId}")
-    public List<ProposeRequirement> getCandidateByRequirementName(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId){
-        return proposeRequirementService.getCandidateByRequirementName(requirementName, candidateId);
-    }
-
+ 
     @PutMapping("/update")
     @ResponseBody
     public String updateProposeRequirement(@RequestBody ProposeRequirement proposeRequirement ){
