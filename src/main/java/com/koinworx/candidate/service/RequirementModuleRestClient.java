@@ -18,6 +18,7 @@ public class RequirementModuleRestClient {
   public List<Requirement> retreiveRequirementsByName(String name){
 //    Map<String, String> pathVariables = new HashMap<>();
 //    pathVariables.put("requirementName", requirementName);
+    
     return webClient.get()
         .uri("/getByReqName/{name}",name)
         .retrieve()
