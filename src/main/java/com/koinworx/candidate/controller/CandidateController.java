@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.koinworx.candidate.exception.ErrorDetails;
 import com.koinworx.candidate.model.Candidate;
 import com.koinworx.candidate.model.ProposeRequirement;
+import com.koinworx.candidate.model.Requirement;
 import com.koinworx.candidate.repository.CandidateRepository;
 import com.koinworx.candidate.service.CandidateService;
 import com.koinworx.candidate.service.FileService;
@@ -35,8 +36,6 @@ public class CandidateController {
 	Logger logger = LoggerFactory.getLogger(CandidateController.class);
 	@Autowired
 	private CandidateService candidateService;
-
-
 	@Autowired
 	private FileService fileService;
 	@Autowired
@@ -75,11 +74,13 @@ public class CandidateController {
 //		return candidateService.getCandidateName(firstName, reqId);
 //	}
 //
-	  @GetMapping("/{requirementName}/{candidateId}")
-    public Object getRequirements(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId){
-        return proposeRequirementService.getRequirements(requirementName, candidateId);
+	  @GetMapping("/{candidateId}/{requirementName}")
+    public List<Requirement> getRequirements(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId){
+        return candidateService.getRequirements(requirementName, candidateId);
     }
 	
+		
+		
 	@GetMapping("/search")
 	public ResponseEntity<ErrorDetails> getCandidateName(){
 
@@ -87,6 +88,12 @@ public class CandidateController {
 		ErrorDetails errorDetails = new ErrorDetails(new Date(), errorMessageDescription);
 		return new ResponseEntity<>(errorDetails, HttpStatus.BAD_REQUEST);
 
+	}
+	
+	
+	@GetMapping("/search/{firstName")
+	public List<Candidate> getCandidateByFirstName(@PathVariable String firstName){
+		return candidateService.getCandidateByFirstName(firstName);
 	}
 	
 	@PutMapping("/update")

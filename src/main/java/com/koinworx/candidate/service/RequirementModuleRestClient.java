@@ -1,5 +1,6 @@
 package com.koinworx.candidate.service;
 
+import com.koinworx.candidate.model.Requirement;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.BodyInserters;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -11,14 +12,13 @@ public class RequirementModuleRestClient {
   private final String baseUrl = "http://localhost:8181/requirement";
   private final WebClient webClient = WebClient.create(baseUrl);
   
-  public Object retreiveRequirementsByIds(List<String> idList){
-    return webClient.post()
-        .uri("/getByIds")
-        .body(BodyInserters.fromPublisher(Mono.just(idList), List.class))
+  public List<Requirement> retreiveRequirementsByName(String name){
+    return webClient.get()
+        .uri("/getByReqName",name)
         .retrieve()
-        .bodyToMono(Object.class);
-        //.subscribe();
-
+        .bodyToFlux(Requirement.class)
+        .collectList()
+        .block();
   }
   
 }
