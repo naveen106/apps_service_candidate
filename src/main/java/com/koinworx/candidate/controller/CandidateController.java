@@ -91,7 +91,7 @@ public class CandidateController {
 	}
 	
 	
-	@GetMapping("/search/{firstName")
+	@GetMapping("/search/{firstName}")
 	public List<Candidate> getCandidateByFirstName(@PathVariable String firstName){
 		return candidateService.getCandidateByFirstName(firstName);
 	}
