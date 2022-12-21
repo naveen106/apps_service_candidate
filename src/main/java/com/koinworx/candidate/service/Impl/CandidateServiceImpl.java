@@ -77,8 +77,10 @@ public class CandidateServiceImpl implements CandidateService {
 		Criteria criteria = Criteria.where("requirementName").regex(requirementName);
 		Query query = new Query(criteria);
 		List<ProposeRequirement> proposeRequirements = mongoOperations.find(query, ProposeRequirement.class);
-	    if(proposeRequirements.size()==0)
+	 
+		if(proposeRequirements.size()==0)
 			return allRequirements;
+			
 		List<Requirement>filteredList = allRequirements.stream().
 				filter(r -> proposeRequirements.stream().
 						//if requirement name matches and candidateId doesn't
