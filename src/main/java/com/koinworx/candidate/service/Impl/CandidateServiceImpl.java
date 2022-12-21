@@ -1,10 +1,9 @@
 package com.koinworx.candidate.service.Impl;
 
-import com.koinworx.candidate.model.Candidate;
-import com.koinworx.candidate.model.Constants;
-import com.koinworx.candidate.model.SequenceGenerator;
+import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.CandidateRepository;
 import com.koinworx.candidate.service.CandidateService;
+import com.koinworx.candidate.service.RequirementModuleRestClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +17,7 @@ import org.springframework.stereotype.Service;
 
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class CandidateServiceImpl implements CandidateService {
@@ -29,6 +29,9 @@ public class CandidateServiceImpl implements CandidateService {
 
 	@Autowired
 	private MongoTemplate mongoTemplate;
+	
+	@Autowired
+	RequirementModuleRestClient requirementModuleRestClient;
 	
 	@Override
 	public Candidate saveCandidate(Candidate candidate){
@@ -53,10 +56,33 @@ public class CandidateServiceImpl implements CandidateService {
 		}
 		return null;
 	}
-
-
+	
 	@Override
-	public List<Candidate> getCandidateName(String firstName){
+	public List<Requirement> getRequirements(String requirementName, String candidateId){
+		
+		List<Requirement> allRequirements = requirementModuleRestClient.retreiveRequirementsByName(requirementName);
+		
+		Criteria criteria1 = Criteria.where("requirementName").is(requirementName);
+		Criteria criteria2 = Criteria.where("candidateId").ne(candidateId);
+		Criteria criteria = new Criteria().andOperator(criteria1,criteria2);
+		Query query = new Query(criteria);
+		
+		List<ProposeRequirement> proposeRequirements = mongoOperations.find(query,ProposeRequirement.class);
+		
+		List<Requirement>filteredList = allRequirements.stream().
+				filter(r -> proposeRequirements.stream().
+						//if requirement name matches and candidateId doesn't
+								anyMatch(pr -> pr.getRequirementName().equals(r.getRequirementName()) && !pr.getCandidateId().equals(candidateId))
+				)
+				.collect(Collectors.toList());
+		
+		return filteredList;
+		
+	}
+
+	
+	@Override
+	public List<Candidate> getCandidateByFirstName(String firstName){
 //		Query query = new Query();
 //		query.addCriteria(Criteria.where("firstName").regex(".*a-z.*","i"));
 //		return mongoOperations.find(query,Candidate.class);
@@ -85,11 +111,6 @@ public class CandidateServiceImpl implements CandidateService {
 		
 		return !Objects.isNull(count)? count.getCandidateSeqNum() : increaseBy;
 		
-	}
-	
-	@Override
-	public List<Candidate> getCandidateByName(String firstName, String reqId) {
-		return null;
 	}
 	
 	@Override

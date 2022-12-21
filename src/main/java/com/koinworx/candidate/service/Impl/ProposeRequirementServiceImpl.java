@@ -3,6 +3,7 @@ package com.koinworx.candidate.service.Impl;
 import com.fasterxml.jackson.databind.annotation.JsonAppend;
 import com.koinworx.candidate.model.Constants;
 import com.koinworx.candidate.model.ProposeRequirement;
+import com.koinworx.candidate.model.Requirement;
 import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.ProposeRequirementRepository;
 import com.koinworx.candidate.service.ProposeRequirementService;
@@ -22,6 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 
 @Service
@@ -92,26 +94,7 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
         return proposeRequirement;
     }
 
-    @Override
-    public Object getRequirements(String requirementName, String candidateId){
-    
-        Criteria criteria1 = Criteria.where("requirementName").regex(requirementName);
-        Criteria criteria2 = Criteria.where("candidateId").ne(candidateId);
-        Criteria criteria = new Criteria().andOperator(criteria1,criteria2);
-        
-        Query query = new Query(criteria);
-        List<ProposeRequirement> proposeRequirements = mongoOperations.find(query,ProposeRequirement.class);
-        List<String> reqIds = new ArrayList<>();
-        
-        for(ProposeRequirement proposeRequirement : proposeRequirements){
-            reqIds.add(proposeRequirement.getRequirementId());
-        }
-        
-        
-        return requirementModuleRestClient.retreiveRequirementsByIds(reqIds);
-        
-    }
-
+   
 
     @Override
     public long getCandidateRequirementSequenceNo() {
