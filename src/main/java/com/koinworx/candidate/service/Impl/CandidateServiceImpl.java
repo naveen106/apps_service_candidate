@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class CandidateServiceImpl implements CandidateService {
@@ -57,25 +58,28 @@ public class CandidateServiceImpl implements CandidateService {
 	}
 	
 	@Override
-	public List<Requirement> getRequirements(String requirementName, String candidateId) {
+	public List<Requirement> getRequirements(String requirementName, String candidateId){
 		
-		List<Requirement>list = requirementModuleRestClient.retreiveRequirementsByName(requirementName);
+		List<Requirement> allRequirements = requirementModuleRestClient.retreiveRequirementsByName(requirementName);
 		
-		Criteria criteria1 = Criteria.where("requirementName").regex(requirementName);
+		Criteria criteria1 = Criteria.where("requirementName").is(requirementName);
 		Criteria criteria2 = Criteria.where("candidateId").ne(candidateId);
 		Criteria criteria = new Criteria().andOperator(criteria1,criteria2);
-		
 		Query query = new Query(criteria);
+		
 		List<ProposeRequirement> proposeRequirements = mongoOperations.find(query,ProposeRequirement.class);
-		List<String> reqIds = new ArrayList<>();
 		
-		for(ProposeRequirement proposeRequirement : proposeRequirements){
-			reqIds.add(proposeRequirement.getRequirementId());
-		}
+		List<Requirement>filteredList = allRequirements.stream().
+				filter(r -> proposeRequirements.stream().
+						//if requirement name matches and candidateId doesn't
+								anyMatch(pr -> pr.getRequirementName().equals(r.getRequirementName()) && !pr.getCandidateId().equals(candidateId))
+				)
+				.collect(Collectors.toList());
 		
-		
+		return filteredList;
 		
 	}
+
 	
 	@Override
 	public List<Candidate> getCandidateByFirstName(String firstName){

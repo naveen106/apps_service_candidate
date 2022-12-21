@@ -94,29 +94,7 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
         return proposeRequirement;
     }
 
-    @Override
-    public List<Requirement> getRequirements(String requirementName, String candidateId){
-    
-        List<Requirement> allRequirements = requirementModuleRestClient.retreiveRequirementsByName(requirementName);
-
-        Criteria criteria1 = Criteria.where("requirementName").is(requirementName);
-        Criteria criteria2 = Criteria.where("candidateId").ne(candidateId);
-        Criteria criteria = new Criteria().andOperator(criteria1,criteria2);
-        Query query = new Query(criteria);
-        
-        List<ProposeRequirement> proposeRequirements = mongoOperations.find(query,ProposeRequirement.class);
-
-        List<Requirement>filteredList = allRequirements.stream().
-            filter(r -> proposeRequirements.stream().
-                //if requirement name matches and candidateId doesn't
-                anyMatch(pr -> pr.getRequirementName().equals(r.getRequirementName()) && !pr.getCandidateId().equals(candidateId))
-            )
-            .collect(Collectors.toList());
-        
-        return filteredList;
-        
-    }
-
+   
 
     @Override
     public long getCandidateRequirementSequenceNo() {
