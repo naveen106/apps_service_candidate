@@ -33,6 +33,14 @@ services:
     links:
       - mongodb_apps
 
+  koinworx_requirement:
+    image: koinworx_requirement:1.0
+    container_name: koinworx_requirement
+    ports:
+      - 8181:8080
+    links:
+      - mongodb_apps
+
 volumes:
     data: {}
 networks:
