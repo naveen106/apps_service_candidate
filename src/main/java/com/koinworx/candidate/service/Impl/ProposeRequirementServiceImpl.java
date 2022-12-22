@@ -1,14 +1,10 @@
 package com.koinworx.candidate.service.Impl;
 
-import com.fasterxml.jackson.databind.annotation.JsonAppend;
 import com.koinworx.candidate.model.Constants;
 import com.koinworx.candidate.model.ProposeRequirement;
-import com.koinworx.candidate.model.Requirement;
 import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.ProposeRequirementRepository;
 import com.koinworx.candidate.service.ProposeRequirementService;
-import com.koinworx.candidate.service.RequirementModuleRestClient;
-import org.apache.tomcat.util.bcel.classfile.Constant;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoOperations;
@@ -17,13 +13,10 @@ import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
-import org.springframework.web.reactive.function.client.WebClient;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 
 @Service
@@ -37,12 +30,6 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
 
     @Autowired
     private MongoTemplate mongoTemplate;
-
-    @Autowired
-    RequirementModuleRestClient requirementModuleRestClient;
-    
-    
-    
 
     @Override
     public ProposeRequirement saveProposedRequirement(ProposeRequirement proposeRequirement) {
@@ -84,10 +71,6 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
 
     @Override
     public List<ProposeRequirement> getCandidateRequirmentFirstName(String firstName){
-//		Query query = new Query();
-//		query.addCriteria(Criteria.where("firstName").regex(".*a-z.*","i"));
-//		return mongoOperations.find(query,Candidate.class);
-
         Query query = new Query();
         query.addCriteria(Criteria.where("firstName").regex(firstName));
         List<ProposeRequirement> proposeRequirement = mongoTemplate.find(query,ProposeRequirement.class);
