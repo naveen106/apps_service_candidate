@@ -74,13 +74,17 @@ public class CandidateController {
 //		return candidateService.getCandidateName(firstName, reqId);
 //	}
 //
-	  @GetMapping("/{candidateId}/{requirementName}")
-    public List<Requirement> getRequirements(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId){
-        return candidateService.getRequirements(requirementName, candidateId);
-    }
+	@GetMapping("/{candidateId}/{requirementName}")
+	public List<Requirement> getRequirements(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId){
+			return candidateService.getRequirements(requirementName, candidateId);
+	}
+
+	//to be called by Requirement module webClient.
+	@GetMapping("/getCanByName/{candidateName}")
+	public List<Candidate> getAllCandidates(@PathVariable("candidateName") String candidateName) {
+		return candidateService.getCandidateByFirstName(candidateName);
+	}
 	
-		
-		
 	@GetMapping("/search")
 	public ResponseEntity<ErrorDetails> getCandidateName(){
 

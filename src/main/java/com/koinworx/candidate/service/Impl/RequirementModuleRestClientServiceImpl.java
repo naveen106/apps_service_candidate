@@ -1,21 +1,19 @@
-package com.koinworx.candidate.service;
+package com.koinworx.candidate.service.Impl;
 
 import com.koinworx.candidate.model.Requirement;
+import com.koinworx.candidate.service.RequirementModuleRestClientService;
 import org.springframework.stereotype.Service;
-import org.springframework.web.reactive.function.BodyInserters;
 import org.springframework.web.reactive.function.client.WebClient;
-import reactor.core.publisher.Mono;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @Service
-public class RequirementModuleRestClient {
+public class RequirementModuleRestClientServiceImpl implements RequirementModuleRestClientService {
+  
   private final String baseUrl = "http://koinworxRequirement:8080/requirement";
   private final WebClient webClient = WebClient.create(baseUrl);
   
-  public List<Requirement> retreiveRequirementsByName(String name){
+  public List<Requirement> retrieveRequirementsByName(String name){
 //    Map<String, String> pathVariables = new HashMap<>();
 //    pathVariables.put("requirementName", requirementName);
     
