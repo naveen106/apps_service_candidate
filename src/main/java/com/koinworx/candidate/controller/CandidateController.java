@@ -80,7 +80,7 @@ public class CandidateController {
 	}
 
 	//to be called by Requirement module webClient.
-	@GetMapping("/getByCanName/{candidateName}")
+	@GetMapping("/getCanByName/{candidateName}")
 	public List<Candidate> getAllCandidates(@PathVariable("candidateName") String candidateName) {
 		return candidateService.getCandidateByFirstName(candidateName);
 	}
