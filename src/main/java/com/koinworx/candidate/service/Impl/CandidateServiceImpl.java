@@ -64,23 +64,28 @@ public class CandidateServiceImpl implements CandidateService {
 	@Override
 	public List<Requirement> getRequirements(String requirementName, String candidateId){
 		
-		List<Requirement> allRequirements = requirementModuleRestClientService.retrieveRequirementsByName(requirementName);
+		List<Requirement> requirements = requirementModuleRestClientService.retrieveRequirementsByName(requirementName);
 		
 		Criteria criteria = Criteria.where("requirementName").regex(requirementName);
+		
 		Query query = new Query(criteria);
-		List<ProposeRequirement> proposeRequirements = mongoOperations.find(query, ProposeRequirement.class);
+		query.fields().include("requirementId", "candidateId");
+		
+		List<ProposeRequirement> proposedRequirements = mongoOperations.find(query, ProposeRequirement.class);
 	 
-		if(proposeRequirements.size()==0)
-			return allRequirements;
-			
-		List<Requirement>filteredList = allRequirements.stream().
-				filter(r -> proposeRequirements.stream().
-							anyMatch(pr ->!pr.getCandidateId().equals(candidateId))
-				)
+		if(proposedRequirements.size()==0)
+			return requirements;
+		
+		// 1- Collect requirements who are not present in the proposedRequirements list
+		// 2- Collect requirements who are present in the proposedRequirements list, but don't have the same candidateId
+		List<Requirement> filteredRequirements = requirements.stream()
+				.filter(requirement -> proposedRequirements.stream()
+						.noneMatch(pr -> pr.getRequirementId().equals(requirement.getId())) ||
+						proposedRequirements.stream()
+								.anyMatch(pr -> pr.getRequirementId().equals(requirement.getId()) && !pr.getCandidateId().equals(candidateId)))
 				.collect(Collectors.toList());
 		
-		return filteredList;
-		
+		return filteredRequirements;
 	}
 
 	
