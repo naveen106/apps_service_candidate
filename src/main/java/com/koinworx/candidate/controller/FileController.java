@@ -14,9 +14,10 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import com.koinworx.candidate.model.LoadFile;
 import com.koinworx.candidate.service.FileService;
+import org.springframework.web.bind.annotation.CrossOrigin;
 
 @RestController
-@CrossOrigin("*")
+@CrossOrigin(origins = "http://localhost:3000")
 @RequestMapping("/file")
 public class FileController {
 
@@ -24,7 +25,6 @@ public class FileController {
 
 	@Autowired
     private FileService fileService;
-
     @PostMapping("/upload")
     public ResponseEntity<?> upload(@RequestParam("file")MultipartFile file) throws IOException {
         return new ResponseEntity<>(fileService.addFile(file), HttpStatus.OK);

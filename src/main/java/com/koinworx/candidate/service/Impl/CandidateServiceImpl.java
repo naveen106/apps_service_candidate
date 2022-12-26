@@ -1,10 +1,10 @@
 package com.koinworx.candidate.service.Impl;
 
-import com.koinworx.candidate.model.Candidate;
-import com.koinworx.candidate.model.Constants;
-import com.koinworx.candidate.model.SequenceGenerator;
+import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.CandidateRepository;
+import com.koinworx.candidate.repository.ProposeRequirementRepository;
 import com.koinworx.candidate.service.CandidateService;
+import com.koinworx.candidate.service.RequirementModuleRestClientService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,10 +17,8 @@ import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
 
 import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class CandidateServiceImpl implements CandidateService {
@@ -32,7 +30,12 @@ public class CandidateServiceImpl implements CandidateService {
 
 	@Autowired
 	private MongoTemplate mongoTemplate;
-	SequenceGenerator seqGenerator = new SequenceGenerator();
+	
+	@Autowired
+	ProposeRequirementRepository proposeRequirementRepository;
+	
+	@Autowired
+	RequirementModuleRestClientService requirementModuleRestClientService;
 	
 	@Override
 	public Candidate saveCandidate(Candidate candidate){
@@ -57,23 +60,39 @@ public class CandidateServiceImpl implements CandidateService {
 		}
 		return null;
 	}
-
-
+	
 	@Override
-	public List<Candidate> getCandidateName(String firstName){
-//		Query query = new Query();
-//		query.addCriteria(Criteria.where("firstName").regex(".*a-z.*","i"));
-//		return mongoOperations.find(query,Candidate.class);
+	public List<Requirement> getRequirements(String requirementName, String candidateId){
+		
+		List<Requirement> requirements = requirementModuleRestClientService.retrieveRequirementsByName(requirementName);
+		
+		Criteria criteria = Criteria.where("requirementName").regex(requirementName);
+		
+		Query query = new Query(criteria);
+		query.fields().include("requirementId", "candidateId");
+		
+		List<ProposeRequirement> proposedRequirements = mongoOperations.find(query, ProposeRequirement.class);
+	 
+		if(proposedRequirements.size()==0)
+			return requirements;
+		
+		// 1- Collect requirements who are not present in the proposedRequirements list
+		// 2- Collect requirements who are present in the proposedRequirements list, but don't have the same candidateId
+		List<Requirement> filteredRequirements = requirements.stream()
+				.filter(requirement -> proposedRequirements.stream()
+						.noneMatch(pr -> pr.getRequirementId().equals(requirement.getId())) ||
+						proposedRequirements.stream()
+								.anyMatch(pr -> pr.getRequirementId().equals(requirement.getId()) && !pr.getCandidateId().equals(candidateId)))
+				.collect(Collectors.toList());
+		
+		return filteredRequirements;
+	}
 
-		Query query = new Query();
-		query.addCriteria(Criteria.where("firstName").regex("^"+firstName));
-		List<Candidate> users = mongoTemplate.find(query,Candidate.class);
-		logger.info("users_"+users.toString());
-		return users;
-
-
-
-
+	
+	@Override
+	public List<Candidate> getCandidateByFirstName(String firstName){
+		Query query = new Query(Criteria.where("firstName").regex(firstName));
+		return mongoTemplate.find(query,Candidate.class);
 	}
 
 	@Override
@@ -93,7 +112,25 @@ public class CandidateServiceImpl implements CandidateService {
 		return !Objects.isNull(count)? count.getCandidateSeqNum() : increaseBy;
 		
 	}
-
+	
+	@Override
+	public void updateCandidate(Candidate candidate) {
+		Query query = new Query(Criteria.where("id").is(candidate.getId()));
+		Candidate dbCandidate = mongoOperations.findOne(query,Candidate.class);
+		
+		if(dbCandidate != null)
+			candidateRepository.save(candidate);
+	}
+	
+	@Override
+	public void deleteCandidate(Candidate candidate) {
+		Query query = new Query(Criteria.where("id").is(candidate.getId()));
+		Candidate dbCandidate = mongoOperations.findOne(query,Candidate.class);
+		
+		if(dbCandidate != null)
+			candidateRepository.deleteById(candidate.getId());
+	}
+	
 	@Override
 	public String getCurrentDate() {
 		SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss");

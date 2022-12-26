@@ -1,0 +1,95 @@
+package com.koinworx.candidate.service.Impl;
+
+import com.koinworx.candidate.model.Constants;
+import com.koinworx.candidate.model.OnboardingCandidate;
+import com.koinworx.candidate.model.SequenceGenerator;
+import com.koinworx.candidate.repository.OnboardingCandidateRepository;
+import com.koinworx.candidate.service.OnboardingCandidateService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.mongodb.core.FindAndModifyOptions;
+import org.springframework.data.mongodb.core.MongoOperations;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import java.util.Objects;
+import java.util.Optional;
+
+@Service
+public class OnboardingCandidateServiceImpl implements OnboardingCandidateService {
+
+    @Autowired
+    private OnboardingCandidateRepository onboardingCandidateRepository;
+
+    @Autowired
+    private MongoTemplate mongoTemplate;
+
+    @Autowired
+    private MongoOperations mongoOperations;
+
+    @Autowired
+    private RestTemplate restTemplate;
+
+
+
+    @Override
+    public OnboardingCandidate saveOnboardingCandidate(OnboardingCandidate onboardingCandidate){
+        long lastSeqNumber = getOnboardingCandidateSequenceNo();
+        String id =  Constants.candidateOnboardingSeqName + lastSeqNumber;  //prefix + sequenceNumber
+        onboardingCandidate.setId(id);
+        return onboardingCandidateRepository.save(onboardingCandidate);
+    }
+
+    @Override
+    public OnboardingCandidate getOnboardingCandidateById(String id){
+        Optional<OnboardingCandidate> findById = onboardingCandidateRepository.findById(id);
+
+
+        if (findById.isPresent()) {
+            OnboardingCandidate onboardingCandidateEntity = findById.get();
+            return onboardingCandidateEntity;
+        }
+        return null;
+    }
+
+    @Override
+    public long getOnboardingCandidateSequenceNo() {
+
+        final long increaseBy = 1;
+
+        Query query = new Query(Criteria.where("candidateOnboardingSeqName").is(Constants.candidateOnboardingSeqName));
+        Update update = new Update().inc("candidateOnboardingSeqNum", increaseBy);
+
+        FindAndModifyOptions options  = new FindAndModifyOptions();
+        options.returnNew(true);
+        options.upsert(true);
+
+        SequenceGenerator count = mongoOperations.findAndModify(query, update, options, SequenceGenerator.class);
+
+        return !Objects.isNull(count)? count.getCandidateOnboardingSeqNum() : increaseBy;
+
+    }
+
+    @Override
+    public void updateOnboardingCandidate(OnboardingCandidate onboardingCandidate) {
+        Query query = new Query(Criteria.where("id").is(onboardingCandidate.getId()));
+        OnboardingCandidate dbOnboardingCandidate = mongoOperations.findOne(query, OnboardingCandidate.class);
+
+        if (dbOnboardingCandidate!= null) {
+            onboardingCandidateRepository.save(onboardingCandidate);
+        }
+    }
+
+    @Override
+    public void deleteOnboardingCandidate(OnboardingCandidate onboardingCandidate) {
+        Query query = new Query(Criteria.where("id").is(onboardingCandidate.getId()));
+        OnboardingCandidate dbOnboardingCandidate = mongoOperations.findOne(query,OnboardingCandidate.class);
+
+        if (dbOnboardingCandidate != null) {
+            onboardingCandidateRepository.deleteById(onboardingCandidate.getId());
+        }
+    }
+}
