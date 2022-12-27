@@ -23,6 +23,7 @@ public interface CandidateService {
 	
 	public List<Candidate> getCandidateByFirstName(String firstName);
 	
+	List<Candidate>getNonProposedCandidates(String reqId, String candidateName);
 	public void updateCandidate(Candidate candidate);
 	
 	public void deleteCandidate(Candidate candidate);

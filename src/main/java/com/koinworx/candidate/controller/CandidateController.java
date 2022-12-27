@@ -94,9 +94,13 @@ public class CandidateController {
 
 	}
 	
+	@GetMapping("/propose/{reqId}/{candidateName}")
+	public List<Candidate>getNonProposedCandidates(@PathVariable("reqId") String reqId, @PathVariable("candidateName") String candidateName){
+		return candidateService.getNonProposedCandidates(reqId, candidateName);
+	}
 	
 	@GetMapping("/search/{firstName}")
-	public List<Candidate> getCandidateByFirstName(@PathVariable String firstName){
+	public List<Candidate> getCandidateByFirstName(@PathVariable("firstName") String firstName){
 		return candidateService.getCandidateByFirstName(firstName);
 	}
 	

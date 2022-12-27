@@ -62,6 +62,38 @@ public class CandidateServiceImpl implements CandidateService {
 	}
 	
 	@Override
+	public List<Candidate> getNonProposedCandidates(String reqId, String candidateName) {
+		
+		List<Candidate>allCandidates = getCandidateByFirstName(candidateName);
+		List<ProposeCandidate> proposedCandidates = requirementModuleRestClientService.getAllProposedCandidatesByName(candidateName);
+		
+		
+		//1- collect candidate in list if it's not present in proposeCandidate collection
+		//2- OR if present, then check if it doesn't have the requirementId, only then collect it to final candidate list.
+		
+		return allCandidates.stream().filter(candidate ->
+				proposedCandidates.stream().noneMatch(pc->pc.getCandidateId().equals(candidate.getId()))
+				|| proposedCandidates.stream().anyMatch(pc->pc.getCandidateId().equals(candidate.getId()) && !pc.getRequirementId().equals(reqId))
+		).collect(Collectors.toList());
+		
+		
+		//same as above, but this also checks for null pointer exception.
+		
+//		return allCandidates.stream().filter(candidate ->
+//				Optional.ofNullable(candidate.getId())
+//						.map(id -> proposedCandidates.stream().noneMatch(pc -> pc.getCandidateId().equals(id)))
+//						.orElse(false)
+//						|| proposedCandidates.stream().anyMatch(pc ->
+//						Optional.ofNullable(pc.getCandidateId())
+//								.map(pcId -> pcId.equals(candidate.getId()) && !pc.getRequirementId().equals(reqId))
+//								.orElse(false)
+//				)
+//		).collect(Collectors.toList());
+//
+	
+	}
+	
+	@Override
 	public List<Requirement> getRequirements(String requirementName, String candidateId){
 		
 		List<Requirement> requirements = requirementModuleRestClientService.retrieveRequirementsByName(requirementName);
