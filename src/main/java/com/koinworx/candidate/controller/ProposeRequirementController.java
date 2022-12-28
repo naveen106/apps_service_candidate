@@ -72,7 +72,7 @@ public class ProposeRequirementController {
         if(proposeRequirement == null)
             return "proposeRequirement can't be null";
         proposeRequirementService.updateProposeRequirement(proposeRequirement);
-        return null;
+        return "ProposeRequirement Updated successfully";
     }
 
     @DeleteMapping("/remove")
@@ -81,7 +81,7 @@ public class ProposeRequirementController {
         if(proposeRequirement == null)
             return "proposeRequirement can't be null";
         proposeRequirementService.deleteProposeRequirement(proposeRequirement);
-        return null;
+        return "ProposeRequirement Deleted successfully";
     }
 
 
