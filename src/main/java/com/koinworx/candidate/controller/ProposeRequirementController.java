@@ -17,7 +17,7 @@ import java.util.List;
 @RestController
 @Validated
 @CrossOrigin(origins = "http://localhost:3000")
-@RequestMapping("/propose_requirement")
+@RequestMapping("candidate/propose_requirement")
 public class ProposeRequirementController {
 
     @Autowired
@@ -72,7 +72,7 @@ public class ProposeRequirementController {
         if(proposeRequirement == null)
             return "proposeRequirement can't be null";
         proposeRequirementService.updateProposeRequirement(proposeRequirement);
-        return null;
+        return "ProposeRequirement Updated successfully";
     }
 
     @DeleteMapping("/remove")
@@ -81,7 +81,7 @@ public class ProposeRequirementController {
         if(proposeRequirement == null)
             return "proposeRequirement can't be null";
         proposeRequirementService.deleteProposeRequirement(proposeRequirement);
-        return null;
+        return "ProposeRequirement Deleted successfully";
     }
 
 

@@ -94,9 +94,13 @@ public class CandidateController {
 
 	}
 	
+	@GetMapping("/propose/{reqId}/{candidateName}")
+	public List<Candidate>getNonProposedCandidates(@PathVariable("reqId") String reqId, @PathVariable("candidateName") String candidateName){
+		return candidateService.getNonProposedCandidates(reqId, candidateName);
+	}
 	
 	@GetMapping("/search/{firstName}")
-	public List<Candidate> getCandidateByFirstName(@PathVariable String firstName){
+	public List<Candidate> getCandidateByFirstName(@PathVariable("firstName") String firstName){
 		return candidateService.getCandidateByFirstName(firstName);
 	}
 	
@@ -106,16 +110,16 @@ public class CandidateController {
 		if(candidate == null)
 			 return "candidate must not be null";
 		candidateService.updateCandidate(candidate);
-		return null;
+		return "Candidate Updated successfully";
 	}
 	
 	@DeleteMapping("/remove")
 	@ResponseBody
 	public String deleteCandidate(@RequestBody Candidate candidate){
 		if(candidate == null)
-			return "candidate must not be null";
+			return "Candidate must not be null";
 		candidateService.deleteCandidate(candidate);
-		return null;
+		return "Candidate deleted successfully";
 	}
 	
 	
