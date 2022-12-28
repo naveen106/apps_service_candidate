@@ -46,7 +46,7 @@ public class ProposeRequirementTest {
 
     @Test
     public void getProposeRequirementTest() {
-        when(proposeRequirementRepository.findAll()).thenReturn(Stream.of(new ProposeRequirement("1","1","1","java","None")).collect(Collectors.toList()));
+        when(proposeRequirementRepository.findAll()).thenReturn(Stream.of(new ProposeRequirement("1","1","1","java","None",true)).collect(Collectors.toList()));
         assertEquals(1,proposeRequirementService.getProposedRequirement().size());
 
     }
