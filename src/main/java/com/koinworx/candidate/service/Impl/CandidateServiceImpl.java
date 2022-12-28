@@ -100,7 +100,6 @@ public class CandidateServiceImpl implements CandidateService {
 	public List<Requirement> getRequirements(String requirementName, String candidateId){
 
 		List<Requirement> requirements = requirementModuleRestClientService.retrieveRequirementsByName(requirementName);
-
 		Criteria criteria1 = Criteria.where("requirementName").regex(requirementName);
 		Criteria criteria2 = Criteria.where("deleted").is(false);
 		Criteria criteria = new Criteria().andOperator(criteria1,criteria2);
