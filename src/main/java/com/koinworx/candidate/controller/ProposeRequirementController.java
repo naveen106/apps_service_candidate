@@ -17,7 +17,7 @@ import java.util.List;
 @RestController
 @Validated
 @CrossOrigin(origins = "http://localhost:3000")
-@RequestMapping("/propose_requirement")
+@RequestMapping("candidate/propose_requirement")
 public class ProposeRequirementController {
 
     @Autowired
