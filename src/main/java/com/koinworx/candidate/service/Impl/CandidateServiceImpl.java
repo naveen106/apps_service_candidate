@@ -157,12 +157,15 @@ public class CandidateServiceImpl implements CandidateService {
 	@Override
 	public void deleteCandidate(Candidate candidate) {
 		Query query = new Query(Criteria.where("id").is(candidate.getId()));
-		Candidate dbCandidate = mongoOperations.findOne(query,Candidate.class);
-		
-		if(dbCandidate != null)
+		Candidate dbCandidate = mongoOperations.findOne(query, Candidate.class);
+
+		if (dbCandidate != null && dbCandidate.isDeleted() == true) {
 			candidateRepository.deleteById(candidate.getId());
+		} else {
+			dbCandidate.setDeleted(true);
+			candidateRepository.save(dbCandidate);
+		}
 	}
-	
 	@Override
 	public String getCurrentDate() {
 		SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss");
