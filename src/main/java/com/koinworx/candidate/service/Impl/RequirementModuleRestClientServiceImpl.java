@@ -29,7 +29,7 @@ public class RequirementModuleRestClientServiceImpl implements RequirementModule
   @Override
   public List<ProposeCandidate> getAllProposedCandidatesByName(String candidateName) {
     return webClient.get()
-        .uri("/proposed/{firstName}",candidateName)
+        .uri("/proposed/candidate/{firstName}",candidateName)
         .retrieve()
         .bodyToFlux(ProposeCandidate.class)
         .collectList()

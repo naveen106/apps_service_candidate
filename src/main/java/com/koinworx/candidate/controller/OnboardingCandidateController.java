@@ -22,7 +22,7 @@ import java.util.Objects;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:3000")
-@RequestMapping("/onboarding_candidate")
+@RequestMapping("candidate/onboarding_candidate")
 public class OnboardingCandidateController {
 
     @Autowired
@@ -90,7 +90,7 @@ public class OnboardingCandidateController {
         if(onboardingCandidate == null)
             return "OnboardingCandidate can't be null";
         onboardingCandidateService.updateOnboardingCandidate(onboardingCandidate);
-        return null;
+        return "OnboardingCandidate Updated successfully";
     }
 
     @DeleteMapping("/remove")
@@ -99,7 +99,7 @@ public class OnboardingCandidateController {
         if(onboardingCandidate == null)
             return "OnboardingCandidate can't be null";
         onboardingCandidateService.deleteOnboardingCandidate(onboardingCandidate);
-        return null;
+        return "OnboardingCandidate Deleted successfully";
     }
 
 
