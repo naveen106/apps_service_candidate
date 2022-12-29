@@ -47,20 +47,23 @@ public class CandidateServiceImpl implements CandidateService {
 
 	@Override
 	public List<Candidate> getCandidate() {
-		return candidateRepository.findAll();
+		Query query = new Query(Criteria.where("deleted").is(false));
+		List<Candidate> candidateList = mongoOperations.find(query, Candidate.class);
+		return candidateList;
 	}
 
 	@Override
 	public Candidate getCandidate(String id) {
 		Optional<Candidate> findById = candidateRepository.findById(id);
-
 		if (findById.isPresent()) {
 			Candidate candidateEntity = findById.get();
+			if (candidateEntity.getDeleted()==false)
 			return candidateEntity;
+
 		}
 		return null;
 	}
-	
+
 	@Override
 	public List<Candidate> getNonProposedCandidates(String reqId, String candidateName) {
 		
@@ -95,19 +98,19 @@ public class CandidateServiceImpl implements CandidateService {
 	
 	@Override
 	public List<Requirement> getRequirements(String requirementName, String candidateId){
-		
+
 		List<Requirement> requirements = requirementModuleRestClientService.retrieveRequirementsByName(requirementName);
-		
-		Criteria criteria = Criteria.where("requirementName").regex(requirementName);
-		
+		Criteria criteria1 = Criteria.where("requirementName").regex(requirementName);
+		Criteria criteria2 = Criteria.where("deleted").is(false);
+		Criteria criteria = new Criteria().andOperator(criteria1,criteria2);
 		Query query = new Query(criteria);
 		query.fields().include("requirementId", "candidateId");
-		
+
 		List<ProposeRequirement> proposedRequirements = mongoOperations.find(query, ProposeRequirement.class);
-	 
+
 		if(proposedRequirements.size()==0)
 			return requirements;
-		
+
 		// 1- Collect requirements who are not present in the proposedRequirements list
 		// 2- Collect requirements who are present in the proposedRequirements list, but don't have the same candidateId
 		List<Requirement> filteredRequirements = requirements.stream()
@@ -116,15 +119,20 @@ public class CandidateServiceImpl implements CandidateService {
 						proposedRequirements.stream()
 								.anyMatch(pr -> pr.getRequirementId().equals(requirement.getId()) && !pr.getCandidateId().equals(candidateId)))
 				.collect(Collectors.toList());
-		
+
 		return filteredRequirements;
 	}
 
-	
+
 	@Override
 	public List<Candidate> getCandidateByFirstName(String firstName){
-		Query query = new Query(Criteria.where("firstName").regex(firstName));
-		return mongoTemplate.find(query,Candidate.class);
+		Criteria criteria1=Criteria.where("firstName").regex(firstName);
+		Criteria criteria2 = Criteria.where("deleted").is(false);
+		Criteria criteria = new Criteria().andOperator(criteria1,criteria2);
+		Query query = new Query(criteria);
+		return mongoOperations.find(query, Candidate.class);
+
+
 	}
 
 	@Override
