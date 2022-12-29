@@ -89,9 +89,7 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
         Query query = new Query(Criteria.where("id").is(onboardingCandidate.getId()));
         OnboardingCandidate dbOnboardingCandidate = mongoOperations.findOne(query,OnboardingCandidate.class);
 
-        if (dbOnboardingCandidate != null && dbOnboardingCandidate.isDeleted() == true) {
-            onboardingCandidateRepository.deleteById(onboardingCandidate.getId());
-        }else{
+        if (dbOnboardingCandidate != null) {
             dbOnboardingCandidate.setDeleted(true);
             onboardingCandidateRepository.save(dbOnboardingCandidate);
         }
