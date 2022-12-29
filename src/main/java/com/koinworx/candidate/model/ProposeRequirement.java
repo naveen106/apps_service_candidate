@@ -19,6 +19,7 @@ public class ProposeRequirement {
     private String requirementId;
     private String requirementName;
     private String onboardingStatus;
-    private boolean deleted = Boolean.FALSE;
+    private Boolean deleted = false;
+    //private boolean deleted = Boolean.FALSE;
 
 }

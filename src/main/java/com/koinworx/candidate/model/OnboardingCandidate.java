@@ -27,6 +27,7 @@ public class OnboardingCandidate {
     private String dateOfTravellingStatus;
     private String joiningStatus;
     private Object onboardingStatus;
-    private boolean deleted = Boolean.FALSE;
+    private Boolean deleted = false;
+    //private boolean deleted = Boolean.FALSE;
 
 }
