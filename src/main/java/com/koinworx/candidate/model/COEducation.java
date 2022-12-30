@@ -7,6 +7,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.ArrayList;
+import java.util.Date;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -18,5 +19,9 @@ public class COEducation {
     private long passingYear;
     private String university;
     private String country;
-    //private ArrayList<String> certificates;
+    private String createdDate;
+    private Integer createdBy;
+    private Date updatedDate;
+    private Integer updatedBy;
+    private Boolean deleted = false;
 }
