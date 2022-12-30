@@ -83,6 +83,4 @@ public class ProposeRequirementController {
         proposeRequirementService.deleteProposeRequirement(proposeRequirement);
         return "ProposeRequirement Deleted successfully";
     }
-
-
 }

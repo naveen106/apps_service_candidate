@@ -4,6 +4,7 @@ import com.koinworx.candidate.model.Constants;
 import com.koinworx.candidate.model.OnboardingCandidate;
 import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.OnboardingCandidateRepository;
+import com.koinworx.candidate.repository.ProposeRequirementRepository;
 import com.koinworx.candidate.service.OnboardingCandidateService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
@@ -89,7 +90,8 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
         OnboardingCandidate dbOnboardingCandidate = mongoOperations.findOne(query,OnboardingCandidate.class);
 
         if (dbOnboardingCandidate != null) {
-            onboardingCandidateRepository.deleteById(onboardingCandidate.getId());
+            dbOnboardingCandidate.setDeleted(true);
+            onboardingCandidateRepository.save(dbOnboardingCandidate);
         }
     }
 }
