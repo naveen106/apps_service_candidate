@@ -3,16 +3,13 @@ package com.koinworx.candidate.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.koinworx.candidate.exception.ErrorDetails;
 import com.koinworx.candidate.model.Candidate;
-import com.koinworx.candidate.model.ProposeRequirement;
 import com.koinworx.candidate.model.Requirement;
 import com.koinworx.candidate.repository.CandidateRepository;
 import com.koinworx.candidate.service.CandidateService;
 import com.koinworx.candidate.service.FileService;
-import com.koinworx.candidate.service.ProposeRequirementService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -42,9 +39,6 @@ public class CandidateController {
 	private MongoTemplate mongoTemplate;
 
 	@Autowired
-	ProposeRequirementService proposeRequirementService;
-	
-	@Autowired
 	private CandidateRepository candidateRepository;
 	@PostMapping("/add")
 	public Candidate saveCandidate(@RequestParam("candidate") String candidate, @RequestParam("file")MultipartFile file) throws IOException{
@@ -68,16 +62,11 @@ public class CandidateController {
 	public Candidate getCandidate(@PathVariable("id") String id) {
 		return candidateService.getCandidate(id);
 	}
-//	@GetMapping("/search/requirementName/cadidateId")
-//	public List<Candidate> getCandidateName(@PathVariable("firstName") String firstName, @PathVariable("reqId") String reqId){
-//
-//		return candidateService.getCandidateName(firstName, reqId);
+
+//	@GetMapping("/{candidateId}/{requirementName}")
+//	public List<Requirement> getRequirements(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId){
+//			return candidateService.getRequirements(requirementName, candidateId);
 //	}
-//
-	@GetMapping("/{candidateId}/{requirementName}")
-	public List<Requirement> getRequirements(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId){
-			return candidateService.getRequirements(requirementName, candidateId);
-	}
 
 	//to be called by Requirement module webClient.
 	@GetMapping("/getCanByName/{candidateName}")
