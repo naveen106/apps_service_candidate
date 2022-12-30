@@ -4,7 +4,6 @@ import com.koinworx.candidate.model.Constants;
 import com.koinworx.candidate.model.OnboardingCandidate;
 import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.OnboardingCandidateRepository;
-import com.koinworx.candidate.repository.ProposeRequirementRepository;
 import com.koinworx.candidate.service.OnboardingCandidateService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;

@@ -26,19 +26,12 @@ import java.util.List;
 @EnableSwagger2
 public class CandidateApplication {
 	
-	private static String reqBaseUrl = "http://localhost:8181/requirement";
 	public static void main(String[] args) {
 		SpringApplication.run(CandidateApplication.class, args);
 	}
-
 	@Bean
 	public RestTemplate restTemplate(){
 		return new RestTemplate();
 	}
 
-	@Bean
-	WebClient requirementWebClient(){
-		return	WebClient.create(reqBaseUrl);
-	}
-	
 }
