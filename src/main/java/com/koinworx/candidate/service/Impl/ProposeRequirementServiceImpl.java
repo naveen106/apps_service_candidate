@@ -113,11 +113,8 @@ public class ProposeRequirementServiceImpl implements ProposeRequirementService 
         ProposeRequirement  dbProposeRequirement  = mongoOperations.findOne(query, ProposeRequirement .class);
 
         if(dbProposeRequirement != null){
-            proposeRequirementRepository.deleteById(proposeRequirement .getId());
+            dbProposeRequirement.setDeleted(true);
+            proposeRequirementRepository.save(dbProposeRequirement);
         }
     }
-
-
-
-
 }

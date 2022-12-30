@@ -63,5 +63,7 @@ public class Candidate {
 	private Integer createdBy;
 	private Date updatedDate;
 	private Integer updatedBy;
-	private Boolean deleted=false;
+	private Boolean deleted = false;
+	//private boolean deleted = Boolean.FALSE;
+
 }
