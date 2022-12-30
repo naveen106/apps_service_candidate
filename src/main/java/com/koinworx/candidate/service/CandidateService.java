@@ -19,7 +19,7 @@ public interface CandidateService {
 
 	public Candidate getCandidate(String id);
 	
-	List<Requirement> getRequirements(String requirementName, String candidateId);
+	
 	
 	public List<Candidate> getCandidateByFirstName(String firstName);
 	

@@ -2,7 +2,6 @@ package com.koinworx.candidate.service.Impl;
 
 import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.CandidateRepository;
-import com.koinworx.candidate.repository.ProposeRequirementRepository;
 import com.koinworx.candidate.service.CandidateService;
 import com.koinworx.candidate.service.RequirementModuleRestClientService;
 import org.slf4j.Logger;
@@ -30,10 +29,7 @@ public class CandidateServiceImpl implements CandidateService {
 
 	@Autowired
 	private MongoTemplate mongoTemplate;
-	
-	@Autowired
-	ProposeRequirementRepository proposeRequirementRepository;
-	
+
 	@Autowired
 	RequirementModuleRestClientService requirementModuleRestClientService;
 	
@@ -94,33 +90,6 @@ public class CandidateServiceImpl implements CandidateService {
 //		).collect(Collectors.toList());
 //
 	
-	}
-	
-	@Override
-	public List<Requirement> getRequirements(String requirementName, String candidateId){
-
-		List<Requirement> requirements = requirementModuleRestClientService.retrieveRequirementsByName(requirementName);
-		Criteria criteria1 = Criteria.where("requirementName").regex(requirementName);
-		Criteria criteria2 = Criteria.where("deleted").is(false);
-		Criteria criteria = new Criteria().andOperator(criteria1,criteria2);
-		Query query = new Query(criteria);
-		query.fields().include("requirementId", "candidateId");
-
-		List<ProposeRequirement> proposedRequirements = mongoOperations.find(query, ProposeRequirement.class);
-
-		if(proposedRequirements.size()==0)
-			return requirements;
-
-		// 1- Collect requirements who are not present in the proposedRequirements list
-		// 2- Collect requirements who are present in the proposedRequirements list, but don't have the same candidateId
-		List<Requirement> filteredRequirements = requirements.stream()
-				.filter(requirement -> proposedRequirements.stream()
-						.noneMatch(pr -> pr.getRequirementId().equals(requirement.getId())) ||
-						proposedRequirements.stream()
-								.anyMatch(pr -> pr.getRequirementId().equals(requirement.getId()) && !pr.getCandidateId().equals(candidateId)))
-				.collect(Collectors.toList());
-
-		return filteredRequirements;
 	}
 
 
