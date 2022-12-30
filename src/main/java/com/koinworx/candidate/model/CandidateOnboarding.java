@@ -28,6 +28,10 @@ public class CandidateOnboarding {
   @DBRef  private ArrayList<COExperience> expList;
   @DBRef  private ArrayList<COEducation> eduList;
   private Boolean submitted = false;   //submitted(true) or saved(false)
-  
+  private String createdDate;
+  private Integer createdBy;
+  private String updatedDate;
+  private Integer updatedBy;
+  private Boolean deleted = false;
 }
 

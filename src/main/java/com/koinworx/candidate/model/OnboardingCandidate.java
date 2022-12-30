@@ -8,6 +8,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.util.Date;
+
 
 @Data
 @AllArgsConstructor
@@ -27,6 +29,10 @@ public class OnboardingCandidate {
     private String dateOfTravellingStatus;
     private String joiningStatus;
     private Object onboardingStatus;
+    private String createdDate;
+    private Integer createdBy;
+    private Date updatedDate;
+    private Integer updatedBy;
     private Boolean deleted = false;
     //private boolean deleted = Boolean.FALSE;
 
