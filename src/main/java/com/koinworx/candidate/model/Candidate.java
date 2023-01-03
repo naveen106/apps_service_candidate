@@ -44,14 +44,17 @@ public class Candidate {
 	private String experienceInMonth;
 	@NotNull(message = "notice period should not be null")
 	private String noticePeriod;
+	@NotNull(message = "Please provide currency name.")
+	private String currency;
+	
 	@NotNull(message = "current ctc should not be null")
 	private String currentCTC;
 	@NotNull(message = "expected ctc should not be null")
-	private String expectedCTCRS;
-	@NotNull(message = "ctc euro gross should not be null")
-	private String expectedCTCEuroGross;
-	@NotNull(message = "ctc euro in hand should not be null")
-	private String expectedCTCEuroInHand;
+	private String expectedCTC;
+	@NotNull(message = "ctc gross should not be null")
+	private String expectedCTCGross;
+	@NotNull(message = "ctc in hand should not be null")
+	private String expectedCTCInHand;
 	@NotNull(message = "location should not be null")
 	private String location;
 	
