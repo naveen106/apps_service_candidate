@@ -3,10 +3,12 @@ package com.koinworx.candidate.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.koinworx.candidate.exception.ErrorDetails;
 import com.koinworx.candidate.model.Candidate;
+import com.koinworx.candidate.model.DropDown;
 import com.koinworx.candidate.model.Requirement;
 import com.koinworx.candidate.repository.CandidateRepository;
 import com.koinworx.candidate.service.CandidateService;
 import com.koinworx.candidate.service.FileService;
+import com.koinworx.candidate.service.GenericModuleRestClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +24,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import javax.validation.Validation;
 import javax.validation.ValidatorFactory;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -40,6 +43,9 @@ public class CandidateController {
 
 	@Autowired
 	private CandidateRepository candidateRepository;
+
+	@Autowired
+	private GenericModuleRestClient restClient;
 	@PostMapping("/add")
 	public Candidate saveCandidate(@RequestParam("candidate") String candidate, @RequestParam("file")MultipartFile file) throws IOException{
 		ValidatorFactory factory = Validation.byDefaultProvider().configure().buildValidatorFactory();
@@ -53,14 +59,53 @@ public class CandidateController {
 	}
 	@GetMapping("/list")
 	public List<Candidate> getCandidates() {
-		return candidateService.getCandidate();
+		List<DropDown> dropdownList=restClient.getDropdownList();
+		List<Candidate> canList=candidateService.getCandidate();
+		ArrayList<String> list=null;
+		for(Candidate obj:canList) {
+			System.out.println("dropdownList:::"+dropdownList);
+			list=new ArrayList<>();
+			for(DropDown dp:dropdownList) {
+
+				for(int i=0;i<obj.getSkills().size();i++) {
+
+					if (obj.getSkills().get(i).equals(dp.getId())) {
+						list.add(dp.getValue());
+					}
+				}
+				if(obj.getLocation().equals(dp.getId())){
+					obj.setLocation(dp.getValue());
+				}
+
+
+			}
+			obj.setSkills(list);
+		}
+		return canList;
+
+		//eturn candidateService.getCandidate();
 	}
 
 
 
 	@GetMapping("/{id}")
 	public Candidate getCandidate(@PathVariable("id") String id) {
-		return candidateService.getCandidate(id);
+		List<DropDown> dropdownList=restClient.getDropdownList();
+		Candidate candidate=candidateService.getCandidate(id);
+		ArrayList<String> list=new ArrayList<>();
+		for(DropDown dp:dropdownList) {
+			for(int i=0;i<candidate.getSkills().size();i++) {
+
+				if (candidate.getSkills().get(i).equals(dp.getId())) {
+					list.add(dp.getValue());
+				}
+			}
+			if(candidate.getLocation().equals(dp.getId())){
+				candidate.setLocation(dp.getValue());
+			}
+		}
+		candidate.setSkills(list);
+		return candidate;
 	}
 
 //	@GetMapping("/{candidateId}/{requirementName}")
