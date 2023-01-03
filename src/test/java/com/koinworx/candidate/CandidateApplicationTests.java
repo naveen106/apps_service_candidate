@@ -63,10 +63,11 @@ public class CandidateApplicationTests {
 		candidate.setExperienceInYear("2");
 		candidate.setExperienceInMonth("2");
 		candidate.setNoticePeriod("6 month");
+		candidate.setCurrency("Rupee");
 		candidate.setCurrentCTC("20000");
-		candidate.setExpectedCTCRS("25000");
-		candidate.setExpectedCTCEuroGross("350000");
-		candidate.setExpectedCTCEuroInHand("300000");
+		candidate.setExpectedCTC("25000");
+		candidate.setExpectedCTCGross("350000");
+		candidate.setExpectedCTCInHand("300000");
 		candidate.setLocation("India");
 		candidate.setApplicationInProcessWithAnyCompany("na");
 		candidate.setFileId("7898");
@@ -81,7 +82,7 @@ public class CandidateApplicationTests {
 	}
 	@Test
 	public void getCandidateTest() {
-		when(repository.findAll()).thenReturn(Stream.of(new Candidate("1","Asif","Pathan","1234","arvind.bhandari@koinworx.com",getAddSkills(),"3","2","2","6","2","3","3","na","na","7","12",1,new Date(25-11-2022),1,Boolean.TRUE)).collect(Collectors.toList()));
+		when(repository.findAll()).thenReturn(Stream.of(new Candidate("1","Asif","Pathan","1234","arvind.bhandari@koinworx.com",getAddSkills(),"3","2","2","Rupee","6","2","3","3","na","na","7","12",1,new Date(25-11-2022),1,Boolean.TRUE)).collect(Collectors.toList()));
 		assertEquals(1,service.getCandidate().size());
 
 	}
@@ -100,10 +101,11 @@ public class CandidateApplicationTests {
 		candidate.setExperienceInYear("2");
 		candidate.setExperienceInMonth("2");
 		candidate.setNoticePeriod("6 month");
+		candidate.setCurrency("Rupee");
 		candidate.setCurrentCTC("20000");
-		candidate.setExpectedCTCRS("25000");
-		candidate.setExpectedCTCEuroGross("350000");
-		candidate.setExpectedCTCEuroInHand("300000");
+		candidate.setExpectedCTC("25000");
+		candidate.setExpectedCTCGross("350000");
+		candidate.setExpectedCTCInHand("300000");
 		candidate.setLocation("India");
 		candidate.setApplicationInProcessWithAnyCompany("na");
 		candidate.setFileId("7898");
@@ -130,10 +132,11 @@ public class CandidateApplicationTests {
 		candidate.setExperienceInYear(null);
 		candidate.setExperienceInMonth(null);
 		candidate.setNoticePeriod(null);
+		candidate.setCurrency(null);
 		candidate.setCurrentCTC(null);
-		candidate.setExpectedCTCRS(null);
-		candidate.setExpectedCTCEuroGross(null);
-		candidate.setExpectedCTCEuroInHand(null);
+		candidate.setExpectedCTC(null);
+		candidate.setExpectedCTCGross(null);
+		candidate.setExpectedCTCInHand(null);
 		candidate.setLocation(null);
 		candidate.setApplicationInProcessWithAnyCompany(null);
 		candidate.setFileId("7898");
@@ -151,10 +154,11 @@ public class CandidateApplicationTests {
 		assertNull("Experience in year should not be null", service.saveCandidate(candidate).getExperienceInYear());
 		assertNull("Experience in month should not be null", service.saveCandidate(candidate).getExperienceInMonth());
 		assertNull("Notice period should not be null", service.saveCandidate(candidate).getNoticePeriod());
+		assertNull("Please provide currency name.", service.saveCandidate(candidate).getCurrency());
 		assertNull("Current ctc should not be null", service.saveCandidate(candidate).getCurrentCTC());
-		assertNull("Expected ctc Rs should not be null", service.saveCandidate(candidate).getExpectedCTCRS());
-		assertNull("Expected Ctc euro should not be null", service.saveCandidate(candidate).getExpectedCTCEuroGross());
-		assertNull("Expected Ctc Euro in hand should not be null", service.saveCandidate(candidate).getExpectedCTCEuroInHand());
+		assertNull("Expected ctc Rs should not be null", service.saveCandidate(candidate).getExpectedCTC());
+		assertNull("Expected Ctc euro should not be null", service.saveCandidate(candidate).getExpectedCTCGross());
+		assertNull("Expected Ctc Euro in hand should not be null", service.saveCandidate(candidate).getExpectedCTCInHand());
 		assertNull("Location should not be null", service.saveCandidate(candidate).getLocation());
 		assertNull("Company name should not be null", service.saveCandidate(candidate).getApplicationInProcessWithAnyCompany());
 
@@ -173,10 +177,11 @@ public class CandidateApplicationTests {
 		candidate.setExperienceInYear("2");
 		candidate.setExperienceInMonth("2");
 		candidate.setNoticePeriod("6 month");
+		candidate.setCurrency("Rupee");
 		candidate.setCurrentCTC("20000");
-		candidate.setExpectedCTCRS("25000");
-		candidate.setExpectedCTCEuroGross("350000");
-		candidate.setExpectedCTCEuroInHand("300000");
+		candidate.setExpectedCTC("25000");
+		candidate.setExpectedCTCGross("350000");
+		candidate.setExpectedCTCInHand("300000");
 		candidate.setLocation("India");
 		candidate.setApplicationInProcessWithAnyCompany("na");
 		candidate.setFileId("7898");
