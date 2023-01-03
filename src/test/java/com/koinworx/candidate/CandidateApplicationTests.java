@@ -101,6 +101,7 @@ public class CandidateApplicationTests {
 		candidate.setExperienceInYear("2");
 		candidate.setExperienceInMonth("2");
 		candidate.setNoticePeriod("6 month");
+		candidate.setCurrency("Rupee");
 		candidate.setCurrentCTC("20000");
 		candidate.setExpectedCTC("25000");
 		candidate.setExpectedCTCGross("350000");
@@ -131,6 +132,7 @@ public class CandidateApplicationTests {
 		candidate.setExperienceInYear(null);
 		candidate.setExperienceInMonth(null);
 		candidate.setNoticePeriod(null);
+		candidate.setCurrency(null);
 		candidate.setCurrentCTC(null);
 		candidate.setExpectedCTC(null);
 		candidate.setExpectedCTCGross(null);
