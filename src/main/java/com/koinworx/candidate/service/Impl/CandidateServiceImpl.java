@@ -91,8 +91,22 @@ public class CandidateServiceImpl implements CandidateService {
 //
 	
 	}
-
-
+	
+	@Override
+	public List<Requirement> getRequirements(String requirementName, String candidateId) {
+			List<Requirement> requirements = requirementModuleRestClientService.retrieveRequirementsByName(requirementName);
+			List<ProposeCandidate> proposeCandidates = requirementModuleRestClientService.getProposeCandidate(candidateId);
+			
+			if(proposeCandidates == null || proposeCandidates.size() == 0)
+				return requirements;
+			
+			List<Requirement>filteredRequirements =  requirements.stream().filter(requirement ->
+					proposeCandidates.stream().noneMatch(pc->pc.getRequirementId().equals(requirement.getId()))
+			).collect(Collectors.toList());
+			
+			return filteredRequirements;
+	}
+	
 	@Override
 	public List<Candidate> getCandidateByFirstName(String firstName){
 		Criteria criteria1=Criteria.where("firstName").regex(firstName);

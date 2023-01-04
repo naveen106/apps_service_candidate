@@ -35,4 +35,14 @@ public class RequirementModuleRestClientServiceImpl implements RequirementModule
         .collectList()
         .block();
   }
+  
+  @Override
+  public List<ProposeCandidate> getProposeCandidate(String candidateId) {
+    return webClient.get()
+        .uri("/proposed/searchBy/{candidateId}",candidateId)
+        .retrieve()
+        .bodyToFlux(ProposeCandidate.class)
+        .collectList()
+        .block();
+  }
 }

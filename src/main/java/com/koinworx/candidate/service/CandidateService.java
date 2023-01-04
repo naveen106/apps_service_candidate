@@ -31,4 +31,6 @@ public interface CandidateService {
   public long getCandidateSequenceNo();
 
 	public String getCurrentDate();
+  
+  List<Requirement> getRequirements(String requirementName, String candidateId);
 }
