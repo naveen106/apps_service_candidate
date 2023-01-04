@@ -102,7 +102,7 @@ public class CandidateController {
 		if(candidate == null)
 			 return "candidate must not be null";
 		candidateService.updateCandidate(candidate);
-		return null;
+		return "Candidate Updated successfully";
 	}
 	
 	@DeleteMapping("/remove")
@@ -111,7 +111,7 @@ public class CandidateController {
 		if(candidate == null)
 			return "candidate must not be null";
 		candidateService.deleteCandidate(candidate);
-		return null;
+		return "Candidate deleted successfully";
 	}
 	
 	
