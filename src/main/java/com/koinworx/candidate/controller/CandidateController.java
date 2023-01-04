@@ -108,10 +108,10 @@ public class CandidateController {
 		return candidate;
 	}
 
-//	@GetMapping("/{candidateId}/{requirementName}")
-//	public List<Requirement> getRequirements(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId){
-//			return candidateService.getRequirements(requirementName, candidateId);
-//	}
+	@GetMapping("/propose/{candidateId}/{requirementName}")
+	public List<Requirement> getRequirements(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId){
+			return candidateService.getRequirements(requirementName, candidateId);
+	}
 
 	//to be called by Requirement module webClient.
 	@GetMapping("/getCanByName/{candidateName}")
@@ -128,10 +128,10 @@ public class CandidateController {
 
 	}
 	
-	@GetMapping("/propose/{reqId}/{candidateName}")
-	public List<Candidate>getNonProposedCandidates(@PathVariable("reqId") String reqId, @PathVariable("candidateName") String candidateName){
-		return candidateService.getNonProposedCandidates(reqId, candidateName);
-	}
+//	@GetMapping("/propose/{reqId}/{candidateName}")
+//	public List<Candidate>getNonProposedCandidates(@PathVariable("reqId") String reqId, @PathVariable("candidateName") String candidateName){
+//		return candidateService.getNonProposedCandidates(reqId, candidateName);
+//	}
 	
 	@GetMapping("/search/{firstName}")
 	public List<Candidate> getCandidateByFirstName(@PathVariable("firstName") String firstName){
