@@ -9,4 +9,6 @@ public interface RequirementModuleRestClientService {
   List<Requirement> retrieveRequirementsByName(String name);
   
   List<ProposeCandidate> getAllProposedCandidatesByName(String candidateName);
+  
+  List<ProposeCandidate> getProposeCandidate(String candidateid);
 }
