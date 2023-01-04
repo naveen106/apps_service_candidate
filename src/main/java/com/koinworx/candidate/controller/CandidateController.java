@@ -3,16 +3,15 @@ package com.koinworx.candidate.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.koinworx.candidate.exception.ErrorDetails;
 import com.koinworx.candidate.model.Candidate;
-import com.koinworx.candidate.model.ProposeRequirement;
+import com.koinworx.candidate.model.DropDown;
 import com.koinworx.candidate.model.Requirement;
 import com.koinworx.candidate.repository.CandidateRepository;
 import com.koinworx.candidate.service.CandidateService;
 import com.koinworx.candidate.service.FileService;
-import com.koinworx.candidate.service.ProposeRequirementService;
+import com.koinworx.candidate.service.GenericModuleRestClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,6 +24,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import javax.validation.Validation;
 import javax.validation.ValidatorFactory;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -42,10 +42,10 @@ public class CandidateController {
 	private MongoTemplate mongoTemplate;
 
 	@Autowired
-	ProposeRequirementService proposeRequirementService;
-	
-	@Autowired
 	private CandidateRepository candidateRepository;
+
+	@Autowired
+	private GenericModuleRestClient restClient;
 	@PostMapping("/add")
 	public Candidate saveCandidate(@RequestParam("candidate") String candidate, @RequestParam("file")MultipartFile file) throws IOException{
 		ValidatorFactory factory = Validation.byDefaultProvider().configure().buildValidatorFactory();
@@ -59,28 +59,66 @@ public class CandidateController {
 	}
 	@GetMapping("/list")
 	public List<Candidate> getCandidates() {
-		return candidateService.getCandidate();
+		List<DropDown> dropdownList=restClient.getDropdownList();
+		List<Candidate> canList=candidateService.getCandidate();
+		ArrayList<String> list=null;
+		for(Candidate obj:canList) {
+			System.out.println("dropdownList:::"+dropdownList);
+			list=new ArrayList<>();
+			for(DropDown dp:dropdownList) {
+
+				for(int i=0;i<obj.getSkills().size();i++) {
+
+					if (obj.getSkills().get(i).equals(dp.getId())) {
+						list.add(dp.getValue());
+					}
+				}
+				if(obj.getLocation().equals(dp.getId())){
+					obj.setLocation(dp.getValue());
+				}
+
+
+			}
+			obj.setSkills(list);
+		}
+		return canList;
+
+		//eturn candidateService.getCandidate();
 	}
 
 
 
 	@GetMapping("/{id}")
 	public Candidate getCandidate(@PathVariable("id") String id) {
-		return candidateService.getCandidate(id);
+		List<DropDown> dropdownList=restClient.getDropdownList();
+		Candidate candidate=candidateService.getCandidate(id);
+		ArrayList<String> list=new ArrayList<>();
+		for(DropDown dp:dropdownList) {
+			for(int i=0;i<candidate.getSkills().size();i++) {
+
+				if (candidate.getSkills().get(i).equals(dp.getId())) {
+					list.add(dp.getValue());
+				}
+			}
+			if(candidate.getLocation().equals(dp.getId())){
+				candidate.setLocation(dp.getValue());
+			}
+		}
+		candidate.setSkills(list);
+		return candidate;
 	}
-//	@GetMapping("/search/requirementName/cadidateId")
-//	public List<Candidate> getCandidateName(@PathVariable("firstName") String firstName, @PathVariable("reqId") String reqId){
-//
-//		return candidateService.getCandidateName(firstName, reqId);
-//	}
-//
-	  @GetMapping("/{candidateId}/{requirementName}")
-    public List<Requirement> getRequirements(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId){
-        return candidateService.getRequirements(requirementName, candidateId);
-    }
+
+	@GetMapping("/propose/{candidateId}/{requirementName}")
+	public List<Requirement> getRequirements(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId){
+			return candidateService.getRequirements(requirementName, candidateId);
+	}
+
+	//to be called by Requirement module webClient.
+	@GetMapping("/getCanByName/{candidateName}")
+	public List<Candidate> getAllCandidates(@PathVariable("candidateName") String candidateName) {
+		return candidateService.getCandidateByFirstName(candidateName);
+	}
 	
-		
-		
 	@GetMapping("/search")
 	public ResponseEntity<ErrorDetails> getCandidateName(){
 
@@ -90,9 +128,13 @@ public class CandidateController {
 
 	}
 	
+//	@GetMapping("/propose/{reqId}/{candidateName}")
+//	public List<Candidate>getNonProposedCandidates(@PathVariable("reqId") String reqId, @PathVariable("candidateName") String candidateName){
+//		return candidateService.getNonProposedCandidates(reqId, candidateName);
+//	}
 	
-	@GetMapping("/search/{firstName")
-	public List<Candidate> getCandidateByFirstName(@PathVariable String firstName){
+	@GetMapping("/search/{firstName}")
+	public List<Candidate> getCandidateByFirstName(@PathVariable("firstName") String firstName){
 		return candidateService.getCandidateByFirstName(firstName);
 	}
 	
@@ -109,7 +151,7 @@ public class CandidateController {
 	@ResponseBody
 	public String deleteCandidate(@RequestBody Candidate candidate){
 		if(candidate == null)
-			return "candidate must not be null";
+			return "Candidate must not be null";
 		candidateService.deleteCandidate(candidate);
 		return "Candidate deleted successfully";
 	}

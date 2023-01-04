@@ -1,21 +1,16 @@
 package com.koinworx.candidate.model;
 
-import lombok.Builder;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
-
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 import org.unbrokendome.jackson.beanvalidation.JsonValidated;
 
-import java.util.Date;
-
 import javax.validation.constraints.Email;
-import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Pattern;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -49,14 +44,17 @@ public class Candidate {
 	private String experienceInMonth;
 	@NotNull(message = "notice period should not be null")
 	private String noticePeriod;
+	@NotNull(message = "Please provide currency name.")
+	private String currency;
+	
 	@NotNull(message = "current ctc should not be null")
 	private String currentCTC;
 	@NotNull(message = "expected ctc should not be null")
-	private String expectedCTCRS;
-	@NotNull(message = "ctc euro gross should not be null")
-	private String expectedCTCEuroGross;
-	@NotNull(message = "ctc euro in hand should not be null")
-	private String expectedCTCEuroInHand;
+	private String expectedCTC;
+	@NotNull(message = "ctc gross should not be null")
+	private String expectedCTCGross;
+	@NotNull(message = "ctc in hand should not be null")
+	private String expectedCTCInHand;
 	@NotNull(message = "location should not be null")
 	private String location;
 	
@@ -68,5 +66,7 @@ public class Candidate {
 	private Integer createdBy;
 	private Date updatedDate;
 	private Integer updatedBy;
-	private Boolean deleted;
+	private Boolean deleted = false;
+	//private boolean deleted = Boolean.FALSE;
+
 }

@@ -19,10 +19,11 @@ public interface CandidateService {
 
 	public Candidate getCandidate(String id);
 	
-	List<Requirement> getRequirements(String requirementName, String candidateId);
+	
 	
 	public List<Candidate> getCandidateByFirstName(String firstName);
 	
+	List<Candidate>getNonProposedCandidates(String reqId, String candidateName);
 	public void updateCandidate(Candidate candidate);
 	
 	public void deleteCandidate(Candidate candidate);
@@ -30,4 +31,6 @@ public interface CandidateService {
   public long getCandidateSequenceNo();
 
 	public String getCurrentDate();
+  
+  List<Requirement> getRequirements(String requirementName, String candidateId);
 }
