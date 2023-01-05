@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import javax.validation.Valid;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = {"http://localhost:3000", "http://localhost:3001", "http://localhost:3002", "http://localhost:3003"})
 public class OnboardingEmailController {
 
       private final OnboardingEmailService onboardingEmailService;
