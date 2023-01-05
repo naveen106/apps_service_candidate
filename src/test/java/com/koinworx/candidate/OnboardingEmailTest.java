@@ -34,6 +34,8 @@ public class OnboardingEmailTest {
     public void saveEmailTest(){
         OnboardingEmail onboardingEmail= new OnboardingEmail();
         onboardingEmail.setTo("test@gmail.com");
+        onboardingEmail.setCc("test@gmail.com");
+        onboardingEmail.setBcc("test@gmail.com");
         onboardingEmail.setSubject("welcome to koinworx");
         onboardingEmail.setLink("www.koinworx.com");
 
@@ -42,7 +44,7 @@ public class OnboardingEmailTest {
     }
     @Test
     public void sendEmailTest(){
-        when(repository.findAll()).thenReturn(Stream.of(new OnboardingEmail("koinworxbv@gmail.com","test","test","www.koinworx.com")).collect(Collectors.toList()));
+        when(repository.findAll()).thenReturn(Stream.of(new OnboardingEmail("koinworxbv@gmail.com","koinworxbv@gmail.com","koinworxbv@gmail.com","test","test","www.koinworx.com",null,null,null,null,true)).collect(Collectors.toList()));
         Assert.assertTrue(ResponseEntity.ok("mail has been sent successfully").hasBody());
     }
 

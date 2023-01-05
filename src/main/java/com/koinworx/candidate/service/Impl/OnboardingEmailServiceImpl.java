@@ -22,10 +22,16 @@ public class OnboardingEmailServiceImpl implements OnboardingEmailService{
         this.mailSender=mailSender;
     }
     @Override
-    public void sendEmail(String To,String Subject,String BodyText,String Link) throws MailException {
+    public void sendEmail(String To,String Cc,String Bcc,String Subject,String BodyText,String Link) throws MailException {
         SimpleMailMessage simpleMailMessage=new SimpleMailMessage();
         simpleMailMessage.setFrom("koinworxbv@gmail.com");
         simpleMailMessage.setTo(To);
+        if(Cc!=null) {
+            simpleMailMessage.setCc(Cc);
+        }
+        if(Bcc!=null) {
+            simpleMailMessage.setBcc(Bcc);
+        }
         simpleMailMessage.setSubject(Subject);
         simpleMailMessage.setText(BodyText);
         simpleMailMessage.setReplyTo(Link);
