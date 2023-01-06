@@ -1,5 +1,6 @@
 package com.koinworx.candidate.controller;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.koinworx.candidate.exception.ErrorDetails;
 import com.koinworx.candidate.model.Candidate;
@@ -142,14 +143,27 @@ if(obj.getCurrency().equals(dp.getId())){
 	public List<Candidate> getCandidateByFirstName(@PathVariable("firstName") String firstName){
 		return candidateService.getCandidateByFirstName(firstName);
 	}
-	
+
 	@PutMapping("/update")
 	@ResponseBody
-	public String updateCandidate(@RequestBody Candidate candidate){
-		if(candidate == null)
-			 return "candidate must not be null";
-		candidateService.updateCandidate(candidate);
-		return "Candidate Updated successfully";
+	public String updateCandidate(@RequestParam("candidate") String candidate, @RequestParam("file")MultipartFile file) throws JsonProcessingException {
+
+		String fileId= new String();
+		try
+		{
+			fileId = fileService.addFile(file);
+			System.out.println ("FileId =" +fileId);
+		}
+		catch(Exception e){
+			return "could not upload the file: " + file.getOriginalFilename() + " . Error: " + e.getMessage();
+		}
+		ValidatorFactory factory = Validation.byDefaultProvider().configure().buildValidatorFactory();
+		BeanValidationModule module = new BeanValidationModule(factory);
+		ObjectMapper mapper = new ObjectMapper().registerModule(module);
+		Candidate candidateEntity = mapper.readValue(candidate, Candidate.class);
+		candidateEntity.setFileId(fileId);
+		candidateService.updateCandidate(candidateEntity);
+		return "candidate updated successfully";
 	}
 	
 	@DeleteMapping("/remove")
