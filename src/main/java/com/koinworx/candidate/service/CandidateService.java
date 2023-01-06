@@ -33,4 +33,5 @@ public interface CandidateService {
 	public String getCurrentDate();
   
   List<Requirement> getRequirements(String requirementName, String candidateId);
+
 }

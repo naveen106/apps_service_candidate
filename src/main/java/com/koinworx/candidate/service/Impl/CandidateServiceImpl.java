@@ -162,4 +162,5 @@ public class CandidateServiceImpl implements CandidateService {
 		return formatter.format(date);
 	}
 
+
 }
