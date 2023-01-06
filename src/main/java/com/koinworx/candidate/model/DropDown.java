@@ -13,9 +13,9 @@ public class DropDown {
     private String id;
     private String code;
     private String value;
-    private String createdDate;
-    private Integer createdBy;
-    private Date updatedDate;
-    private Integer updatedBy;
-    private Boolean deleted;
+//    private String createdDate;
+//    private Integer createdBy;
+//    private Date updatedDate;
+//    private Integer updatedBy;
+//    private Boolean deleted;
 }
