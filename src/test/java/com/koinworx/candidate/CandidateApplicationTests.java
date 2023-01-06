@@ -1,6 +1,7 @@
 package com.koinworx.candidate;
 
 import com.koinworx.candidate.model.Candidate;
+import com.koinworx.candidate.model.DropDown;
 import com.koinworx.candidate.repository.CandidateRepository;
 import com.koinworx.candidate.service.CandidateService;
 import org.junit.Test;
@@ -27,8 +28,8 @@ public class CandidateApplicationTests {
 	@MockBean
 	private CandidateRepository repository;
 
-	List<String> addSkills;
-	List<String> addSkillsNegative;
+	List<DropDown> addSkills;
+	List<DropDown> addSkillsNegative;
 
 	public void setAddSkills(List<Integer> addSkills) {
 		addSkills.add(1);
@@ -36,17 +37,17 @@ public class CandidateApplicationTests {
 		addSkills.add(3);
 	}
 
-	public List<String> getAddSkills() {
+	public List<DropDown> getAddSkills() {
 		return addSkills;
 	}
 
-	public void setaddSkillsNegative(List<String> addSkillsNegative){
-		addSkillsNegative.add("Web Developer");
+	public void setaddSkillsNegative(List<DropDown> addSkillsNegative){
+		addSkillsNegative.add(new DropDown("DDOWN2","skill","Java_Developer"));;
 		//addSkillsNegative.add(-2);
 		//addSkillsNegative.add(-3);
 	}
 
-	public List<String> getAddSkillsNegative(){
+	public List<DropDown> getAddSkillsNegative(){
 		return addSkillsNegative;
 	}
 
@@ -63,12 +64,12 @@ public class CandidateApplicationTests {
 		candidate.setExperienceInYear("2");
 		candidate.setExperienceInMonth("2");
 		candidate.setNoticePeriod("6 month");
-		candidate.setCurrency("Rupee");
+		candidate.setCurrency(new DropDown("DDOWN1","currency","Rupee"));
 		candidate.setCurrentCTC("20000");
 		candidate.setExpectedCTC("25000");
 		candidate.setExpectedCTCGross("350000");
 		candidate.setExpectedCTCInHand("300000");
-		candidate.setLocation("India");
+		candidate.setLocation(new DropDown("DDOWN2","location","India"));
 		candidate.setApplicationInProcessWithAnyCompany("na");
 		candidate.setFileId("7898");
 		candidate.setCreatedDate("24-11-2022");
@@ -82,7 +83,9 @@ public class CandidateApplicationTests {
 	}
 	@Test
 	public void getCandidateTest() {
-		when(repository.findAll()).thenReturn(Stream.of(new Candidate("1","Asif","Pathan","1234","arvind.bhandari@koinworx.com",getAddSkills(),"3","2","2","Rupee","6","2","3","3","na","na","7","12",1,new Date(25-11-2022),1,Boolean.TRUE)).collect(Collectors.toList()));
+		DropDown currency = new DropDown("DDOWN1","currency","Rupee");
+		DropDown location = new DropDown("DDOWN2","location","India");
+		when(repository.findAll()).thenReturn(Stream.of(new Candidate("1","Asif","Pathan","1234","arvind.bhandari@koinworx.com",getAddSkills(),"3","2","2",currency,"6","2","3","3",location,"na","7","12",1,new Date(25-11-2022),1,Boolean.TRUE)).collect(Collectors.toList()));
 		assertEquals(1,service.getCandidate().size());
 
 	}
@@ -101,12 +104,12 @@ public class CandidateApplicationTests {
 		candidate.setExperienceInYear("2");
 		candidate.setExperienceInMonth("2");
 		candidate.setNoticePeriod("6 month");
-		candidate.setCurrency("Rupee");
+		candidate.setCurrency(new DropDown("DDOWN1","currency","Rupee"));
 		candidate.setCurrentCTC("20000");
 		candidate.setExpectedCTC("25000");
 		candidate.setExpectedCTCGross("350000");
 		candidate.setExpectedCTCInHand("300000");
-		candidate.setLocation("India");
+		candidate.setLocation(new DropDown("DDOWN2","location","India"));
 		candidate.setApplicationInProcessWithAnyCompany("na");
 		candidate.setFileId("7898");
 		candidate.setCreatedDate("24-11-2022");
@@ -132,12 +135,12 @@ public class CandidateApplicationTests {
 		candidate.setExperienceInYear(null);
 		candidate.setExperienceInMonth(null);
 		candidate.setNoticePeriod(null);
-		candidate.setCurrency(null);
+		candidate.setCurrency(new DropDown("DDOWN1","currency","Rupee"));
 		candidate.setCurrentCTC(null);
 		candidate.setExpectedCTC(null);
 		candidate.setExpectedCTCGross(null);
 		candidate.setExpectedCTCInHand(null);
-		candidate.setLocation(null);
+		candidate.setLocation(new DropDown("DDOWN2","location","India"));
 		candidate.setApplicationInProcessWithAnyCompany(null);
 		candidate.setFileId("7898");
 		candidate.setCreatedDate("24-11-2022");
@@ -177,12 +180,12 @@ public class CandidateApplicationTests {
 		candidate.setExperienceInYear("2");
 		candidate.setExperienceInMonth("2");
 		candidate.setNoticePeriod("6 month");
-		candidate.setCurrency("Rupee");
+		candidate.setCurrency(new DropDown("DDOWN1","currency","Rupee"));
 		candidate.setCurrentCTC("20000");
 		candidate.setExpectedCTC("25000");
 		candidate.setExpectedCTCGross("350000");
 		candidate.setExpectedCTCInHand("300000");
-		candidate.setLocation("India");
+		candidate.setLocation(new DropDown("DDOWN2","location","India"));
 		candidate.setApplicationInProcessWithAnyCompany("na");
 		candidate.setFileId("7898");
 		candidate.setCreatedDate("24-11-2022");

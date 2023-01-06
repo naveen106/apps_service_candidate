@@ -24,9 +24,9 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import javax.validation.Validation;
 import javax.validation.ValidatorFactory;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @RestController
 @Validated
@@ -60,30 +60,55 @@ public class CandidateController {
 	@GetMapping("/list")
 	public List<Candidate> getCandidates() {
 		List<DropDown> dropdownList=restClient.getDropdownList();
+		
+		
+		Map<String, DropDown> dropdownMap = dropdownList.stream()
+				.collect(Collectors.toMap(DropDown::getId, Function.identity(), (v1, v2) -> v1));
+		
 		List<Candidate> canList=candidateService.getCandidate();
-		ArrayList<String> list=null;
-		for(Candidate obj:canList) {
-			System.out.println("dropdownList:::"+dropdownList);
-			list=new ArrayList<>();
-			for(DropDown dp:dropdownList) {
+		
+		for(Candidate candidate : canList){
+			List<DropDown>candidateSkills = candidate.getSkills();
 
-				for(int i=0;i<obj.getSkills().size();i++) {
-
-					if (obj.getSkills().get(i).equals(dp.getId())) {
-						list.add(dp.getValue());
-					}
-				}
-				if(obj.getLocation().equals(dp.getId())){
-					obj.setLocation(dp.getValue());
-				}
-if(obj.getCurrency().equals(dp.getId())){
-	obj.setCurrency(dp.getValue());
-}
-
-			}
-			obj.setSkills(list);
+//			for (DropDown ddown : candidateSkills){
+//				skills.add(dropdownMap.get(ddown.getId()));
+//			}
+			
+			//doing the same thing as above for loop, but efficiently
+			List<DropDown> skills = candidateSkills.stream().map(
+					skill->dropdownMap.get(skill.getId()))
+					.collect(Collectors.toList());
+			
+			candidate.setLocation(dropdownMap.get(candidate.getLocation().getId()));
+			candidate.setCurrency(dropdownMap.get(candidate.getCurrency().getId()));
+			candidate.setSkills(skills);
 		}
+		
 		return canList;
+//		ArrayList<String> list=null;
+//
+//		for(Candidate obj:canList) {
+//			System.out.println("dropdownList:::"+dropdownList);
+//			list=new ArrayList<>();
+//			for(DropDown dp:dropdownList) {
+//
+//				for(int i=0;i<obj.getSkills().size();i++) {
+//
+//					if (obj.getSkills().get(i).equals(dp.getId())) {
+//						list.add(dp.getValue());
+//					}
+//				}
+//				if(obj.getLocation().equals(dp.getId())){
+//					obj.setLocation(dp.getValue());
+//				}
+//if(obj.getCurrency().equals(dp.getId())){
+//	obj.setCurrency(dp.getValue());
+//}
+//
+//			}
+//			obj.setSkills(list);
+//		}
+		//return canList;
 
 		//eturn candidateService.getCandidate();
 	}
@@ -92,24 +117,40 @@ if(obj.getCurrency().equals(dp.getId())){
 
 	@GetMapping("/{id}")
 	public Candidate getCandidate(@PathVariable("id") String id) {
+		
 		List<DropDown> dropdownList=restClient.getDropdownList();
 		Candidate candidate=candidateService.getCandidate(id);
-		ArrayList<String> list=new ArrayList<>();
-		for(DropDown dp:dropdownList) {
-			for(int i=0;i<candidate.getSkills().size();i++) {
-
-				if (candidate.getSkills().get(i).equals(dp.getId())) {
-					list.add(dp.getValue());
-				}
-			}
-			if(candidate.getLocation().equals(dp.getId())){
-				candidate.setLocation(dp.getValue());
-			}
-			if(candidate.getCurrency().equals(dp.getId())){
-				candidate.setCurrency(dp.getValue());
-			}
-		}
-		candidate.setSkills(list);
+		
+		//map(dropDownId, dropdown obj), //Function.identity() will return dropdown object.
+		Map<String, DropDown> dropdownMap = dropdownList.stream()
+				.collect(Collectors.toMap(DropDown::getId, Function.identity(), (v1, v2) -> v1));
+		
+		List<DropDown>candidateSkills = candidate.getSkills();
+		List<DropDown> skills = candidateSkills.stream().map(
+						skill->dropdownMap.get(skill.getId()))
+				.collect(Collectors.toList());
+		
+		candidate.setSkills(skills);
+		candidate.setLocation(dropdownMap.get(candidate.getLocation().getId()));
+		candidate.setCurrency(dropdownMap.get(candidate.getCurrency().getId()));
+		
+		
+//		ArrayList<String> list=new ArrayList<>();
+//		for(DropDown dp:dropdownList) {
+//			for(int i=0;i<candidate.getSkills().size();i++) {
+//
+//				if (candidate.getSkills().get(i).equals(dp.getId())) {
+//					list.add(dp.getValue());
+//				}
+//			}
+//			if(candidate.getLocation().equals(dp.getId())){
+//				candidate.setLocation(dp.getValue());
+//			}
+//			if(candidate.getCurrency().equals(dp.getId())){
+//				candidate.setCurrency(dp.getValue());
+//			}
+//		}
+//		candidate.setSkills(list);
 		return candidate;
 	}
 
