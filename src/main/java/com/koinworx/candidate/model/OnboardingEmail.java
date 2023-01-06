@@ -7,6 +7,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotNull;
+import java.util.Date;
 
 @Document(collection = "onboradingemail")
 @Data
@@ -16,10 +17,18 @@ public class OnboardingEmail{
     @Email
     @NotNull(message = "You need to enter email in to")
     private String to;
-
+    @Email
+    private String cc;
+    @Email
+    private String bcc;
     private String subject;
     private String bodyText;
     private String link;
+    private String createdDate;
+    private Integer createdBy;
+    private Date updatedDate;
+    private Integer updatedBy;
+    private Boolean deleted=false;
 
 }
 

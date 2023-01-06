@@ -17,7 +17,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = {"http://localhost:3000", "http://localhost:3001", "http://localhost:3002", "http://localhost:3003"})
 @RequestMapping(value = "candidate/onboarding")
 public class CandidateOnboardingController {
   
