@@ -34,5 +34,4 @@ public interface CandidateService {
   
   List<Requirement> getRequirements(String requirementName, String candidateId);
 
-	public void updateFile(Candidate candidate);
 }

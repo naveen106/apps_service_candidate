@@ -162,13 +162,5 @@ public class CandidateServiceImpl implements CandidateService {
 		return formatter.format(date);
 	}
 
-	@Override
-	public void updateFile(Candidate candidate) {
-		Query query = new Query(Criteria.where("fileId").is(candidate.getFileId()));
-		Candidate dbCandidate = mongoOperations.findOne(query, Candidate.class);
-		if (dbCandidate != null) {
-			candidateRepository.save(candidate);
-		}
-	}
 
 }
