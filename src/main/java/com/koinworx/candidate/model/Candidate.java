@@ -37,7 +37,7 @@ public class Candidate {
 	@NotNull(message = "email should not be null")
 	private String email;
 	@NotNull(message = "skills should not be null")
-	private List<String> skills;
+	private List<DropDown> skills;
 	@NotNull(message = "year should not be null")
 	private String experienceInYear;
 	@NotNull(message = "month should not be null")
@@ -45,7 +45,7 @@ public class Candidate {
 	@NotNull(message = "notice period should not be null")
 	private String noticePeriod;
 	@NotNull(message = "Please provide currency name.")
-	private String currency;
+	private DropDown currency;
 	
 	@NotNull(message = "current ctc should not be null")
 	private String currentCTC;
@@ -56,7 +56,7 @@ public class Candidate {
 	@NotNull(message = "ctc in hand should not be null")
 	private String expectedCTCInHand;
 	@NotNull(message = "location should not be null")
-	private String location;
+	private DropDown location;
 	
 	@NotNull(message = "value should not be null")
 	private String applicationInProcessWithAnyCompany;
