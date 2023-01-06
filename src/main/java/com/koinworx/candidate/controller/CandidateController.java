@@ -76,7 +76,9 @@ public class CandidateController {
 				if(obj.getLocation().equals(dp.getId())){
 					obj.setLocation(dp.getValue());
 				}
-
+if(obj.getCurrency().equals(dp.getId())){
+	obj.setCurrency(dp.getValue());
+}
 
 			}
 			obj.setSkills(list);
@@ -102,6 +104,9 @@ public class CandidateController {
 			}
 			if(candidate.getLocation().equals(dp.getId())){
 				candidate.setLocation(dp.getValue());
+			}
+			if(candidate.getCurrency().equals(dp.getId())){
+				candidate.setCurrency(dp.getValue());
 			}
 		}
 		candidate.setSkills(list);
