@@ -1,5 +1,6 @@
 package com.koinworx.candidate.service.Impl;
 
+import com.koinworx.candidate.model.Candidate;
 import com.koinworx.candidate.model.Constants;
 import com.koinworx.candidate.model.OnboardingCandidate;
 import com.koinworx.candidate.model.SequenceGenerator;
@@ -14,6 +15,9 @@ import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
@@ -117,14 +121,16 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
         }
     }
 
-    @Override
+    @DeleteMapping("/remove")
+    @ResponseBody
     public void deleteOnboardingCandidate(OnboardingCandidate onboardingCandidate) {
         Query query = new Query(Criteria.where("id").is(onboardingCandidate.getId()));
-        OnboardingCandidate dbOnboardingCandidate = mongoOperations.findOne(query,OnboardingCandidate.class);
+        OnboardingCandidate dbOnboardingCandidate = mongoOperations.findOne(query, OnboardingCandidate.class);
 
-        if (dbOnboardingCandidate != null) {
-            dbOnboardingCandidate.setDeleted(false);
+        if (dbOnboardingCandidate!= null) {
+            dbOnboardingCandidate.setDeleted(true);
             onboardingCandidateRepository.save(dbOnboardingCandidate);
         }
     }
-}
+
+    }
