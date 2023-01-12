@@ -11,6 +11,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoOperations;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.aggregation.Aggregation;
+import org.springframework.data.mongodb.core.aggregation.AggregationResults;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
@@ -23,6 +25,9 @@ import org.springframework.web.client.RestTemplate;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+
+import static org.springframework.data.mongodb.core.aggregation.Aggregation.match;
+import static org.springframework.data.mongodb.core.aggregation.Aggregation.project;
 
 @Service
 public class OnboardingCandidateServiceImpl implements OnboardingCandidateService {
@@ -98,9 +103,21 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
         Query query = new Query(criteria);
         return mongoOperations.find(query,OnboardingCandidate.class);
     }
-
-
-
+    
+    @Override
+    public List<OnboardingCandidate> getCandidatesWithBGC_Completed(String fullName) {
+        
+        Criteria criteria1 = Criteria.where("firstName").regex(fullName);
+        Criteria criteria2 = Criteria.where("lastName").regex(fullName);
+        Criteria CRITERIA_1 = criteria1.orOperator(criteria2);
+        Criteria CRITERIA_2 = Criteria.where("BGC").is("completed");
+        
+        Criteria criteria = new Criteria().andOperator(CRITERIA_1,CRITERIA_2);
+        
+        Query query = new Query(criteria1.orOperator(criteria2));
+        return mongoTemplate.find(query, OnboardingCandidate.class);
+    }
+    
     @Override
     public long getOnboardingCandidateSequenceNo() {
 

@@ -22,6 +22,7 @@ public interface OnboardingCandidateService {
     public List<OnboardingCandidate> getOnboardingCandidateByCandidateId(String candidateId);
 
     public List<OnboardingCandidate> getOnboardingCandidateFirstName(String firstName, String requirementId );
-
-
+  
+  
+  List<OnboardingCandidate> getCandidatesWithBGC_Completed(String fullName);
 }
