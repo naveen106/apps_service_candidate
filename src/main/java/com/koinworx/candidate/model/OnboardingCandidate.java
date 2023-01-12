@@ -18,6 +18,10 @@ import java.util.Date;
 
 public class OnboardingCandidate {
     @Id private String id;
+    private String firstName;
+    private String lastName;
+    private String candidateId;
+    private String requirementId;
     private String onboardingEmailStatus;
     private String documentUploadStatus;
     private String offerLetterStatus;

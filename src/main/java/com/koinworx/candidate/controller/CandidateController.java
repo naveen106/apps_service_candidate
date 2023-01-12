@@ -188,11 +188,11 @@ public class CandidateController {
 	@PutMapping("/update")
 	@ResponseBody
 	public String updateCandidate(@RequestParam("candidate") String candidate, @RequestParam("file")MultipartFile file) throws JsonProcessingException {
-
 		String fileId= new String();
 		try
 		{
 			fileId = fileService.addFile(file);
+
 			System.out.println ("FileId =" +fileId);
 		}
 		catch(Exception e){

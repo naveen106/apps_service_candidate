@@ -5,6 +5,7 @@ import com.koinworx.candidate.model.OnboardingCandidate;
 import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.OnboardingCandidateRepository;
 import com.koinworx.candidate.service.OnboardingCandidateService;
+//import org.apache.catalina.authenticator.Constants;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoOperations;
@@ -15,6 +16,7 @@ import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -54,6 +56,38 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
         }
         return null;
     }
+
+    @Override
+    public List<OnboardingCandidate> getOnboardingCandidate() {
+        Query query = new Query(Criteria.where("deleted").is(false));
+        List<OnboardingCandidate> OnboardingCandidate  = mongoOperations.find(query, OnboardingCandidate.class);
+        return OnboardingCandidate;
+
+    }
+    @Override
+    public List<OnboardingCandidate> getOnboardingCandidateByRequirementId(String requirementId){
+        Query query = new Query();
+        query.addCriteria(Criteria.where("requirementId").is(requirementId));
+        return mongoOperations.find(query,OnboardingCandidate.class);
+    }
+
+    @Override
+    public List<OnboardingCandidate> getOnboardingCandidateByCandidateId(String candidateId){
+        Query query = new Query();
+        query.addCriteria(Criteria.where("candidateId").is(candidateId));
+        return mongoOperations.find(query,OnboardingCandidate.class);
+    }
+
+    @Override
+    public List<OnboardingCandidate> getOnboardingCandidateFirstName(String firstName, String requirementId){
+        Criteria criteria1 = Criteria.where("firstName").regex(firstName);
+        Criteria criteria2 = Criteria.where("requirementId").is(requirementId);
+        Criteria criteria = new Criteria().andOperator(criteria1,criteria2);
+        Query query = new Query(criteria);
+        return mongoOperations.find(query,OnboardingCandidate.class);
+    }
+
+
 
     @Override
     public long getOnboardingCandidateSequenceNo() {
