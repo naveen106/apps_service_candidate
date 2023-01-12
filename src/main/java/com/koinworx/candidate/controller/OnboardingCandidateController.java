@@ -43,46 +43,57 @@ public class OnboardingCandidateController {
         return onboardingCandidateService.saveOnboardingCandidate(onboardingCandidate);
     }
 
+    @GetMapping("/list")
+    public List<OnboardingCandidate> getOnboardingCandidate(){
+        return onboardingCandidateService.getOnboardingCandidate();
+        //  List list = restTemplate.getForObject("http://localhost:8083/proposed/list", List.class);        //return list;
+    }
+
     @GetMapping("/{id}")
     public Object getOnboardingCandidateById(@PathVariable("id") String id) {
-        Object list =  restTemplate.getForObject(
-                "http://localhost:8083/proposed/list/"+id,Object.class);
-        return list;
+        return onboardingCandidateService.getOnboardingCandidateById(id);
+      //  Object list =  restTemplate.getForObject(
+        //        "http://localhost:8083/proposed/list/"+id,Object.class);
+        //return list;
     }
 
     @GetMapping("/search_requirementId/{requirementId}")
     public List<OnboardingCandidate> getOnboardingCandidateByrequirementId(@PathVariable("requirementId") String requirementId) {
-        List list =  restTemplate.getForObject(
-                "http://localhost:8083/proposed/search_requirementId/"+requirementId,List.class);
-        System.out.println(list);
-        return list;
+      //  List list =  restTemplate.getForObject(
+              //  "http://localhost:8083/proposed/search_requirementId/"+requirementId,List.class);
+     //   System.out.println(list);
+       // return list;
+        return onboardingCandidateService.getOnboardingCandidateByRequirementId(requirementId);
     }
 
     @GetMapping("/search_candidateId/{candidateId}")
     public List<OnboardingCandidate> getOnboardingCandidateBycandidateId(@PathVariable("candidateId") String candidateId) {
-        List list =  restTemplate.getForObject(
-                "http://localhost:8083/proposed/search_candidateId/"+candidateId,List.class);
-        System.out.println(list);
-        return list;
+       // List list =  restTemplate.getForObject(
+         //       "http://localhost:8083/proposed/search_candidateId/"+candidateId,List.class);
+        //System.out.println(list);
+       // return list;
+        return onboardingCandidateService.getOnboardingCandidateByCandidateId(candidateId);
     }
 
 
 
-    @GetMapping("/search_firstName/{firstName}")
-    public List<OnboardingCandidate> getOnboardingCandidateByFirstName(@PathVariable("firstName") String firstName) {
-        List list =  restTemplate.getForObject(
-                "http://localhost:8083/proposed/search_firstName/"+firstName,List.class);
-        return list;
+    @GetMapping("/search_firstName/{firstName}/{requirementId}")
+    public List<OnboardingCandidate> getOnboardingCandidateByFirstName(@PathVariable("firstName") String firstName,@PathVariable("requirementId") String requirementId) {
+       // List list =  restTemplate.getForObject(
+              //  "http://localhost:8083/proposed/search_firstName/"+firstName,List.class);
+      //  return list;
+        return onboardingCandidateService.getOnboardingCandidateFirstName(firstName,requirementId);
+
     }
 
 
-    @GetMapping("/search_lastName/{lastName}")
+  /*  @GetMapping("/search_lastName/{lastName}")
     public List<OnboardingCandidate> getOnboardingCandidateByLastName(@PathVariable("lastName") String lastName) {
         List list =  restTemplate.getForObject(
                 "http://localhost:8083/proposed/search_lastName/"+lastName,List.class);
         System.out.println(list);
         return list;
-    }
+    }*/
 
     @PutMapping("/update")
     @ResponseBody
