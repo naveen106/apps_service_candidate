@@ -56,6 +56,7 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
 
         if (findById.isPresent()) {
             OnboardingCandidate onboardingCandidateEntity = findById.get();
+            if (onboardingCandidateEntity.getDeleted()==false)
             return onboardingCandidateEntity;
         }
         return null;
@@ -69,24 +70,31 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
 
     }
     @Override
-    public List<OnboardingCandidate> getOnboardingCandidateByRequirementId(String requirementId){
-        Query query = new Query();
-        query.addCriteria(Criteria.where("requirementId").is(requirementId));
-        return mongoOperations.find(query,OnboardingCandidate.class);
+    public List<OnboardingCandidate> getOnboardingCandidateByRequirementId(String requirementId) {
+        Criteria criteria1 = Criteria.where("requirementId").regex(requirementId);
+        Criteria criteria2 = Criteria.where("deleted").is(false);
+        Criteria criteria = new Criteria().andOperator(criteria1, criteria2);
+        Query query = new Query(criteria);
+        return mongoOperations.find(query, OnboardingCandidate.class);
     }
 
-    @Override
+
+        @Override
     public List<OnboardingCandidate> getOnboardingCandidateByCandidateId(String candidateId){
-        Query query = new Query();
-        query.addCriteria(Criteria.where("candidateId").is(candidateId));
-        return mongoOperations.find(query,OnboardingCandidate.class);
-    }
+            Criteria criteria1 = Criteria.where("candidateId").regex(candidateId);
+            Criteria criteria2 = Criteria.where("deleted").is(false);
+            Criteria criteria = new Criteria().andOperator(criteria1, criteria2);
+            Query query = new Query(criteria);
+            return mongoOperations.find(query, OnboardingCandidate.class);
+        }
+
 
     @Override
     public List<OnboardingCandidate> getOnboardingCandidateFirstName(String firstName, String requirementId){
         Criteria criteria1 = Criteria.where("firstName").regex(firstName);
         Criteria criteria2 = Criteria.where("requirementId").is(requirementId);
-        Criteria criteria = new Criteria().andOperator(criteria1,criteria2);
+        Criteria criteria3 = Criteria.where("deleted").is(false);
+        Criteria criteria = new Criteria().andOperator(criteria1,criteria2,criteria3);
         Query query = new Query(criteria);
         return mongoOperations.find(query,OnboardingCandidate.class);
     }
