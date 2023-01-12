@@ -9,7 +9,6 @@ import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
-import javax.mail.MessagingException;
 
 @Service
 public class OnboardingEmailServiceImpl implements OnboardingEmailService{
@@ -26,10 +25,10 @@ public class OnboardingEmailServiceImpl implements OnboardingEmailService{
         SimpleMailMessage simpleMailMessage=new SimpleMailMessage();
         simpleMailMessage.setFrom("koinworxbv@gmail.com");
         simpleMailMessage.setTo(To);
-        if(Cc!=null) {
+        if(Cc!=null && !Cc.isEmpty()) {
             simpleMailMessage.setCc(Cc);
         }
-        if(Bcc!=null) {
+        if(Bcc!=null && !Cc.isEmpty()) {
             simpleMailMessage.setBcc(Bcc);
         }
         simpleMailMessage.setSubject(Subject);
