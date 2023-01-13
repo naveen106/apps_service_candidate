@@ -12,6 +12,8 @@ import com.koinworx.candidate.service.FileService;
 import com.koinworx.candidate.service.GenericModuleRestClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+//import org.springframework.beans.BeanUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.HttpStatus;
@@ -194,23 +196,37 @@ public class CandidateController {
 		BeanValidationModule module = new BeanValidationModule(factory);
 		ObjectMapper mapper = new ObjectMapper().registerModule(module);
 		Candidate candidateEntity = mapper.readValue(candidate, Candidate.class);
-		if(file!=null)
-		{
-			try
-			{
+		Optional<Candidate> candidateEnt = candidateRepository.findById(candidateEntity.getId());
+		Candidate canEnt = new Candidate();
+		if (candidateEnt.isPresent()){
+			canEnt = candidateEnt.get();
+		}
+		String fileDeatils = null;
+		if (file.getOriginalFilename() == ""){
+			fileDeatils = canEnt.getFileId();
+		}
+		BeanUtils.copyProperties(candidateEntity, canEnt);
+		if (file.getOriginalFilename() == "") {
+			canEnt.setFileId(fileDeatils);
+		} else {
+			try {
+
 				fileId = fileService.addFile(file);
-				candidateEntity.setFileId(fileId);
+
 				System.out.println ("FileId =" +fileId);
 			}
 			catch(Exception e){
 				return "could not upload the file: " + file.getOriginalFilename() + " . Error: " + e.getMessage();
 			}
+
+			canEnt.setFileId(fileId);
 		}
 
-		candidateService.updateCandidate(candidateEntity);
+		candidateService.updateCandidate(canEnt);
 		return "candidate updated successfully";
 	}
-	
+
+
 	@DeleteMapping("/remove")
 	@ResponseBody
 	public String deleteCandidate(@RequestBody Candidate candidate){
