@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.Date;
@@ -18,6 +19,10 @@ import java.util.Date;
 
 public class OnboardingCandidate {
     @Id private String id;
+    @Indexed private String firstName;
+    @Indexed private String lastName;
+    private String candidateId;
+    private String requirementId;
     private String onboardingEmailStatus;
     private String documentUploadStatus;
     private String offerLetterStatus;
