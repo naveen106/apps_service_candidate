@@ -3,12 +3,11 @@ package com.koinworx.candidate.model;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import javax.validation.constraints.Email;
 import java.util.Date;
 
 
@@ -21,19 +20,22 @@ public class OnboardingCandidate {
     @Id private String id;
     @Indexed private String firstName;
     @Indexed private String lastName;
+    private String phone;
+    @Email
+    private String email;
     private String candidateId;
     private String requirementId;
-    private String onboardingEmailStatus;
-    private String documentUploadStatus;
-    private String offerLetterStatus;
-    private String offerAcceptedStatus;
+    private DropDown onboardingEmailStatus;
+    private DropDown documentUploadStatus;
+    private DropDown offerLetterStatus;
+    private DropDown offerAcceptedStatus;
     private String BGC;
-    private String visaApplicationStatus;
-    private String visaApprovedStatus;
-    private String documentStampingStatus;
-    private String dateOfTravellingStatus;
-    private String joiningStatus;
-    private Object onboardingStatus;
+    private DropDown visaApplicationStatus;
+    private DropDown visaApprovedStatus;
+    private DropDown documentStampingStatus;
+    private DropDown dateOfTravellingStatus;
+    private DropDown joiningStatus;
+    private DropDown onboardingStatus;
     private String createdDate;
     private Integer createdBy;
     private Date updatedDate;
