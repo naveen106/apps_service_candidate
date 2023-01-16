@@ -1,11 +1,9 @@
 package com.koinworx.candidate.service.Impl;
 
 import com.koinworx.candidate.model.*;
-
 import com.koinworx.candidate.repository.COEducationRepository;
 import com.koinworx.candidate.service.COEducationService;
 import com.koinworx.candidate.service.FileService;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoOperations;
@@ -17,6 +15,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Optional;
 
 @Service
 public class COEducationServiceImpl implements COEducationService {
@@ -31,44 +30,43 @@ public class COEducationServiceImpl implements COEducationService {
   
   @Override
   public void saveEducation(CandidateOnboarding co, ArrayList<MultipartFile> eduFileList) throws IOException {
-  
+    
     ArrayList<COEducation> educations = co.getEduList();
     //if there is no education provided with candidate details, return same object;
     if(educations == null) return;
-    
     addEduCertificates(co, eduFileList);
-  
-    //save all educations in db
-    for(COEducation edu : educations){
-    
-      final String id = edu.getId();
-      Query query = new Query(Criteria.where("id").is(id));
-      COEducation education = mongoOperations.findOne(query, COEducation.class);
-    
-      if(education == null)
-        setId(edu);
-      coEduRepo.save(edu);
-    }
-  
+    educations.forEach(coEducation -> {
+      Optional<COEducation> education = coEduRepo.findById(coEducation.getId());
+      if(!education.isPresent())
+        setIdAndSave(coEducation);
+    });
     co.setEduList(educations); //set saved educations
-    
   }
   
   private void addEduCertificates(CandidateOnboarding co, ArrayList<MultipartFile> eduFileList )throws IOException{
-    if(eduFileList == null)return;
-    ArrayList<String> fileIdList = new ArrayList<>();
-    //upload file and store ids of files in fileIdList
-    for(MultipartFile file : eduFileList){
-      String fId = fileService.addFile(file);
-      fileIdList.add(fId);
-    }
-    co.setEduCertificates(fileIdList);
+    if(eduFileList == null) return;
+    ArrayList<LoadFile> educationCertificates = new ArrayList<>();
+    
+    eduFileList.parallelStream().forEach(file -> {
+      try {
+        LoadFile loadFile = new LoadFile();
+        loadFile.setFileId(fileService.addFile(file));
+        loadFile.setFilename(file.getOriginalFilename());
+        loadFile.setFileType(file.getContentType());
+        loadFile.setDocumentType("Education"); //we should not use hard coded value, but just using it for now.
+        educationCertificates.add(loadFile);
+      } catch (IOException e) {
+        throw new RuntimeException(e);
+      }
+    });
+    co.setEduCertificates(educationCertificates);
   }
   
-  private void setId(COEducation coEdu){
+  private COEducation setIdAndSave(COEducation coEdu){
     final long idSuffix = getCOEduSeqNum();
     final String id = Constants.COEduSeqName + idSuffix;
     coEdu.setId(id);
+    return coEduRepo.save(coEdu);
   }
   
   public long getCOEduSeqNum() {

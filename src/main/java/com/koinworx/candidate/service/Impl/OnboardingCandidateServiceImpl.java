@@ -41,10 +41,6 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
     @Autowired
     private MongoOperations mongoOperations;
 
-    @Autowired
-    private RestTemplate restTemplate;
-
-
 
     @Override
     public OnboardingCandidate saveOnboardingCandidate(OnboardingCandidate onboardingCandidate){

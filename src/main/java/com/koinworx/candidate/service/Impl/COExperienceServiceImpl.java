@@ -1,9 +1,6 @@
 package com.koinworx.candidate.service.Impl;
 
-import com.koinworx.candidate.model.COExperience;
-import com.koinworx.candidate.model.CandidateOnboarding;
-import com.koinworx.candidate.model.Constants;
-import com.koinworx.candidate.model.SequenceGenerator;
+import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.COExperienceRepository;
 import com.koinworx.candidate.service.COExperienceService;
 import com.koinworx.candidate.service.FileService;
@@ -19,6 +16,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Objects;
+import java.util.Optional;
 
 @Service
 public class COExperienceServiceImpl implements COExperienceService {
@@ -34,43 +32,39 @@ public class COExperienceServiceImpl implements COExperienceService {
     ArrayList<COExperience> experiences = co.getExpList();
     //if there is no experience provided with candidate details, return same object
     if(experiences == null) return;
-    
     addExpCertificates(co, expFileList);
-    
-    
-    //save all experiences in db
-    for(COExperience exp : experiences){
-      
-      final String id = exp.getId();
-      Query query = new Query(Criteria.where("id").is(id));
-      COExperience experience = mongoOperations.findOne(query, COExperience.class);
-      
-      if(experience == null)
-        setId(exp);
-      coExpRepo.save(exp);
-    }
-    
+    experiences.forEach(coExperience -> {
+      Optional<COExperience> experience = coExpRepo.findById(coExperience.getId());
+      if(!experience.isPresent())
+        setIdAndSave(coExperience);
+    });
     co.setExpList(experiences); //set saved experiences
     
   }
   private void addExpCertificates(CandidateOnboarding co, ArrayList<MultipartFile> expFileList )throws IOException{
     
     if(expFileList == null)return;
-    
-    ArrayList<String> fileIdList = new ArrayList<>();
-    
-    //upload file and store ids of files in fileIdList
-    for(MultipartFile file : expFileList){
-      String fId = fileService.addFile(file);
-      fileIdList.add(fId);
-    }
-    co.setExpCertificates(fileIdList);
+    ArrayList<LoadFile> experienceCertificates = new ArrayList<>();
+    expFileList.parallelStream().forEach(file -> {
+      try {
+        LoadFile loadFile = new LoadFile();
+        loadFile.setFileId(fileService.addFile(file));
+        loadFile.setFilename(file.getOriginalFilename());
+        loadFile.setFileType(file.getContentType());
+        loadFile.setDocumentType("Experience"); //we should not use hard coded value, but just using it for now.
+        experienceCertificates.add(loadFile);
+      } catch (IOException e) {
+        throw new RuntimeException(e);
+      }
+    });
+    co.setExpCertificates(experienceCertificates);
   }
   
-  private void setId(COExperience coExp){
+  private COExperience setIdAndSave(COExperience coExp){
     final long idSuffix = getCOExpSequenceNo();
     final String id = Constants.COExpSeqName + idSuffix;
     coExp.setId(id);
+    return coExpRepo.save(coExp);
   }
   
   public long getCOExpSequenceNo() {

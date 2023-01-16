@@ -34,10 +34,6 @@ public class OnboardingCandidateController {
     @Autowired
     private MongoTemplate mongoTemplate;
 
-    @Autowired
-    private RestTemplate restTemplate;
-
-
     @PostMapping("/add")
     public OnboardingCandidate saveOnboardingCandidate(@Valid @RequestBody OnboardingCandidate onboardingCandidate){
         return onboardingCandidateService.saveOnboardingCandidate(onboardingCandidate);
