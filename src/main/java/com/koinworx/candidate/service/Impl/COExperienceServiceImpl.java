@@ -33,11 +33,10 @@ public class COExperienceServiceImpl implements COExperienceService {
     //if there is no experience provided with candidate details, return same object
     if(experiences == null) return;
     addExpCertificates(co, expFileList);
-    experiences.forEach(coExperience -> {
-      Optional<COExperience> experience = coExpRepo.findById(coExperience.getId());
-      if(!experience.isPresent())
-        setIdAndSave(coExperience);
-    });
+  
+    experiences.stream()
+        .filter(coExperience -> coExperience.getId() == null || !coExpRepo.findById(coExperience.getId()).isPresent())
+        .forEach(this::setIdAndSave);    
     co.setExpList(experiences); //set saved experiences
     
   }
