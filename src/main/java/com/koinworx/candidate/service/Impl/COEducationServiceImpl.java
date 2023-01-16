@@ -35,12 +35,12 @@ public class COEducationServiceImpl implements COEducationService {
     //if there is no education provided with candidate details, return same object;
     if(educations == null) return;
     addEduCertificates(co, eduFileList);
-    educations.forEach(coEducation -> {
-      Optional<COEducation> education = coEduRepo.findById(coEducation.getId());
-      if(!education.isPresent())
-        setIdAndSave(coEducation);
-    });
+    
+    educations.stream()
+        .filter(coEducation -> coEducation.getId() == null || !coEduRepo.findById(coEducation.getId()).isPresent())
+        .forEach(this::setIdAndSave);
     co.setEduList(educations); //set saved educations
+
   }
   
   private void addEduCertificates(CandidateOnboarding co, ArrayList<MultipartFile> eduFileList )throws IOException{
