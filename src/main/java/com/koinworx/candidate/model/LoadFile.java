@@ -11,7 +11,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class LoadFile {
-
+	private String documentType;
+	private String fileId;
 	private String filename;
 	private String fileType;
 	private String fileSize;

@@ -73,17 +73,21 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
   }
   
   public void addDocuments(CandidateOnboarding co, ArrayList<MultipartFile> docs)throws IOException {
-    
     if(docs == null)return;
-  
-    ArrayList<String> fileIdList = new ArrayList<>();
-  
-    //upload file and store ids of files in fileIdList
-    for(MultipartFile file : docs){
-      String fId = fileService.addFile(file);
-      fileIdList.add(fId);
-    }
-    co.setDocuments(fileIdList);
+    ArrayList<LoadFile> documents = new ArrayList<>();
+    docs.parallelStream().forEach(file->{
+      try{
+        LoadFile loadFile = new LoadFile();
+        loadFile.setFileId(fileService.addFile(file));
+        loadFile.setFilename(file.getOriginalFilename());
+        loadFile.setFileType(file.getContentType());
+        loadFile.setDocumentType("Education"); //we should not use hard coded value, but just using it for now.
+        documents.add(loadFile);
+      }catch(IOException e){
+        throw new RuntimeException("could not add the file",e);
+      }
+    });
+    co.setDocuments(documents);
   }
   
   

@@ -13,7 +13,7 @@ import javax.validation.constraints.Email;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-@Document(collection = "onboarding_candidate_details")
+@Document(collection = "candidate_onboarding")
 
 public class CandidateOnboarding {
   @Id private String referenceId;
@@ -22,9 +22,9 @@ public class CandidateOnboarding {
   private long phone;
   @Email
   private String email;
-  private ArrayList<String> documents;
-  private ArrayList<String> expCertificates;
-  private ArrayList<String> eduCertificates;
+  private ArrayList<LoadFile> documents;
+  private ArrayList<LoadFile> expCertificates;
+  private ArrayList<LoadFile> eduCertificates;
   @DBRef  private ArrayList<COExperience> expList;
   @DBRef  private ArrayList<COEducation> eduList;
   private Boolean submitted = false;   //submitted(true) or saved(false)
