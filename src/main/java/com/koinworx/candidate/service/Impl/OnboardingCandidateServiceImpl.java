@@ -1,33 +1,26 @@
 package com.koinworx.candidate.service.Impl;
 
-import com.koinworx.candidate.model.Candidate;
 import com.koinworx.candidate.model.Constants;
 import com.koinworx.candidate.model.OnboardingCandidate;
 import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.OnboardingCandidateRepository;
 import com.koinworx.candidate.service.OnboardingCandidateService;
-//import org.apache.catalina.authenticator.Constants;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoOperations;
 import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.aggregation.Aggregation;
-import org.springframework.data.mongodb.core.aggregation.AggregationResults;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.client.RestTemplate;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-
-import static org.springframework.data.mongodb.core.aggregation.Aggregation.match;
-import static org.springframework.data.mongodb.core.aggregation.Aggregation.project;
 
 @Service
 public class OnboardingCandidateServiceImpl implements OnboardingCandidateService {
@@ -154,4 +147,11 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
         }
     }
 
+    @Override
+    public String getCurrentDate() {
+        SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss");
+        Date date = new Date();
+        return formatter.format(date);
     }
+
+}
