@@ -39,9 +39,7 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
   
   @Override
   public CandidateOnboarding save(CandidateOnboarding co, boolean submit) {
-    
-    Query query = new Query(Criteria.where("id").is(co.getId()));
-    CandidateOnboarding co2 = mongoTemplate.findOne(query, CandidateOnboarding.class);
+    CandidateOnboarding co2 = coRepo.findByIdAndDeletedFalse(co.getId());
     
     //if there is no document in db, set new id.
     if(co2 == null)
@@ -91,7 +89,7 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
         loadFile.setFileId(fileService.addFile(file));
         loadFile.setFilename(file.getOriginalFilename());
         loadFile.setFileType(file.getContentType());
-        loadFile.setDocumentType("Education"); //we should not use hard coded value, but just using it for now.
+        loadFile.setDocumentType("Other"); //we should not use hard coded value, but just using it for now.
         documents.add(loadFile);
       }catch(IOException e){
         throw new RuntimeException("could not add the file",e);
