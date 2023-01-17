@@ -20,6 +20,7 @@ public interface OnboardingCandidateService {
     public List<OnboardingCandidate> getOnboardingCandidateByRequirementId(String requirementId);
 
     public List<OnboardingCandidate> getOnboardingCandidateByCandidateId(String candidateId);
+    public String getCurrentDate();
 
     public List<OnboardingCandidate> getOnboardingCandidateFirstName(String firstName, String requirementId );
   
