@@ -25,6 +25,7 @@ public class OnboardingCandidate {
     private String email;
     private String candidateId;
     private String requirementId;
+    private DropDown candidateStatus;
     private DropDown onboardingEmailStatus;
     private DropDown documentUploadStatus;
     private DropDown offerLetterStatus;
