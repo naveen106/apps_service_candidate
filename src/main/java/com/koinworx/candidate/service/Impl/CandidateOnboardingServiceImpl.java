@@ -7,6 +7,7 @@ import com.koinworx.candidate.service.FileService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoOperations;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
@@ -14,7 +15,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.lang.reflect.Array;
 import java.util.*;
 
 @Service
@@ -23,15 +23,25 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
   @Autowired
   CandidateOnboardingRepository coRepo;
   @Autowired
-  MongoOperations mongoOperations;
+  MongoTemplate mongoTemplate;
   @Autowired
   FileService fileService;
   
   @Override
+  public List<CandidateOnboarding> getAll() {
+    return coRepo.findByDeletedFalse();
+  }
+  
+  @Override
+  public CandidateOnboarding getById(String id){
+    return coRepo.findByIdAndDeletedFalse(id);
+  }
+  
+  @Override
   public CandidateOnboarding save(CandidateOnboarding co, boolean submit) {
     
-    Query query = new Query(Criteria.where("referenceId").is(co.getReferenceId()));
-    CandidateOnboarding co2 = mongoOperations.findOne(query, CandidateOnboarding.class);
+    Query query = new Query(Criteria.where("id").is(co.getId()));
+    CandidateOnboarding co2 = mongoTemplate.findOne(query, CandidateOnboarding.class);
     
     //if there is no document in db, set new id.
     if(co2 == null)
@@ -48,7 +58,7 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
   private void setId(CandidateOnboarding co){
     final long idsuffix = getOnboardingCandidateSequenceNo();
     final String id = Constants.candidateOnboardingSeqName + idsuffix;
-    co.setReferenceId(id);
+    co.setId(id);
   }
   
   private long getOnboardingCandidateSequenceNo() {
@@ -62,13 +72,13 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
     options.returnNew(true);
     options.upsert(true);
   
-    SequenceGenerator count = mongoOperations.findAndModify(query, update, options, SequenceGenerator.class);
+    SequenceGenerator count = mongoTemplate.findAndModify(query, update, options, SequenceGenerator.class);
     return count != null ? count.getCandidateOnboardingSeqNum() : increaseBy;
   }
   
   public boolean alreadyExists(CandidateOnboarding co){
-    Query query = new Query(Criteria.where("referenceId").is(co.getReferenceId()));
-    CandidateOnboarding temp = mongoOperations.findOne(query, CandidateOnboarding.class);
+    Query query = new Query(Criteria.where("id").is(co.getId()));
+    CandidateOnboarding temp = mongoTemplate.findOne(query, CandidateOnboarding.class);
     return temp != null && temp.getSubmitted();
   }
   
