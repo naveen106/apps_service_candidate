@@ -17,7 +17,7 @@ import javax.validation.constraints.Email;
 
 public class CandidateOnboarding {
   @Id private String id;
-  private String referenceId; //id of person of referred.
+  private String candidateId;
   private String firstName;
   private String lastName;
   private long phone;

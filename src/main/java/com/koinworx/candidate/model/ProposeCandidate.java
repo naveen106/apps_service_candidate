@@ -27,13 +27,13 @@ public class ProposeCandidate {
   private Long billRate;
   @NotNull(message = "status should not be null")
   private String status;
-  @NotNull(message = "onBoardingStatus should not be null")
-  private String onBoardingStatus;
+//  @NotNull(message = "onBoardingStatus should not be null")
+//  private String onBoardingStatus;
   @NotNull(message = "currency should not be null")
   private String currency;
   private String createdDate;
   private Integer createdBy;
   private Date updatedDate;
   private Integer updatedBy;
-  private Boolean deleted;
+  private boolean deleted = false;
 }
