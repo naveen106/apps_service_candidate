@@ -7,6 +7,7 @@ public class Constants {
   public static final String COEduSeqName = "ONBOARDING_CAND_EDU";
   public static String candidateRequirmentSeqName = "CAN_REQ";
   public static String fileCategorySeqName = "CAT";
+  public static String onboardingEmailSeqName = "ONBOARDING_EMAIL";
 
 
 }
