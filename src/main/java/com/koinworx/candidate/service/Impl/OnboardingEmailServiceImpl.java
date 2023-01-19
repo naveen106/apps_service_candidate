@@ -7,7 +7,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mail.MailException;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
+
+import javax.mail.MessagingException;
+import javax.mail.internet.MimeMessage;
 
 
 @Service
@@ -21,21 +25,19 @@ public class OnboardingEmailServiceImpl implements OnboardingEmailService{
         this.mailSender=mailSender;
     }
     @Override
-    public void sendEmail(String To,String Cc,String Bcc,String Subject,String BodyText,String Link) throws MailException {
-        SimpleMailMessage simpleMailMessage=new SimpleMailMessage();
-        simpleMailMessage.setFrom("koinworxbv@gmail.com");
-        simpleMailMessage.setTo(To);
+    public void sendEmail(String To,String Cc,String Bcc,String Subject,String BodyText,String Link) throws MessagingException {
+        MimeMessage message=mailSender.createMimeMessage();
+        MimeMessageHelper helper=new MimeMessageHelper(message,true);
+        helper.setTo(To);
         if(Cc!=null && !Cc.isEmpty()) {
-            simpleMailMessage.setCc(Cc);
+            helper.setCc(Cc);
         }
-        if(Bcc!=null && !Cc.isEmpty()) {
-            simpleMailMessage.setBcc(Bcc);
+        if(Bcc!=null && !Bcc.isEmpty()) {
+            helper.setBcc(Bcc);
         }
-        simpleMailMessage.setSubject(Subject);
-        simpleMailMessage.setText(BodyText);
-        simpleMailMessage.setReplyTo(Link);
-
-        this.mailSender.send(simpleMailMessage);
+        helper.setSubject(Subject);
+        helper.setText(BodyText, true);
+        mailSender.send(message);
 
     }
     @Override
