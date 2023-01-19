@@ -62,7 +62,7 @@ public class CandidateController {
 	}
 	@GetMapping("/list")
 	public List<Candidate> getCandidates() {
-		List<DropDown> dropdownList=restClient.getDropdownList();
+		List<DropDown> dropdownList= restClient.getDropdownList();
 		
 		
 		Map<String, DropDown> dropdownMap = dropdownList.stream()
@@ -202,11 +202,11 @@ public class CandidateController {
 			canEnt = candidateEnt.get();
 		}
 		String fileDeatils = null;
-		if (file.getOriginalFilename() == ""){
+		if (file.isEmpty()){
 			fileDeatils = canEnt.getFileId();
 		}
 		BeanUtils.copyProperties(candidateEntity, canEnt);
-		if (file.getOriginalFilename() == "") {
+		if (file.isEmpty()) {
 			canEnt.setFileId(fileDeatils);
 		} else {
 			try {

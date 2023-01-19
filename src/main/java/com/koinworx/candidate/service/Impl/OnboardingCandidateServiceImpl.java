@@ -1,50 +1,76 @@
 package com.koinworx.candidate.service.Impl;
 
-import com.koinworx.candidate.model.Candidate;
 import com.koinworx.candidate.model.Constants;
+import com.koinworx.candidate.model.DropDown;
 import com.koinworx.candidate.model.OnboardingCandidate;
 import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.OnboardingCandidateRepository;
+import com.koinworx.candidate.service.GenericModuleRestClient;
 import com.koinworx.candidate.service.OnboardingCandidateService;
-//import org.apache.catalina.authenticator.Constants;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
-import org.springframework.data.mongodb.core.MongoOperations;
 import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.aggregation.Aggregation;
-import org.springframework.data.mongodb.core.aggregation.AggregationResults;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.client.RestTemplate;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
-
-import static org.springframework.data.mongodb.core.aggregation.Aggregation.match;
-import static org.springframework.data.mongodb.core.aggregation.Aggregation.project;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Service
 public class OnboardingCandidateServiceImpl implements OnboardingCandidateService {
 
+    private static class InnerMethods{
+        
+        private static void setDropdowns(OnboardingCandidate onboardingCandidate, Map<String,DropDown>dropDownMap){
+    
+            //IDs of dropdown
+            final String onboardingStatusId = onboardingCandidate.getOnboardingStatus().getId();
+            final String emailSentId = onboardingCandidate.getOnboardingEmailSent().getId();
+            final String offerLetterStatusId = onboardingCandidate.getOfferLetterStatus().getId();
+            final String travelDateConfirmedId = onboardingCandidate.getTravelDateConfirmed().getId();
+            final String visaApprovedId = onboardingCandidate.getVisaApplicationApproved().getId();
+            final String visaApplicationSentId = onboardingCandidate.getVisaApplicationSent().getId();
+            final String joinedId = onboardingCandidate.getJoined().getId();
+            final String visaStampingDoneId = onboardingCandidate.getVisaStampingDone().getId();
+    
+            onboardingCandidate.setOnboardingStatus(dropDownMap.get(onboardingStatusId));
+            onboardingCandidate.setOnboardingEmailSent(dropDownMap.get(emailSentId));
+            onboardingCandidate.setOfferLetterStatus(dropDownMap.get(offerLetterStatusId));
+            onboardingCandidate.setTravelDateConfirmed(dropDownMap.get(travelDateConfirmedId));
+            onboardingCandidate.setVisaApplicationApproved(dropDownMap.get(visaApprovedId));
+            onboardingCandidate.setVisaApplicationSent(dropDownMap.get(visaApplicationSentId));
+            onboardingCandidate.setJoined(dropDownMap.get(joinedId));
+            onboardingCandidate.setVisaStampingDone(dropDownMap.get(visaStampingDoneId));
+        }
+        
+        private static Map<String, DropDown> createDropdownMap(){
+    
+            List<DropDown> dropdownList = genericModuleRestClient.getDropdownList();
+    
+            Map<String, DropDown> dropDownMap = dropdownList.parallelStream()
+                .collect(Collectors.toMap(DropDown::getId,Function.identity(),(v1,v2)->v1));
+            
+            return dropDownMap;
+        }
+    }
+
+    @Autowired
+    static GenericModuleRestClient  genericModuleRestClient;
+    
     @Autowired
     private OnboardingCandidateRepository onboardingCandidateRepository;
 
     @Autowired
     private MongoTemplate mongoTemplate;
-
-    @Autowired
-    private MongoOperations mongoOperations;
-
-    @Autowired
-    private RestTemplate restTemplate;
-
-
 
     @Override
     public OnboardingCandidate saveOnboardingCandidate(OnboardingCandidate onboardingCandidate){
@@ -56,23 +82,21 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
 
     @Override
     public OnboardingCandidate getOnboardingCandidateById(String id){
-        Optional<OnboardingCandidate> findById = onboardingCandidateRepository.findById(id);
-
-
-        if (findById.isPresent()) {
-            OnboardingCandidate onboardingCandidateEntity = findById.get();
-            if (onboardingCandidateEntity.getDeleted()==false)
-            return onboardingCandidateEntity;
-        }
-        return null;
+         OnboardingCandidate onboardingCandidate = onboardingCandidateRepository.findByIdAndDeletedFalse(id);
+         if(onboardingCandidate==null) return null;
+         Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap();
+         InnerMethods.setDropdowns(onboardingCandidate, dropdownMap);
+        
+        return onboardingCandidate;
     }
 
     @Override
     public List<OnboardingCandidate> getOnboardingCandidate() {
-        Query query = new Query(Criteria.where("deleted").is(false));
-        List<OnboardingCandidate> OnboardingCandidate  = mongoOperations.find(query, OnboardingCandidate.class);
-        return OnboardingCandidate;
-
+        List<OnboardingCandidate> onboardingCandidates = onboardingCandidateRepository.findByDeletedFalse();
+        Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap();
+        onboardingCandidates.parallelStream().forEach(OC -> InnerMethods.setDropdowns(OC,dropdownMap));
+        return onboardingCandidates;
+        
     }
     @Override
     public List<OnboardingCandidate> getOnboardingCandidateByRequirementId(String requirementId) {
@@ -80,7 +104,11 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
         Criteria criteria2 = Criteria.where("deleted").is(false);
         Criteria criteria = new Criteria().andOperator(criteria1, criteria2);
         Query query = new Query(criteria);
-        return mongoOperations.find(query, OnboardingCandidate.class);
+       
+        List<OnboardingCandidate> onboardingCandidates = mongoTemplate.find(query, OnboardingCandidate.class);
+        Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap();
+        onboardingCandidates.parallelStream().forEach(OC -> InnerMethods.setDropdowns(OC,dropdownMap));
+        return onboardingCandidates;
     }
 
 
@@ -90,7 +118,11 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
             Criteria criteria2 = Criteria.where("deleted").is(false);
             Criteria criteria = new Criteria().andOperator(criteria1, criteria2);
             Query query = new Query(criteria);
-            return mongoOperations.find(query, OnboardingCandidate.class);
+            
+            List<OnboardingCandidate> onboardingCandidates = mongoTemplate.find(query, OnboardingCandidate.class);
+            Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap();
+            onboardingCandidates.parallelStream().forEach(OC -> InnerMethods.setDropdowns(OC,dropdownMap));
+            return onboardingCandidates;
         }
 
 
@@ -101,7 +133,11 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
         Criteria criteria3 = Criteria.where("deleted").is(false);
         Criteria criteria = new Criteria().andOperator(criteria1,criteria2,criteria3);
         Query query = new Query(criteria);
-        return mongoOperations.find(query,OnboardingCandidate.class);
+    
+        List<OnboardingCandidate> onboardingCandidates = mongoTemplate.find(query, OnboardingCandidate.class);
+        Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap();
+        onboardingCandidates.parallelStream().forEach(OC -> InnerMethods.setDropdowns(OC,dropdownMap));
+        return onboardingCandidates;
     }
     
     @Override
@@ -115,7 +151,11 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
         Criteria criteria = new Criteria().andOperator(CRITERIA_1,CRITERIA_2);
         
         Query query = new Query(criteria1.orOperator(criteria2));
-        return mongoTemplate.find(query, OnboardingCandidate.class);
+    
+        List<OnboardingCandidate> onboardingCandidates = mongoTemplate.find(query, OnboardingCandidate.class);
+        Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap();
+        onboardingCandidates.parallelStream().forEach(OC -> InnerMethods.setDropdowns(OC,dropdownMap));
+        return onboardingCandidates;
     }
     
     @Override
@@ -130,7 +170,7 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
         options.returnNew(true);
         options.upsert(true);
 
-        SequenceGenerator count = mongoOperations.findAndModify(query, update, options, SequenceGenerator.class);
+        SequenceGenerator count = mongoTemplate.findAndModify(query, update, options, SequenceGenerator.class);
 
         return !Objects.isNull(count)? count.getCandidateOnboardingSeqNum() : increaseBy;
 
@@ -139,7 +179,7 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
     @Override
     public void updateOnboardingCandidate(OnboardingCandidate onboardingCandidate) {
         Query query = new Query(Criteria.where("id").is(onboardingCandidate.getId()));
-        OnboardingCandidate dbOnboardingCandidate = mongoOperations.findOne(query, OnboardingCandidate.class);
+        OnboardingCandidate dbOnboardingCandidate = mongoTemplate.findOne(query, OnboardingCandidate.class);
 
         if (dbOnboardingCandidate!= null) {
             onboardingCandidateRepository.save(onboardingCandidate);
@@ -150,7 +190,7 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
     @ResponseBody
     public void deleteOnboardingCandidate(OnboardingCandidate onboardingCandidate) {
         Query query = new Query(Criteria.where("id").is(onboardingCandidate.getId()));
-        OnboardingCandidate dbOnboardingCandidate = mongoOperations.findOne(query, OnboardingCandidate.class);
+        OnboardingCandidate dbOnboardingCandidate = mongoTemplate.findOne(query, OnboardingCandidate.class);
 
         if (dbOnboardingCandidate!= null) {
             dbOnboardingCandidate.setDeleted(true);
@@ -158,4 +198,11 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
         }
     }
 
+    @Override
+    public String getCurrentDate() {
+        SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss");
+        Date date = new Date();
+        return formatter.format(date);
     }
+
+}

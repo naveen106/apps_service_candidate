@@ -20,12 +20,6 @@ public class COExperience {
     private String designation;
     private String startDate;
     private String endDate;
-    
-    private String refName;          //ref = person who gave reference
-    private String refDesignation;
-    @Email
-    private String refEmail;
-    private long refPhone;
     private String createdDate;
     private Integer createdBy;
     private Date updatedDate;

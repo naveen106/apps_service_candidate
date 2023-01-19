@@ -18,6 +18,7 @@ public class COEducation {
     private String degree;
     private long passingYear;
     private String university;
+    private String city;
     private String country;
     private String createdDate;
     private Integer createdBy;

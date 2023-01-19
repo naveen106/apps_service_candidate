@@ -5,20 +5,10 @@ import com.koinworx.candidate.repository.OnboardingCandidateRepository;
 import com.koinworx.candidate.service.OnboardingCandidateService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.MediaType;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.client.RestTemplate;
-import org.springframework.web.bind.annotation.CrossOrigin;
 
 import javax.validation.Valid;
-import java.lang.reflect.Method;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 
 @RestController
 @CrossOrigin(origins = {"http://localhost:3000", "http://localhost:3001", "http://localhost:3002", "http://localhost:3003"})
@@ -34,12 +24,9 @@ public class OnboardingCandidateController {
     @Autowired
     private MongoTemplate mongoTemplate;
 
-    @Autowired
-    private RestTemplate restTemplate;
-
-
     @PostMapping("/add")
     public OnboardingCandidate saveOnboardingCandidate(@Valid @RequestBody OnboardingCandidate onboardingCandidate){
+        onboardingCandidate.setCreatedDate(onboardingCandidateService.getCurrentDate());
         return onboardingCandidateService.saveOnboardingCandidate(onboardingCandidate);
     }
 

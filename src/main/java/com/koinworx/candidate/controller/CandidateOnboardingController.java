@@ -15,6 +15,7 @@ import javax.validation.Validation;
 import javax.validation.ValidatorFactory;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 @CrossOrigin(origins = {"http://localhost:3000", "http://localhost:3001", "http://localhost:3002", "http://localhost:3003"})
@@ -25,8 +26,19 @@ public class CandidateOnboardingController {
   @Autowired COExperienceService coExperienceService;
   @Autowired COEducationService coEducationService;
   
+  
+  @GetMapping("/list")
+  public List<CandidateOnboarding> getAll(){
+    return coService.getAll();
+  }
+  
+  @GetMapping("/{id}")
+  public CandidateOnboarding getById(@PathVariable("id") String id){
+    return coService.getById(id);
+  }
+  
   @PostMapping("/save")
-  private CandidateOnboarding saveFormData(
+  public CandidateOnboarding saveFormData(
     @RequestParam("co") String co,
     @RequestParam(value = "expFileList", required = false) ArrayList<MultipartFile> expFileList,
     @RequestParam(value = "eduFileList", required = false) ArrayList<MultipartFile> eduFileList,
@@ -53,7 +65,7 @@ public class CandidateOnboardingController {
   
   @PostMapping("/submit")
   @ResponseBody
-  private Object submitFormData(
+  public Object submitFormData(
       @RequestParam("co") String co,
       @RequestParam(value = "expFileList", required = false) ArrayList<MultipartFile> expFileList,
       @RequestParam(value = "eduFileList", required = false) ArrayList<MultipartFile> eduFileList,

@@ -1,5 +1,6 @@
 package com.koinworx.candidate;
 
+import com.koinworx.candidate.model.DropDown;
 import com.koinworx.candidate.model.OnboardingCandidate;
 import com.koinworx.candidate.repository.OnboardingCandidateRepository;
 import com.koinworx.candidate.service.OnboardingCandidateService;
@@ -33,17 +34,22 @@ public class OnboardingCandidateTest {
     public  void saveOnboardingCandidate(){
         OnboardingCandidate onboardingCandidate=new OnboardingCandidate();
         onboardingCandidate.setId("ONBOARDING_CAND1");
-        onboardingCandidate.setOnboardingEmailStatus("Pass");
-        onboardingCandidate.setDocumentUploadStatus("Pass");
-        onboardingCandidate.setOfferLetterStatus("Pass");
-        onboardingCandidate.setOfferAcceptedStatus("Accepted");
+        onboardingCandidate.setFirstName("Chirag");
+        onboardingCandidate.setLastName("gurjar");
+        onboardingCandidate.setPhone("9632131464");
+        onboardingCandidate.setEmail("chirag.gurjar@koinworx.com");
+        onboardingCandidate.setCandidateId("101");
+        onboardingCandidate.setRequirementId("101");
+        onboardingCandidate.setOnboardingEmailSent(new DropDown("DDOWN2","OnboardingEmailSent","NO"));
+        onboardingCandidate.setDocumentUploadedBy("test");
+        onboardingCandidate.setOfferLetterStatus(new DropDown("DDOWN4","OfferLetterStatus","sent"));
         onboardingCandidate.setBGC("pending");
-        onboardingCandidate.setVisaApplicationStatus("pending");
-        onboardingCandidate.setVisaApprovedStatus("pending");
-        onboardingCandidate.setDocumentStampingStatus("pending");
-        onboardingCandidate.setDateOfTravellingStatus("pending");
-        onboardingCandidate.setJoiningStatus("pending");
-        onboardingCandidate.setOnboardingStatus("pending");
+        onboardingCandidate.setVisaApplicationSent(new DropDown("DDOWN6","VisaApplicationSent","NO"));
+        onboardingCandidate.setVisaApplicationApproved(new DropDown("DDOWN7","VisaApplicationApproved","NO"));
+        onboardingCandidate.setVisaStampingDone(new DropDown("DDOWN8","VisaStampingDone","NO"));
+        onboardingCandidate.setTravelDateConfirmed(new DropDown("DDOWN9","TravelDateConfirmed","NO"));
+        onboardingCandidate.setJoined(new DropDown("DDOWN10","Joined","NO"));
+        onboardingCandidate.setOnboardingStatus(new DropDown("DDOWN11","OnboardingStatus","NO"));
         onboardingCandidate.setCreatedDate("10-01-2023");
         onboardingCandidate.setCreatedBy(1);
         onboardingCandidate.setUpdatedDate(new Date(2022-11-22));
@@ -58,17 +64,22 @@ public class OnboardingCandidateTest {
         String id="ONBOARDING_CAND1";
         OnboardingCandidate onboardingCandidate=new OnboardingCandidate();
         onboardingCandidate.setId(id);
-        onboardingCandidate.setOnboardingEmailStatus("Pass");
-        onboardingCandidate.setDocumentUploadStatus("Pass");
-        onboardingCandidate.setOfferLetterStatus("Pass");
-        onboardingCandidate.setOfferAcceptedStatus("Accepted");
+        onboardingCandidate.setFirstName("Chirag");
+        onboardingCandidate.setLastName("gurjar");
+        onboardingCandidate.setPhone("9632131464");
+        onboardingCandidate.setEmail("chirag.gurjar@koinworx.com");
+        onboardingCandidate.setCandidateId("101");
+        onboardingCandidate.setRequirementId("101");
+        onboardingCandidate.setOnboardingEmailSent(new DropDown("DDOWN2","OnboardingEmailSent","NO"));
+        onboardingCandidate.setDocumentUploadedBy("test");
+        onboardingCandidate.setOfferLetterStatus(new DropDown("DDOWN4","OfferLetterStatus","sent"));
         onboardingCandidate.setBGC("pending");
-        onboardingCandidate.setVisaApplicationStatus("pending");
-        onboardingCandidate.setVisaApprovedStatus("pending");
-        onboardingCandidate.setDocumentStampingStatus("pending");
-        onboardingCandidate.setDateOfTravellingStatus("pending");
-        onboardingCandidate.setJoiningStatus("pending");
-        onboardingCandidate.setOnboardingStatus("pending");
+        onboardingCandidate.setVisaApplicationSent(new DropDown("DDOWN6","VisaApplicationSent","NO"));
+        onboardingCandidate.setVisaApplicationApproved(new DropDown("DDOWN7","VisaApplicationApproved","NO"));
+        onboardingCandidate.setVisaStampingDone(new DropDown("DDOWN8","VisaStampingDone","NO"));
+        onboardingCandidate.setTravelDateConfirmed(new DropDown("DDOWN9","TravelDateConfirmed","NO"));
+        onboardingCandidate.setJoined(new DropDown("DDOWN10","Joined","NO"));
+        onboardingCandidate.setOnboardingStatus(new DropDown("DDOWN11","OnboardingStatus","NO"));
         onboardingCandidate.setCreatedDate("10-01-2023");
         onboardingCandidate.setCreatedBy(1);
         onboardingCandidate.setUpdatedDate(new Date(2022-11-22));
@@ -76,7 +87,7 @@ public class OnboardingCandidateTest {
         onboardingCandidate.setDeleted(false);
 
         Mockito.when(repository.findById(id)).thenReturn(Optional.of(onboardingCandidate));
-        assertEquals("Pass", service.getOnboardingCandidateById(id).getOnboardingEmailStatus());
+        assertEquals("Pass", service.getOnboardingCandidateById(id).getOnboardingEmailSent());
 
     }
     @Test
@@ -121,17 +132,23 @@ public class OnboardingCandidateTest {
         String id="ONBOARDING_CAND1";
         OnboardingCandidate onboardingCandidate=new OnboardingCandidate();
         onboardingCandidate.setId(id);
-        onboardingCandidate.setOnboardingEmailStatus("Pass");
-        onboardingCandidate.setDocumentUploadStatus("Pass");
-        onboardingCandidate.setOfferLetterStatus("Pass");
-        onboardingCandidate.setOfferAcceptedStatus("Accepted");
+        onboardingCandidate.setFirstName("Chirag");
+        onboardingCandidate.setLastName("gurjar");
+        onboardingCandidate.setPhone("9632131464");
+        onboardingCandidate.setEmail("chirag.gurjar@koinworx.com");
+        onboardingCandidate.setCandidateId("101");
+        onboardingCandidate.setRequirementId("101");
+        onboardingCandidate.setOnboardingEmailSent(new DropDown("DDOWN2","OnboardingEmailSent","NO"));
+        onboardingCandidate.setDocumentUploadedBy("test");
+        onboardingCandidate.setOfferLetterStatus(new DropDown("DDOWN4","OfferLetterStatus","sent"));
+        onboardingCandidate.setOfferLetterStatus(new DropDown("DDOWN5","OfferAcceptedstatus","NO"));
         onboardingCandidate.setBGC("pending");
-        onboardingCandidate.setVisaApplicationStatus("pending");
-        onboardingCandidate.setVisaApprovedStatus("pending");
-        onboardingCandidate.setDocumentStampingStatus("pending");
-        onboardingCandidate.setDateOfTravellingStatus("pending");
-        onboardingCandidate.setJoiningStatus("pending");
-        onboardingCandidate.setOnboardingStatus("pending");
+        onboardingCandidate.setVisaApplicationSent(new DropDown("DDOWN6","VisaApplicationSent","NO"));
+        onboardingCandidate.setVisaApplicationApproved(new DropDown("DDOWN7","VisaApplicationApproved","NO"));
+        onboardingCandidate.setVisaStampingDone(new DropDown("DDOWN8","VisaStampingDone","NO"));
+        onboardingCandidate.setTravelDateConfirmed(new DropDown("DDOWN9","TravelDateConfirmed","NO"));
+        onboardingCandidate.setJoined(new DropDown("DDOWN10","Joined","NO"));
+        onboardingCandidate.setOnboardingStatus(new DropDown("DDOWN11","OnboardingStatus","NO"));
         onboardingCandidate.setCreatedDate("10-01-2023");
         onboardingCandidate.setCreatedBy(1);
         onboardingCandidate.setUpdatedDate(new Date(2022-11-22));
@@ -139,7 +156,7 @@ public class OnboardingCandidateTest {
         onboardingCandidate.setDeleted(false);
         Mockito.when(repository.findById(id)).thenReturn(Optional.of(onboardingCandidate));
         repository.findById(id).get();
-        onboardingCandidate.setOnboardingStatus("Processed");
+        onboardingCandidate.setOnboardingStatus(new DropDown("DDOWN10","OnboardingStatus","NO"));
         repository.save(onboardingCandidate);
         assertNotEquals(200,repository.findById(id).get().getOnboardingStatus());
     }
@@ -149,17 +166,22 @@ public class OnboardingCandidateTest {
         String id="ONBOARDING_CAND1";
         OnboardingCandidate onboardingCandidate=new OnboardingCandidate();
         onboardingCandidate.setId(id);
-        onboardingCandidate.setOnboardingEmailStatus("Pass");
-        onboardingCandidate.setDocumentUploadStatus("Pass");
-        onboardingCandidate.setOfferLetterStatus("Pass");
-        onboardingCandidate.setOfferAcceptedStatus("Accepted");
+        onboardingCandidate.setFirstName("Chirag");
+        onboardingCandidate.setLastName("gurjar");
+        onboardingCandidate.setPhone("9632131464");
+        onboardingCandidate.setEmail("chirag.gurjar@koinworx.com");
+        onboardingCandidate.setCandidateId("101");
+        onboardingCandidate.setRequirementId("101");
+        onboardingCandidate.setOnboardingEmailSent(new DropDown("DDOWN2","OnboardingEmailSent","NO"));
+        onboardingCandidate.setDocumentUploadedBy("test");
+        onboardingCandidate.setOfferLetterStatus(new DropDown("DDOWN4","OfferLetterStatus","Sent"));
         onboardingCandidate.setBGC("pending");
-        onboardingCandidate.setVisaApplicationStatus("pending");
-        onboardingCandidate.setVisaApprovedStatus("pending");
-        onboardingCandidate.setDocumentStampingStatus("pending");
-        onboardingCandidate.setDateOfTravellingStatus("pending");
-        onboardingCandidate.setJoiningStatus("pending");
-        onboardingCandidate.setOnboardingStatus("pending");
+        onboardingCandidate.setVisaApplicationSent(new DropDown("DDOWN6","VisaApplicationSent","NO"));
+        onboardingCandidate.setVisaApplicationApproved(new DropDown("DDOWN7","VisaApplicationApproved","NO"));
+        onboardingCandidate.setVisaStampingDone(new DropDown("DDOWN8","VisaStampingDone","NO"));
+        onboardingCandidate.setTravelDateConfirmed(new DropDown("DDOWN9","TravelDateConfirmed","NO"));
+        onboardingCandidate.setJoined(new DropDown("DDOWN10","Joined","NO"));
+        onboardingCandidate.setOnboardingStatus(new DropDown("DDOWN11","OnboardingStatus","in progress"));
         onboardingCandidate.setCreatedDate("10-01-2023");
         onboardingCandidate.setCreatedBy(1);
         onboardingCandidate.setUpdatedDate(new Date(2022-11-22));
@@ -167,7 +189,7 @@ public class OnboardingCandidateTest {
         onboardingCandidate.setDeleted(false);
         Mockito.when(repository.findById(id)).thenReturn(Optional.of(onboardingCandidate));
         repository.deleteById(id);
-        assertTrue(repository.existsById(id)==false);
+        assertTrue(!repository.existsById(id));
     }
 
 
