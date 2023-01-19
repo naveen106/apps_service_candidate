@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.CrossOrigin;
 
+import javax.mail.MessagingException;
 import javax.validation.Valid;
 
 @RestController
@@ -18,7 +19,7 @@ public class OnboardingEmailController {
             this.onboardingEmailService=onboardingEmailService;
       }
       @PostMapping("candidate/sendmail")
-      public ResponseEntity<String> sendEmail(@RequestBody @Valid OnboardingEmail onboardingemail)
+      public ResponseEntity<String> sendEmail(@RequestBody @Valid OnboardingEmail onboardingemail) throws MessagingException
       {
                this.onboardingEmailService.sendEmail(onboardingemail.getTo(),onboardingemail.getCc(),onboardingemail.getBcc(),onboardingemail.getSubject(),onboardingemail.getBodyText(), onboardingemail.getLink());
                this.onboardingEmailService.saveEmail(onboardingemail);
