@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.lang.Nullable;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -189,7 +190,7 @@ public class CandidateController {
 
 	@PutMapping("/update")
 	@ResponseBody
-	public String updateCandidate(@RequestParam("candidate") String candidate, @RequestParam("file")MultipartFile file) throws JsonProcessingException {
+	public String updateCandidate(@RequestParam("candidate") String candidate, @Nullable @RequestParam("file")MultipartFile file) throws JsonProcessingException {
 		String fileId= new String();
 
 		ValidatorFactory factory = Validation.byDefaultProvider().configure().buildValidatorFactory();
