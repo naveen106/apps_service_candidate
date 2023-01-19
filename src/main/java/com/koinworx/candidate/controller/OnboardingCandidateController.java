@@ -72,19 +72,6 @@ public class OnboardingCandidateController {
         return onboardingCandidateService.getOnboardingCandidateFirstName(firstName,requirementId);
 
     }
-    
-    @GetMapping("/completedBGC/{fullName}")
-    public List<OnboardingCandidate> getBGCStatusCompleteCandidatesByName(@PathVariable("fullName") String fullName){
-        return onboardingCandidateService.getCandidatesWithBGC_Completed(fullName);
-    }
-
-  /*  @GetMapping("/search_lastName/{lastName}")
-    public List<OnboardingCandidate> getOnboardingCandidateByLastName(@PathVariable("lastName") String lastName) {
-        List list =  restTemplate.getForObject(
-                "http://localhost:8083/proposed/search_lastName/"+lastName,List.class);
-        System.out.println(list);
-        return list;
-    }*/
 
     @PutMapping("/update")
     @ResponseBody

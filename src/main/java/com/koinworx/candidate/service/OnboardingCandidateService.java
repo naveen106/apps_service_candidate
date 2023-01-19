@@ -23,7 +23,5 @@ public interface OnboardingCandidateService {
     public String getCurrentDate();
 
     public List<OnboardingCandidate> getOnboardingCandidateFirstName(String firstName, String requirementId );
-  
-  
-  List<OnboardingCandidate> getCandidatesWithBGC_Completed(String fullName);
+    
 }

@@ -29,19 +29,21 @@ import java.util.stream.Collectors;
 public class OnboardingCandidateServiceImpl implements OnboardingCandidateService {
 
     private static class InnerMethods{
-        
+    
+//        @Autowired
+//        static GenericModuleRestClient  genericModuleRestClient;
         private static void setDropdowns(OnboardingCandidate onboardingCandidate, Map<String,DropDown>dropDownMap){
-    
-            //IDs of dropdown
-            final String onboardingStatusId = onboardingCandidate.getOnboardingStatus().getId();
-            final String emailSentId = onboardingCandidate.getOnboardingEmailSent().getId();
-            final String offerLetterStatusId = onboardingCandidate.getOfferLetterStatus().getId();
-            final String travelDateConfirmedId = onboardingCandidate.getTravelDateConfirmed().getId();
-            final String visaApprovedId = onboardingCandidate.getVisaApplicationApproved().getId();
-            final String visaApplicationSentId = onboardingCandidate.getVisaApplicationSent().getId();
-            final String joinedId = onboardingCandidate.getJoined().getId();
-            final String visaStampingDoneId = onboardingCandidate.getVisaStampingDone().getId();
-    
+            if(dropDownMap==null || onboardingCandidate == null)return;
+            
+            final String onboardingStatusId = onboardingCandidate.getOnboardingStatus()==null ? null : onboardingCandidate.getOnboardingStatus().getId();
+            final String emailSentId = onboardingCandidate.getOnboardingEmailSent()==null ? null : onboardingCandidate.getOnboardingEmailSent().getId();
+            final String offerLetterStatusId = onboardingCandidate.getOfferLetterStatus()==null ? null : onboardingCandidate.getOfferLetterStatus().getId();
+            final String travelDateConfirmedId = onboardingCandidate.getTravelDateConfirmed()==null ? null : onboardingCandidate.getTravelDateConfirmed().getId();
+            final String visaApprovedId = onboardingCandidate.getVisaApplicationApproved()==null ? null : onboardingCandidate.getVisaApplicationApproved().getId();
+            final String visaApplicationSentId = onboardingCandidate.getVisaApplicationSent()==null ? null : onboardingCandidate.getVisaApplicationSent().getId();
+            final String joinedId = onboardingCandidate.getJoined()== null ? null:onboardingCandidate.getJoined().getId();
+            final String visaStampingDoneId = onboardingCandidate.getVisaStampingDone()==null ? null : onboardingCandidate.getVisaStampingDone().getId();
+        
             onboardingCandidate.setOnboardingStatus(dropDownMap.get(onboardingStatusId));
             onboardingCandidate.setOnboardingEmailSent(dropDownMap.get(emailSentId));
             onboardingCandidate.setOfferLetterStatus(dropDownMap.get(offerLetterStatusId));
@@ -52,19 +54,15 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
             onboardingCandidate.setVisaStampingDone(dropDownMap.get(visaStampingDoneId));
         }
         
-        private static Map<String, DropDown> createDropdownMap(){
-    
-            List<DropDown> dropdownList = genericModuleRestClient.getDropdownList();
-    
+        private static Map<String, DropDown> createDropdownMap(List<DropDown> dropdownList){
             Map<String, DropDown> dropDownMap = dropdownList.parallelStream()
                 .collect(Collectors.toMap(DropDown::getId,Function.identity(),(v1,v2)->v1));
-            
             return dropDownMap;
         }
     }
 
     @Autowired
-    static GenericModuleRestClient  genericModuleRestClient;
+    GenericModuleRestClient  genericModuleRestClient;
     
     @Autowired
     private OnboardingCandidateRepository onboardingCandidateRepository;
@@ -83,8 +81,11 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
     @Override
     public OnboardingCandidate getOnboardingCandidateById(String id){
          OnboardingCandidate onboardingCandidate = onboardingCandidateRepository.findByIdAndDeletedFalse(id);
-         if(onboardingCandidate==null) return null;
-         Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap();
+         List<DropDown> dropdownList = genericModuleRestClient.getDropdownList();
+         
+         if(onboardingCandidate==null || dropdownList==null) return null;
+         
+         Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap(dropdownList);
          InnerMethods.setDropdowns(onboardingCandidate, dropdownMap);
         
         return onboardingCandidate;
@@ -93,10 +94,13 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
     @Override
     public List<OnboardingCandidate> getOnboardingCandidate() {
         List<OnboardingCandidate> onboardingCandidates = onboardingCandidateRepository.findByDeletedFalse();
-        Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap();
+        List<DropDown> dropdownList = genericModuleRestClient.getDropdownList();
+        
+        if(onboardingCandidates == null || dropdownList == null) return null;
+        
+        Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap(dropdownList);
         onboardingCandidates.parallelStream().forEach(OC -> InnerMethods.setDropdowns(OC,dropdownMap));
         return onboardingCandidates;
-        
     }
     @Override
     public List<OnboardingCandidate> getOnboardingCandidateByRequirementId(String requirementId) {
@@ -106,7 +110,11 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
         Query query = new Query(criteria);
        
         List<OnboardingCandidate> onboardingCandidates = mongoTemplate.find(query, OnboardingCandidate.class);
-        Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap();
+        List<DropDown> dropdownList = genericModuleRestClient.getDropdownList();
+    
+        if(dropdownList == null) return null;
+    
+        Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap(dropdownList);
         onboardingCandidates.parallelStream().forEach(OC -> InnerMethods.setDropdowns(OC,dropdownMap));
         return onboardingCandidates;
     }
@@ -120,7 +128,11 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
             Query query = new Query(criteria);
             
             List<OnboardingCandidate> onboardingCandidates = mongoTemplate.find(query, OnboardingCandidate.class);
-            Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap();
+            List<DropDown> dropdownList = genericModuleRestClient.getDropdownList();
+    
+            if(dropdownList == null) return null;
+    
+            Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap(dropdownList);
             onboardingCandidates.parallelStream().forEach(OC -> InnerMethods.setDropdowns(OC,dropdownMap));
             return onboardingCandidates;
         }
@@ -135,25 +147,12 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
         Query query = new Query(criteria);
     
         List<OnboardingCandidate> onboardingCandidates = mongoTemplate.find(query, OnboardingCandidate.class);
-        Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap();
-        onboardingCandidates.parallelStream().forEach(OC -> InnerMethods.setDropdowns(OC,dropdownMap));
-        return onboardingCandidates;
-    }
+        List<DropDown> dropdownList = genericModuleRestClient.getDropdownList();
     
-    @Override
-    public List<OnboardingCandidate> getCandidatesWithBGC_Completed(String fullName) {
-        
-        Criteria criteria1 = Criteria.where("firstName").regex(fullName);
-        Criteria criteria2 = Criteria.where("lastName").regex(fullName);
-        Criteria CRITERIA_1 = criteria1.orOperator(criteria2);
-        Criteria CRITERIA_2 = Criteria.where("BGC").is("completed");
-        
-        Criteria criteria = new Criteria().andOperator(CRITERIA_1,CRITERIA_2);
-        
-        Query query = new Query(criteria1.orOperator(criteria2));
+        if(dropdownList == null) return null;
     
-        List<OnboardingCandidate> onboardingCandidates = mongoTemplate.find(query, OnboardingCandidate.class);
-        Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap();
+        Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap(dropdownList);
+        
         onboardingCandidates.parallelStream().forEach(OC -> InnerMethods.setDropdowns(OC,dropdownMap));
         return onboardingCandidates;
     }
