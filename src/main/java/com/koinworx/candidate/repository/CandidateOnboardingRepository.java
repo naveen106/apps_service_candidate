@@ -10,4 +10,6 @@ public interface CandidateOnboardingRepository extends MongoRepository<Candidate
   List<CandidateOnboarding> findByDeletedFalse();
   
   CandidateOnboarding findByIdAndDeletedFalse(String id);
+  
+  CandidateOnboarding findByCandidateIdAndDeletedFalse(String candidateId);
 }
