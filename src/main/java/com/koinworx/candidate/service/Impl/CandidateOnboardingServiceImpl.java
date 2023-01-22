@@ -37,6 +37,11 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
   }
   
   @Override
+  public CandidateOnboarding getByCandidateId(String id) {
+    return coRepo.findByCandidateIdAndDeletedFalse(id);
+  }
+  
+  @Override
   public CandidateOnboarding save(CandidateOnboarding co, boolean submit) {
     CandidateOnboarding co2 = coRepo.findByIdAndDeletedFalse(co.getId());
     
