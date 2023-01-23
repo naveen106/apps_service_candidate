@@ -58,12 +58,12 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
   
   
   private void setId(CandidateOnboarding co){
-    final long idsuffix = getOnboardingCandidateSequenceNo();
+    final long idsuffix = getCandidateOnboardingSequenceNo();
     final String id = Constants.candidateOnboardingSeqName + idsuffix;
     co.setId(id);
   }
   
-  private long getOnboardingCandidateSequenceNo() {
+  private long getCandidateOnboardingSequenceNo() {
   
     final long increaseBy = 1;
   
