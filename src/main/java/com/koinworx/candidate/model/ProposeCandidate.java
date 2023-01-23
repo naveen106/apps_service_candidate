@@ -27,8 +27,8 @@ public class ProposeCandidate {
   private Long billRate;
   @NotNull(message = "status should not be null")
   private String status;
-//  @NotNull(message = "onBoardingStatus should not be null")
-//  private String onBoardingStatus;
+  @NotNull(message = "onBoardingStatus should not be null")
+  private String onBoardingStatus; //initiated
   @NotNull(message = "currency should not be null")
   private String currency;
   private String createdDate;
