@@ -17,4 +17,7 @@ public class SequenceGenerator {
   public long COEduSeqNum;
   public long candidateRequirementSeqNum;
   public long fileCategorySeqNum;
+  public long onboardingCandidateSeqNum;
+
 }
+

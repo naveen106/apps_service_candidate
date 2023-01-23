@@ -1,9 +1,6 @@
 package com.koinworx.candidate.service.Impl;
 
-import com.koinworx.candidate.model.Constants;
-import com.koinworx.candidate.model.DropDown;
-import com.koinworx.candidate.model.OnboardingCandidate;
-import com.koinworx.candidate.model.SequenceGenerator;
+import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.OnboardingCandidateRepository;
 import com.koinworx.candidate.service.GenericModuleRestClient;
 import com.koinworx.candidate.service.OnboardingCandidateService;
@@ -73,7 +70,7 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
     @Override
     public OnboardingCandidate saveOnboardingCandidate(OnboardingCandidate onboardingCandidate){
         long lastSeqNumber = getOnboardingCandidateSequenceNo();
-        String id =  Constants.candidateOnboardingSeqName + lastSeqNumber;  //prefix + sequenceNumber
+        String id =  Constants.onboardingCandidateSeqName + lastSeqNumber;  //prefix + sequenceNumber
         onboardingCandidate.setId(id);
         return onboardingCandidateRepository.save(onboardingCandidate);
     }
@@ -156,14 +153,13 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
         onboardingCandidates.parallelStream().forEach(OC -> InnerMethods.setDropdowns(OC,dropdownMap));
         return onboardingCandidates;
     }
-    
     @Override
     public long getOnboardingCandidateSequenceNo() {
 
         final long increaseBy = 1;
 
-        Query query = new Query(Criteria.where("candidateOnboardingSeqName").is(Constants.candidateOnboardingSeqName));
-        Update update = new Update().inc("candidateOnboardingSeqNum", increaseBy);
+        Query query = new Query(Criteria.where("onboardingCandidateSeqName").is(Constants.onboardingCandidateSeqName));
+        Update update = new Update().inc("onboardingCandidateSeqNum", increaseBy);
 
         FindAndModifyOptions options  = new FindAndModifyOptions();
         options.returnNew(true);
@@ -171,7 +167,7 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
 
         SequenceGenerator count = mongoTemplate.findAndModify(query, update, options, SequenceGenerator.class);
 
-        return !Objects.isNull(count)? count.getCandidateOnboardingSeqNum() : increaseBy;
+        return !Objects.isNull(count)? count.getOnboardingCandidateSeqNum(): increaseBy;
 
     }
 
