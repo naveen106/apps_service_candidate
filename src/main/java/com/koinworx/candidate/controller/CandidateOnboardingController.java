@@ -6,9 +6,6 @@ import com.koinworx.candidate.service.COEducationService;
 import com.koinworx.candidate.service.COExperienceService;
 import com.koinworx.candidate.service.CandidateOnboardingService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.mongodb.core.MongoOperations;
-import org.springframework.data.mongodb.core.query.Criteria;
-import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -18,7 +15,6 @@ import javax.validation.Validation;
 import javax.validation.ValidatorFactory;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -30,8 +26,6 @@ public class CandidateOnboardingController {
   @Autowired CandidateOnboardingService coService;
   @Autowired COExperienceService coExperienceService;
   @Autowired COEducationService coEducationService;
-  @Autowired
-  MongoOperations mongoOperations;
   
   @GetMapping("/list")
   public List<CandidateOnboarding> getAll(){
@@ -45,18 +39,7 @@ public class CandidateOnboardingController {
 
   @GetMapping("/search/doc/candidateId/{candidateId}")
   public ResponseEntity<Map<String, Object>> getByCandidateId(@PathVariable("candidateId") String candidateId) {
-    Query query = new Query();
-    query.addCriteria(Criteria.where("candidateId").is(candidateId));
-    query.fields().include("documents").include("expCertificates").include("eduCertificates");
-    CandidateOnboarding candidateOnboarding = mongoOperations.findOne(query, CandidateOnboarding.class);
-    if(candidateOnboarding == null) {
-      return ResponseEntity.notFound().build();
-    }
-    Map<String, Object> onboardingDetails = new HashMap<>();
-    onboardingDetails.put("documents", candidateOnboarding.getDocuments());
-    onboardingDetails.put("expCertificates", candidateOnboarding.getExpCertificates());
-    onboardingDetails.put("eduCertificates", candidateOnboarding.getEduCertificates());
-    return ResponseEntity.ok(onboardingDetails);
+    return ResponseEntity.ok(coService.getByCandidateId(candidateId));
   }
 
 

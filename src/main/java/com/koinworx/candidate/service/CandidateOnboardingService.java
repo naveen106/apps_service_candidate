@@ -6,6 +6,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public interface CandidateOnboardingService {
   CandidateOnboarding save(CandidateOnboarding co, boolean submit);
@@ -17,5 +18,5 @@ public interface CandidateOnboardingService {
   
   CandidateOnboarding getById(String id);
   
-  CandidateOnboarding getByCandidateId(String id);
+  Map<String,Object> getByCandidateId(String id);
 }
