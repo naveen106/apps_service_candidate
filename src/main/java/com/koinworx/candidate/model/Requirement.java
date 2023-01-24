@@ -27,7 +27,7 @@ public class Requirement {
   private Integer noOfPosition;
   private String budget;
   private String currency;
-  private String serverity;
+  private String severity;
   private String status;
   private String owner;
   private LocalDate createdDate;

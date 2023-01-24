@@ -160,7 +160,7 @@ public class CandidateController {
 
 	@GetMapping("/propose/{candidateId}/{requirementName}")
 	public List<Requirement> getRequirements(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId){
-			return candidateService.getRequirements(requirementName, candidateId);
+		return candidateService.getRequirements(requirementName, candidateId);
 	}
 
 	//to be called by Requirement module webClient.

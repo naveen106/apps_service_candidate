@@ -1,6 +1,7 @@
 package com.koinworx.candidate.service.Impl;
 
 import com.koinworx.candidate.model.Constants;
+import com.koinworx.candidate.model.OnboardingCandidate;
 import com.koinworx.candidate.model.OnboardingEmail;
 import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.OnboardingEmailRepository;
@@ -19,7 +20,10 @@ import org.springframework.stereotype.Service;
 
 import javax.mail.MessagingException;
 import javax.mail.internet.MimeMessage;
+import javax.swing.text.html.Option;
+import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 
 @Service
@@ -75,5 +79,44 @@ public class OnboardingEmailServiceImpl implements OnboardingEmailService{
         return !Objects.isNull(count)? count.getOnboardingEmailSeqNum() : increaseBy;
 
     }
+    @Override
+    public List<OnboardingEmail> getListOnboardingEmail(){
+       Query query= new Query(Criteria.where("deleted").is(false));
+        List<OnboardingEmail> onboardingEmailList=mongoOperations.find(query,OnboardingEmail.class);
+        return onboardingEmailList;
+
+    }
+    @Override
+    public OnboardingEmail getOnboardingEmailById(String id) {
+        Optional<OnboardingEmail> findById = Emailrepository.findById(id);
+        if (findById.isPresent()) {
+            OnboardingEmail onboardingEmailEntity = findById.get();
+            if (onboardingEmailEntity.getDeleted() == false)
+                return onboardingEmailEntity;
+        }
+        return  null;
+    }
+    @Override
+   public void updateOnboardingEmail(OnboardingEmail onboardingEmail)
+    {
+        Query query=new Query(Criteria.where("id").is(onboardingEmail.getId()));
+        OnboardingEmail onboardingEmail1=mongoOperations.findOne(query,OnboardingEmail.class);
+        if(onboardingEmail1!=null)
+        {
+            Emailrepository.save(onboardingEmail);
+        }
+    }
+    @Override
+    public void deleteOnboardingEmail(OnboardingEmail onboardingEmail)
+    {
+        Query query=new Query(Criteria.where("id").is(onboardingEmail.getId()));
+        OnboardingEmail onboardingEmail1=mongoOperations.findOne(query,OnboardingEmail.class);
+        if(onboardingEmail1!=null)
+        {
+            onboardingEmail1.setDeleted(true);
+            Emailrepository.save(onboardingEmail1);
+        }
+    }
+
 
 }
