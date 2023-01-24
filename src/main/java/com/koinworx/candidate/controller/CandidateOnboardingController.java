@@ -6,16 +6,17 @@ import com.koinworx.candidate.service.COEducationService;
 import com.koinworx.candidate.service.COExperienceService;
 import com.koinworx.candidate.service.CandidateOnboardingService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.unbrokendome.jackson.beanvalidation.BeanValidationModule;
-import org.springframework.web.bind.annotation.CrossOrigin;
 
 import javax.validation.Validation;
 import javax.validation.ValidatorFactory;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @CrossOrigin(origins = {"http://localhost:3000", "http://localhost:3001", "http://localhost:3002", "http://localhost:3003"})
@@ -26,7 +27,6 @@ public class CandidateOnboardingController {
   @Autowired COExperienceService coExperienceService;
   @Autowired COEducationService coEducationService;
   
-  
   @GetMapping("/list")
   public List<CandidateOnboarding> getAll(){
     return coService.getAll();
@@ -36,12 +36,17 @@ public class CandidateOnboardingController {
   public CandidateOnboarding getById(@PathVariable("id") String id){
     return coService.getById(id);
   }
-  
+
+  @GetMapping("/search/documents/candidateId/{candidateId}")
+  public ResponseEntity<Map<String, Object>> getDocByCandidateId(@PathVariable("candidateId") String candidateId) {
+    return ResponseEntity.ok(coService.getDocByCandidateId(candidateId));
+  }
   @GetMapping("/search/candidateId/{candidateId}")
   public CandidateOnboarding getByCandidateId(@PathVariable("candidateId")String candidateId){
     return coService.getByCandidateId(candidateId);
   }
-  
+
+
   @PostMapping("/save")
   public CandidateOnboarding saveFormData(
     @RequestParam("co") String co,
