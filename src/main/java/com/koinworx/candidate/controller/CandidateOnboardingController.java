@@ -37,9 +37,13 @@ public class CandidateOnboardingController {
     return coService.getById(id);
   }
 
-  @GetMapping("/search/doc/candidateId/{candidateId}")
-  public ResponseEntity<Map<String, Object>> getByCandidateId(@PathVariable("candidateId") String candidateId) {
-    return ResponseEntity.ok(coService.getByCandidateId(candidateId));
+  @GetMapping("/search/documents/candidateId/{candidateId}")
+  public ResponseEntity<Map<String, Object>> getDocByCandidateId(@PathVariable("candidateId") String candidateId) {
+    return ResponseEntity.ok(coService.getDocByCandidateId(candidateId));
+  }
+  @GetMapping("/search/candidateId/{candidateId}")
+  public CandidateOnboarding getByCandidateId(@PathVariable("candidateId")String candidateId){
+    return coService.getByCandidateId(candidateId);
   }
 
 

@@ -17,6 +17,7 @@ public interface CandidateOnboardingService {
   List<CandidateOnboarding> getAll();
   
   CandidateOnboarding getById(String id);
+  CandidateOnboarding getByCandidateId(String id);
   
-  Map<String,Object> getByCandidateId(String id);
+  Map<String,Object> getDocByCandidateId(String id);
 }

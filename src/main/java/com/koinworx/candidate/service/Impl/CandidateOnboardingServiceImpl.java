@@ -45,9 +45,13 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
   public CandidateOnboarding getById(String id){
     return coRepo.findByIdAndDeletedFalse(id);
   }
+  @Override
+  public CandidateOnboarding getByCandidateId(String id) {
+    return coRepo.findByCandidateIdAndDeletedFalse(id);
+  }
   
   @Override
-  public Map<String, Object> getByCandidateId(@PathVariable("candidateId") String candidateId) {
+  public Map<String, Object> getDocByCandidateId(@PathVariable("candidateId") String candidateId) {
       Query query = new Query();
       query.addCriteria(Criteria.where("candidateId").is(candidateId));
       query.fields().include("documents").include("expCertificates").include("eduCertificates");
