@@ -30,5 +30,5 @@ public class OnboardingCandidate {
     private Integer createdBy;
     private Date updatedDate;
     private Integer updatedBy;
-    private boolean deleted = false;
+    private Boolean deleted = false;
 }
