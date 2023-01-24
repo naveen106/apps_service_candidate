@@ -37,6 +37,11 @@ public class CandidateOnboardingController {
     return coService.getById(id);
   }
   
+  @GetMapping("/search/candidateId/{candidateId}")
+  public CandidateOnboarding getByCandidateId(@PathVariable("candidateId")String candidateId){
+    return coService.getByCandidateId(candidateId);
+  }
+  
   @PostMapping("/save")
   public CandidateOnboarding saveFormData(
     @RequestParam("co") String co,

@@ -18,7 +18,8 @@ import java.util.Date;
 
 public class OnboardingCandidate {
     @Id private String id;
-    @Indexed private String firstName;
+    @Indexed
+    private String firstName;
     @Indexed private String lastName;
     private String phone;
     @Email
@@ -29,7 +30,5 @@ public class OnboardingCandidate {
     private Integer createdBy;
     private Date updatedDate;
     private Integer updatedBy;
-    private Boolean deleted = false;
-    //private boolean deleted = Boolean.FALSE;
-
+    private boolean deleted = false;
 }
