@@ -55,10 +55,21 @@ public class Candidate {
 	private String expectedCTCGross;
 	@NotNull(message = "ctc in hand should not be null")
 	private String expectedCTCInHand;
-	@NotNull(message = "location should not be null")
-	private DropDown location;
-	
-	@NotNull(message = "value should not be null")
+//	@NotNull(message = "location should not be null")
+//	private DropDown location;
+    @NotNull(message = "country should not be null")
+	private DropDown country;
+	@NotNull(message = "city should not be null")
+	private String city;
+	@NotNull(message = "Expected Joining Date should not be null")
+	private String expectedJoiningDate;
+	@NotNull(message = "Last Working Date in Current Company should not be null")
+	private String lastWorkingDateInCurrentCompany;
+	@NotNull(message = "Expected CTC Onsite should not be null")
+	private String expectedCTCOnsite;
+	@NotNull(message = "Expected Gross CTC Onsite should not be null")
+	private String expectedGrossCTCOnsite;
+	@NotNull(message = "Application In Process With Any Company should not be null")
 	private String applicationInProcessWithAnyCompany;
 	private String fileId;
 
