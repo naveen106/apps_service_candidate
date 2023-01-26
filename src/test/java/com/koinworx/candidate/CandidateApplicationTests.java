@@ -69,7 +69,12 @@ public class CandidateApplicationTests {
 		candidate.setExpectedCTC("25000");
 		candidate.setExpectedCTCGross("350000");
 		candidate.setExpectedCTCInHand("300000");
-		candidate.setLocation(new DropDown("DDOWN2","location","India"));
+		candidate.setCountry(new DropDown("DDOWN2","location","India"));
+		candidate.setCity("xyz");
+		candidate.setExpectedJoiningDate("12/10/12");
+		candidate.setLastWorkingDateInCurrentCompany("12/10/12");
+		candidate.setExpectedCTCOnsite("777");
+		candidate.setExpectedGrossCTCOnsite("6363636");
 		candidate.setApplicationInProcessWithAnyCompany("na");
 		candidate.setFileId("7898");
 		candidate.setCreatedDate("24-11-2022");
@@ -84,8 +89,8 @@ public class CandidateApplicationTests {
 	@Test
 	public void getCandidateTest() {
 		DropDown currency = new DropDown("DDOWN1","currency","Rupee");
-		DropDown location = new DropDown("DDOWN2","location","India");
-		when(repository.findAll()).thenReturn(Stream.of(new Candidate("1","Asif","Pathan","1234","arvind.bhandari@koinworx.com",getAddSkills(),"3","2","2",currency,"6","2","3","3",location,"na","7","12",1,new Date(25-11-2022),1,Boolean.TRUE)).collect(Collectors.toList()));
+		DropDown country = new DropDown("DDOWN2","country","India");
+		when(repository.findAll()).thenReturn(Stream.of(new Candidate("1","Asif","Pathan","1234","arvind.bhandari@koinworx.com",getAddSkills(),"3","2","2",currency,"6","2","3","3",country,"pune","12/10/12","12/10/12","777","6363636","na","7","12",1,new Date(25-11-2022),1,Boolean.TRUE)).collect(Collectors.toList()));
 		assertEquals(1,service.getCandidate().size());
 
 	}
@@ -94,8 +99,8 @@ public class CandidateApplicationTests {
 	public void getCandidateIdTest()
 	{
 		String id="Koinworx1";
-		Candidate candidate=new Candidate();
-		candidate.setId(id);
+		Candidate candidate = new Candidate();
+		candidate.setId("koinworx101");
 		candidate.setFirstName("Arvind");
 		candidate.setLastName("Bhandari");
 		candidate.setPhone("5789857556");
@@ -109,12 +114,17 @@ public class CandidateApplicationTests {
 		candidate.setExpectedCTC("25000");
 		candidate.setExpectedCTCGross("350000");
 		candidate.setExpectedCTCInHand("300000");
-		candidate.setLocation(new DropDown("DDOWN2","location","India"));
+		candidate.setCountry(new DropDown("DDOWN2","location","India"));
+		candidate.setCity("xyz");
+		candidate.setExpectedJoiningDate("12/10/12");
+		candidate.setLastWorkingDateInCurrentCompany("12/10/12");
+		candidate.setExpectedCTCOnsite("777");
+		candidate.setExpectedGrossCTCOnsite("6363636");
 		candidate.setApplicationInProcessWithAnyCompany("na");
 		candidate.setFileId("7898");
 		candidate.setCreatedDate("24-11-2022");
 		candidate.setCreatedBy(1);
-		candidate.setUpdatedDate(null);
+		candidate.setUpdatedDate(new Date(2022-11-22));
 		candidate.setUpdatedBy(1);
 		candidate.setDeleted(true);
 
@@ -125,28 +135,34 @@ public class CandidateApplicationTests {
 
 	@Test
 	public void getCandidateNameTestNotNull() {
+
 		Candidate candidate = new Candidate();
-		candidate.setId("CAN101");
-		candidate.setFirstName(null);
-		candidate.setLastName(null);
-		candidate.setPhone(null);
-		candidate.setEmail(null);
-		candidate.setSkills(null);
-		candidate.setExperienceInYear(null);
-		candidate.setExperienceInMonth(null);
-		candidate.setNoticePeriod(null);
+		candidate.setId("koinworx101");
+		candidate.setFirstName("Arvind");
+		candidate.setLastName("Bhandari");
+		candidate.setPhone("5789857556");
+		candidate.setEmail("arvind.bhandari@koinworx.com");
+		candidate.setSkills(getAddSkills());
+		candidate.setExperienceInYear("2");
+		candidate.setExperienceInMonth("2");
+		candidate.setNoticePeriod("6 month");
 		candidate.setCurrency(new DropDown("DDOWN1","currency","Rupee"));
-		candidate.setCurrentCTC(null);
-		candidate.setExpectedCTC(null);
-		candidate.setExpectedCTCGross(null);
-		candidate.setExpectedCTCInHand(null);
-		candidate.setLocation(new DropDown("DDOWN2","location","India"));
-		candidate.setApplicationInProcessWithAnyCompany(null);
+		candidate.setCurrentCTC("20000");
+		candidate.setExpectedCTC("25000");
+		candidate.setExpectedCTCGross("350000");
+		candidate.setExpectedCTCInHand("300000");
+		candidate.setCountry(new DropDown("DDOWN2","location","India"));
+		candidate.setCity("xyz");
+		candidate.setExpectedJoiningDate("12/10/12");
+		candidate.setLastWorkingDateInCurrentCompany("12/10/12");
+		candidate.setExpectedCTCOnsite("777");
+		candidate.setExpectedGrossCTCOnsite("6363636");
+		candidate.setApplicationInProcessWithAnyCompany("na");
 		candidate.setFileId("7898");
 		candidate.setCreatedDate("24-11-2022");
-		candidate.setCreatedBy(null);
-		candidate.setUpdatedDate(null);
-		candidate.setUpdatedBy(null);
+		candidate.setCreatedBy(1);
+		candidate.setUpdatedDate(new Date(2022-11-22));
+		candidate.setUpdatedBy(1);
 		candidate.setDeleted(true);
 		Mockito.when(repository.save(candidate)).thenReturn(candidate);
 		assertNull("Candidate First name should not be null", service.saveCandidate(candidate).getFirstName());
@@ -162,7 +178,12 @@ public class CandidateApplicationTests {
 		assertNull("Expected ctc Rs should not be null", service.saveCandidate(candidate).getExpectedCTC());
 		assertNull("Expected Ctc euro should not be null", service.saveCandidate(candidate).getExpectedCTCGross());
 		assertNull("Expected Ctc Euro in hand should not be null", service.saveCandidate(candidate).getExpectedCTCInHand());
-		assertNull("Location should not be null", service.saveCandidate(candidate).getLocation());
+		assertNull("Location should not be null", service.saveCandidate(candidate).getCountry());
+		assertNull("City should not be null", service.saveCandidate(candidate).getCity());
+		assertNull("Expected Joining Date should not be null", service.saveCandidate(candidate).getExpectedJoiningDate());
+		assertNull("Last Working Date In Current Company should not be null", service.saveCandidate(candidate).getLastWorkingDateInCurrentCompany());
+		assertNull("Expected CTC Onsite should not be null", service.saveCandidate(candidate).getExpectedCTCOnsite());
+		assertNull("Expected Gross CTC Onsite should not be null", service.saveCandidate(candidate).getExpectedGrossCTCOnsite());
 		assertNull("Company name should not be null", service.saveCandidate(candidate).getApplicationInProcessWithAnyCompany());
 
 	}
@@ -185,7 +206,7 @@ public class CandidateApplicationTests {
 		candidate.setExpectedCTC("25000");
 		candidate.setExpectedCTCGross("350000");
 		candidate.setExpectedCTCInHand("300000");
-		candidate.setLocation(new DropDown("DDOWN2","location","India"));
+		candidate.setCountry(new DropDown("DDOWN2","location","India"));
 		candidate.setApplicationInProcessWithAnyCompany("na");
 		candidate.setFileId("7898");
 		candidate.setCreatedDate("24-11-2022");

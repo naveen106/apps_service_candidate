@@ -84,7 +84,7 @@ public class CandidateController {
 							skill -> dropdownMap.get(skill.getId()))
 					.collect(Collectors.toList());
 
-			candidate.setLocation(dropdownMap.get(candidate.getLocation().getId()));
+			candidate.setCountry(dropdownMap.get(candidate.getCountry().getId()));
 			candidate.setCurrency(dropdownMap.get(candidate.getCurrency().getId()));
 			candidate.setSkills(skills);
 		}
@@ -135,7 +135,7 @@ public class CandidateController {
 				.collect(Collectors.toList());
 
 		candidate.setSkills(skills);
-		candidate.setLocation(dropdownMap.get(candidate.getLocation().getId()));
+		candidate.setCountry(dropdownMap.get(candidate.getCountry().getId()));
 		candidate.setCurrency(dropdownMap.get(candidate.getCurrency().getId()));
 
 
