@@ -32,4 +32,3 @@ public class OnboardingEmail{
     private Boolean deleted=false;
 
 }
-
