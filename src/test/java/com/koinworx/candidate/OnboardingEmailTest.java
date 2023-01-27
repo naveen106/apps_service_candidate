@@ -44,7 +44,7 @@ public class OnboardingEmailTest {
     }
     @Test
     public void sendEmailTest(){
-        when(repository.findAll()).thenReturn(Stream.of(new OnboardingEmail("koinworxbv@gmail.com","koinworxbv@gmail.com","koinworxbv@gmail.com","test","test","www.koinworx.com",null,null,null,null,true)).collect(Collectors.toList()));
+        when(repository.findAll()).thenReturn(Stream.of(new OnboardingEmail("koinworxbv@gmail.com","koinworxbv@gmail.com","koinworxbv@gmail.com","test","test","www.koinworx.com",null,null,null,null,null,true)).collect(Collectors.toList()));
         Assert.assertTrue(ResponseEntity.ok("mail has been sent successfully").hasBody());
     }
 
