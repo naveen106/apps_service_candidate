@@ -1,20 +1,28 @@
 package com.koinworx.candidate.service.Impl;
 
-import com.koinworx.candidate.model.*;
+import com.koinworx.candidate.model.CandidateOnboarding;
+import com.koinworx.candidate.model.Constants;
+import com.koinworx.candidate.model.LoadFile;
+import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.CandidateOnboardingRepository;
 import com.koinworx.candidate.service.CandidateOnboardingService;
 import com.koinworx.candidate.service.FileService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
+import org.springframework.data.mongodb.core.MongoOperations;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Service
 public class CandidateOnboardingServiceImpl implements CandidateOnboardingService {
@@ -25,6 +33,8 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
   MongoTemplate mongoTemplate;
   @Autowired
   FileService fileService;
+    @Autowired
+    MongoOperations mongoOperations;
   
   @Override
   public List<CandidateOnboarding> getAll() {
@@ -35,10 +45,25 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
   public CandidateOnboarding getById(String id){
     return coRepo.findByIdAndDeletedFalse(id);
   }
-  
   @Override
   public CandidateOnboarding getByCandidateId(String id) {
     return coRepo.findByCandidateIdAndDeletedFalse(id);
+  }
+  
+  @Override
+  public Map<String, Object> getDocByCandidateId(@PathVariable("candidateId") String candidateId) {
+      Query query = new Query();
+      query.addCriteria(Criteria.where("candidateId").is(candidateId));
+      query.fields().include("documents").include("expCertificates").include("eduCertificates");
+      CandidateOnboarding candidateOnboarding = mongoOperations.findOne(query, CandidateOnboarding.class);
+      if(candidateOnboarding == null) {
+          return null;
+      }
+      Map<String, Object> onboardingDetails = new HashMap<>();
+      onboardingDetails.put("documents", candidateOnboarding.getDocuments());
+      onboardingDetails.put("expCertificates", candidateOnboarding.getExpCertificates());
+      onboardingDetails.put("eduCertificates", candidateOnboarding.getEduCertificates());
+      return onboardingDetails;
   }
   
   @Override
@@ -58,12 +83,12 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
   
   
   private void setId(CandidateOnboarding co){
-    final long idsuffix = getOnboardingCandidateSequenceNo();
+    final long idsuffix = getCandidateOnboardingSequenceNo();
     final String id = Constants.candidateOnboardingSeqName + idsuffix;
     co.setId(id);
   }
   
-  private long getOnboardingCandidateSequenceNo() {
+  private long getCandidateOnboardingSequenceNo() {
   
     final long increaseBy = 1;
   

@@ -12,6 +12,7 @@ import com.koinworx.candidate.service.FileService;
 import com.koinworx.candidate.service.GenericModuleRestClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.HttpStatus;
@@ -83,7 +84,7 @@ public class CandidateController {
 							skill -> dropdownMap.get(skill.getId()))
 					.collect(Collectors.toList());
 
-			candidate.setLocation(dropdownMap.get(candidate.getLocation().getId()));
+			candidate.setCountry(dropdownMap.get(candidate.getCountry().getId()));
 			candidate.setCurrency(dropdownMap.get(candidate.getCurrency().getId()));
 			candidate.setSkills(skills);
 		}
@@ -134,7 +135,7 @@ public class CandidateController {
 				.collect(Collectors.toList());
 
 		candidate.setSkills(skills);
-		candidate.setLocation(dropdownMap.get(candidate.getLocation().getId()));
+		candidate.setCountry(dropdownMap.get(candidate.getCountry().getId()));
 		candidate.setCurrency(dropdownMap.get(candidate.getCurrency().getId()));
 
 
@@ -204,17 +205,7 @@ public class CandidateController {
 		if (candidateEnt.isPresent()) {
 			canEnt = candidateEnt.get();
 		}
-		canEnt.setFirstName(candidateEntity.getFirstName());
-		canEnt.setLastName(candidateEntity.getLastName());
-		canEnt.setPhone(candidateEntity.getPhone());
-		canEnt.setEmail(candidateEntity.getEmail());
-		canEnt.setSkills(candidateEntity.getSkills());
-		canEnt.setExperienceInYear(candidateEntity.getExperienceInYear());
-		canEnt.setExperienceInMonth(candidateEntity.getExperienceInMonth());
-		canEnt.setNoticePeriod(candidateEntity.getNoticePeriod());
-		canEnt.setCurrency(candidateEntity.getCurrency());
-		canEnt.setLocation(candidateEntity.getLocation());
-		canEnt.setApplicationInProcessWithAnyCompany(candidateEntity.getApplicationInProcessWithAnyCompany());
+		BeanUtils.copyProperties(candidateEntity, canEnt, "fileId");
 		if(file==null){
 			canEnt.setFileId(candidateEnt.get().getFileId());
 		}else if(!file.isEmpty()){
@@ -229,6 +220,7 @@ public class CandidateController {
 		candidateService.updateCandidate(canEnt);
 		return "candidate updated successfully";
 	}
+
 
 
 	@DeleteMapping("/remove")
