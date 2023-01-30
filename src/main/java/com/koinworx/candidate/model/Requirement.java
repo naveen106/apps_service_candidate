@@ -5,7 +5,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 
 
@@ -31,9 +30,10 @@ public class Requirement {
     private DropDown severity;
     private DropDown status;
     private String owner;
+    private LoadFile jobDescription;
     private LocalDate createdDate;
     private Integer createdBy;
     private String updatedDate;
     private Integer updatedBy;
-    private Boolean deleted;
+    private Boolean deleted = false;
 }

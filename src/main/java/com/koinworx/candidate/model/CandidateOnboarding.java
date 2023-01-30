@@ -1,6 +1,5 @@
 package com.koinworx.candidate.model;
 
-import java.util.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -9,6 +8,7 @@ import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.validation.constraints.Email;
+import java.util.ArrayList;
 
 @AllArgsConstructor
 @NoArgsConstructor

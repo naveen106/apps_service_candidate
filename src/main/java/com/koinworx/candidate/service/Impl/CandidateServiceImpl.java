@@ -137,12 +137,10 @@ public class CandidateServiceImpl implements CandidateService {
 	}
 	
 	@Override
-	public void updateCandidate(Candidate candidate) {
+	public Candidate updateCandidate(Candidate candidate) {
 		Query query = new Query(Criteria.where("id").is(candidate.getId()));
 		Candidate dbCandidate = mongoOperations.findOne(query,Candidate.class);
-		
-		if(dbCandidate != null)
-			candidateRepository.save(candidate);
+		return dbCandidate != null ? candidateRepository.save(candidate) : null;
 	}
 	
 	@Override
