@@ -30,6 +30,7 @@ public class Requirement {
     private DropDown severity;
     private DropDown status;
     private String owner;
+    private LoadFile jobDescription;
     private LocalDate createdDate;
     private Integer createdBy;
     private String updatedDate;
