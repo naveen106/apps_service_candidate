@@ -5,7 +5,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 
 
@@ -21,13 +20,13 @@ public class Requirement {
     private String client;
     private String endClient;
     private String clientSideOwner;
-    private List<DropDown> skillSet;
-    private Integer noOfExperience;
-    private DropDown country;
-    private String city;
+    private List<DropDown> skillSet;//
+    private Integer noOfExperience;//
+    private DropDown country; //
+    private String city;//
     private Integer noOfPosition;
     private String budget;
-    private DropDown currency;
+    private DropDown currency;//
     private DropDown severity;
     private DropDown status;
     private String owner;
