@@ -90,32 +90,6 @@ public class CandidateController {
 		}
 
 		return canList;
-//		ArrayList<String> list=null;
-//
-//		for(Candidate obj:canList) {
-//			System.out.println("dropdownList:::"+dropdownList);
-//			list=new ArrayList<>();
-//			for(DropDown dp:dropdownList) {
-//
-//				for(int i=0;i<obj.getSkills().size();i++) {
-//
-//					if (obj.getSkills().get(i).equals(dp.getId())) {
-//						list.add(dp.getValue());
-//					}
-//				}
-//				if(obj.getLocation().equals(dp.getId())){
-//					obj.setLocation(dp.getValue());
-//				}
-//if(obj.getCurrency().equals(dp.getId())){
-//	obj.setCurrency(dp.getValue());
-//}
-//
-//			}
-//			obj.setSkills(list);
-//		}
-		//return canList;
-
-		//eturn candidateService.getCandidate();
 	}
 
 
@@ -137,24 +111,6 @@ public class CandidateController {
 		candidate.setSkills(skills);
 		candidate.setCountry(dropdownMap.get(candidate.getCountry().getId()));
 		candidate.setCurrency(dropdownMap.get(candidate.getCurrency().getId()));
-
-
-//		ArrayList<String> list=new ArrayList<>();
-//		for(DropDown dp:dropdownList) {
-//			for(int i=0;i<candidate.getSkills().size();i++) {
-//
-//				if (candidate.getSkills().get(i).equals(dp.getId())) {
-//					list.add(dp.getValue());
-//				}
-//			}
-//			if(candidate.getLocation().equals(dp.getId())){
-//				candidate.setLocation(dp.getValue());
-//			}
-//			if(candidate.getCurrency().equals(dp.getId())){
-//				candidate.setCurrency(dp.getValue());
-//			}
-//		}
-//		candidate.setSkills(list);
 		return candidate;
 	}
 
@@ -190,7 +146,7 @@ public class CandidateController {
 
 	@PutMapping("/update")
 	@ResponseBody
-	public String updateCandidate(@RequestParam("candidate") String candidate,@RequestParam(value = "file", required = false) MultipartFile file) throws JsonProcessingException {
+	public Object updateCandidate(@RequestParam("candidate") String candidate,@RequestParam(value = "file", required = false) MultipartFile file) throws JsonProcessingException {
 		String fileId = "";
 
 		ValidatorFactory factory = Validation.byDefaultProvider().configure().buildValidatorFactory();
@@ -216,9 +172,9 @@ public class CandidateController {
 			}
 			canEnt.setFileId(fileId);
 		}
-		candidateRepository.save(canEnt);
-		candidateService.updateCandidate(canEnt);
-		return "candidate updated successfully";
+		//candidateRepository.save(canEnt);
+		return candidateService.updateCandidate(canEnt);
+		
 	}
 
 
