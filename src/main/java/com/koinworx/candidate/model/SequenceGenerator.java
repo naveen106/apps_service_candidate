@@ -18,6 +18,7 @@ public class SequenceGenerator {
   public long candidateRequirementSeqNum;
   public long fileCategorySeqNum;
   public long onboardingCandidateSeqNum;
+  public long interviewSeqNum;
 
 }
 
