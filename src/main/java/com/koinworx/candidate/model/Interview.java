@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 @Data
@@ -17,14 +18,15 @@ public class Interview {
     @Id
     private String id;
     private String candidateId;
-    private Date interviewDateTime;
+    private String requirementId;
+    private LocalDate interviewDateTime;
     private String availability1;
     private String availability2;
     private String createdDate;
     private Integer createdBy;
     private Date updatedDate;
     private Integer updatedBy;
-    private boolean deleted = false;
+    private Boolean deleted = false;
 
 }
 

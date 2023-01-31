@@ -154,9 +154,11 @@ public class CandidateController {
 		ObjectMapper mapper = new ObjectMapper().registerModule(module);
 		Candidate candidateEntity = mapper.readValue(candidate, Candidate.class);
 		Optional<Candidate> candidateEnt = candidateRepository.findById(candidateEntity.getId());
+	
 		if (!candidateEnt.isPresent()) {
 			return "Candidate not found";
 		}
+		
 		Candidate canEnt = new Candidate();
 		if (candidateEnt.isPresent()) {
 			canEnt = candidateEnt.get();
@@ -172,7 +174,6 @@ public class CandidateController {
 			}
 			canEnt.setFileId(fileId);
 		}
-		//candidateRepository.save(canEnt);
 		return candidateService.updateCandidate(canEnt);
 		
 	}
