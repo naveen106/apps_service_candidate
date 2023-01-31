@@ -9,7 +9,7 @@ import javax.validation.Valid;
 import java.util.List;
 @RestController
 @CrossOrigin(origins = {"http://localhost:3000","http://localhost:3001","http://localhost:3002","http://localhost:3003"})
-@RequestMapping("/interview")
+@RequestMapping("/candidate/interview")
 public class InterviewController {
 
     @Autowired
@@ -27,7 +27,11 @@ public class InterviewController {
 
     @GetMapping("/{id}")
     public Interview getInterview(@PathVariable("id") String id) {
-
         return interviewService.getInterview(id);
+    }
+    
+    @PutMapping("/update")
+    public Interview updateInterview(@RequestBody Interview interview){
+        return interviewService.updateInterview(interview);
     }
 }

@@ -15,7 +15,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 @Service
 public class InterviewServiceImpl implements InterviewService {
 
@@ -35,19 +34,32 @@ public class InterviewServiceImpl implements InterviewService {
 
     @Override
     public List<Interview> getInterview() {
-        return interviewRepository.findAll();
+        return interviewRepository.findByDeletedFalse();
     }
 
     @Override
     public Interview getInterview(String id) {
-        Optional<Interview> findById = interviewRepository.findById(id);
-
-        if (findById.isPresent()) {
-            Interview interview = findById.get();
-            return interview;
+        return interviewRepository.findByIdAndDeletedFalse(id);
+//        Optional<Interview> findById = interviewRepository.findById(id);
+//
+//        if (findById.isPresent()) {
+//            Interview interview = findById.get();
+//            return interview;
+//        }
+//        return null;
+    }
+    
+    
+    @Override
+    public Interview updateInterview(Interview interview) {
+        if(interview==null)return null;
+        Interview interview1 = interviewRepository.findByIdAndDeletedFalse(interview.getId());
+        if(interview1 != null){
+            return interviewRepository.save(interview);
         }
         return null;
     }
+    
     @Override
     public long getInterviewSequenceNo() {
 
