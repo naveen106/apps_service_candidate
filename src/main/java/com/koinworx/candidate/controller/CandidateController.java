@@ -155,15 +155,12 @@ public class CandidateController {
 		Candidate candidateEntity = mapper.readValue(candidate, Candidate.class);
 		Optional<Candidate> candidateEnt = candidateRepository.findById(candidateEntity.getId());
 	
-		if (!candidateEnt.isPresent()) {
+		if (!candidateEnt.isPresent())
 			return "Candidate not found";
-		}
 		
-		Candidate canEnt = new Candidate();
-		if (candidateEnt.isPresent()) {
-			canEnt = candidateEnt.get();
-		}
+		Candidate canEnt = candidateEnt.get();
 		BeanUtils.copyProperties(candidateEntity, canEnt, "fileId");
+		
 		if(file==null){
 			canEnt.setFileId(candidateEnt.get().getFileId());
 		}else if(!file.isEmpty()){
