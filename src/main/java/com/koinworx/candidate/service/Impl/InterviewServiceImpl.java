@@ -1,9 +1,11 @@
 package com.koinworx.candidate.service.Impl;
 
 import com.koinworx.candidate.model.Constants;
+import com.koinworx.candidate.model.ID_Generator;
 import com.koinworx.candidate.model.Interview;
 import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.InterviewRepository;
+import com.koinworx.candidate.service.Id_GeneratorService;
 import com.koinworx.candidate.service.InterviewService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
@@ -22,13 +24,24 @@ public class InterviewServiceImpl implements InterviewService {
     private InterviewRepository interviewRepository;
 
     @Autowired
+    Id_GeneratorService id_generatorService;
+    
+    @Autowired
     private MongoOperations mongoOperations;
 
     @Override
     public Interview saveInterview(Interview interview){
-        long lastSeqNumber = getInterviewSequenceNo();
-        String id =  Constants.interviewSeqName + lastSeqNumber;  //prefix + sequenceNumber
-        interview.setId(id);
+//        long lastSeqNumber = getInterviewSequenceNo();
+//        String id =  Constants.interviewSeqName + lastSeqNumber;  //prefix + sequenceNumber
+//        interview.setId(id);
+        final String fieldName = interview.getClass().getSimpleName();
+        ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
+        
+        if(id_generator==null)
+            return null;
+        
+        final String finalId = id_generator.getIdPrefix()+id_generatorService.getCurrentNumber(interview);
+        interview.setId(finalId);
         return interviewRepository.save(interview);
     }
 

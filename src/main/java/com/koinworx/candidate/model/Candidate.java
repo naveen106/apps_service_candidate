@@ -1,9 +1,9 @@
 package com.koinworx.candidate.model;
 
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.experimental.FieldNameConstants;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.unbrokendome.jackson.beanvalidation.JsonValidated;
@@ -17,10 +17,11 @@ import java.util.List;
 
 @Document(collection = "candidate")
 @Data
-@Builder
+//@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @JsonValidated
+@FieldNameConstants
 public class Candidate {
 	
 	@Id
@@ -71,7 +72,7 @@ public class Candidate {
 	//@NotNull(message = "Application In Process With Any Company should not be null")
 	private String applicationInProcessWithAnyCompany;
 	private String fileId;
-
+	
 	private String createdDate;
 	private Integer createdBy;
 	private Date updatedDate;

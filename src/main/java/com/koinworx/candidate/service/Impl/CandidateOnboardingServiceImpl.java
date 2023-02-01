@@ -1,12 +1,10 @@
 package com.koinworx.candidate.service.Impl;
 
-import com.koinworx.candidate.model.CandidateOnboarding;
-import com.koinworx.candidate.model.Constants;
-import com.koinworx.candidate.model.LoadFile;
-import com.koinworx.candidate.model.SequenceGenerator;
+import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.CandidateOnboardingRepository;
 import com.koinworx.candidate.service.CandidateOnboardingService;
 import com.koinworx.candidate.service.FileService;
+import com.koinworx.candidate.service.Id_GeneratorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoOperations;
@@ -26,6 +24,9 @@ import java.util.Map;
 
 @Service
 public class CandidateOnboardingServiceImpl implements CandidateOnboardingService {
+  
+  @Autowired
+  Id_GeneratorService id_generatorService;
   
   @Autowired
   CandidateOnboardingRepository coRepo;
@@ -71,21 +72,40 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
     CandidateOnboarding co2 = coRepo.findByIdAndDeletedFalse(co.getId());
     
     //if there is no document in db, set new id.
-    if(co2 == null)
-      setId(co);
-
-    if(submit)
-      co.setSubmitted(true);
     
-    coRepo.save(co);
-    return co;
+//    if(co2 == null)
+//      setId(co);
+//
+//    if(submit)
+//      co.setSubmitted(true);
+//
+//    coRepo.save(co);
+//    return co;
+    
+    if(co2 == null && setId(co)){
+        if(submit)
+          co.setSubmitted(true);
+        coRepo.save(co);
+        return co;
+    }
+    return null;
+    
   }
   
   
-  private void setId(CandidateOnboarding co){
-    final long idsuffix = getCandidateOnboardingSequenceNo();
-    final String id = Constants.candidateOnboardingSeqName + idsuffix;
-    co.setId(id);
+  private boolean setId(CandidateOnboarding co){
+//    final long idsuffix = getCandidateOnboardingSequenceNo();
+//    final String id = Constants.candidateOnboardingSeqName + idsuffix;
+    //co.setId(id);
+    final String fieldName = co.getClass().getSimpleName();
+    ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
+    
+    if(id_generator==null)
+      return false;
+    
+    final String finalId = id_generator.getIdPrefix() + id_generatorService.getCurrentNumber(co);
+    co.setId(finalId);
+    return true;
   }
   
   private long getCandidateOnboardingSequenceNo() {

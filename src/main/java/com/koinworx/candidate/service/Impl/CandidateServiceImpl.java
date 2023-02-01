@@ -3,6 +3,7 @@ package com.koinworx.candidate.service.Impl;
 import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.CandidateRepository;
 import com.koinworx.candidate.service.CandidateService;
+import com.koinworx.candidate.service.Id_GeneratorService;
 import com.koinworx.candidate.service.RequirementModuleRestClientService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,12 +34,22 @@ public class CandidateServiceImpl implements CandidateService {
 	@Autowired
 	RequirementModuleRestClientService requirementModuleRestClientService;
 	
+	@Autowired
+	Id_GeneratorService id_generatorService;
+	
 	@Override
 	public Candidate saveCandidate(Candidate candidate){
-		long lastSeqNumber = getCandidateSequenceNo();
-		String id =  Constants.candidateSeqName + lastSeqNumber;  //prefix + sequenceNumber
-		candidate.setId(id);
-		return candidateRepository.save(candidate);
+//		long lastSeqNumber = getCandidateSequenceNo();
+//		String id =  Constants.candidateSeqName + lastSeqNumber;  //prefix + sequenceNumber
+//		candidate.setId(id);
+		final String fieldName = candidate.getClass().getSimpleName();
+		ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
+		if(id_generator != null){
+			final String finalId = id_generator.getIdPrefix() + id_generatorService.getCurrentNumber(candidate);
+			candidate.setId(finalId);
+			return candidateRepository.save(candidate);
+		}
+		return null;
 	}
 
 	@Override
@@ -122,16 +133,17 @@ public class CandidateServiceImpl implements CandidateService {
 	public long getCandidateSequenceNo() {
 		
 		final long increaseBy = 1;
-		
+//		Query query = new Query(Criteria.where(ID_Generator.Fields.fieldName).is());
+
 		Query query = new Query(Criteria.where("candidateSeqName").is(Constants.candidateSeqName));
 		Update update = new Update().inc("candidateSeqNum", increaseBy);
-		
+
 		FindAndModifyOptions options  = new FindAndModifyOptions();
 		options.returnNew(true);
 		options.upsert(true);
-		
+
 		SequenceGenerator count = mongoOperations.findAndModify(query, update, options, SequenceGenerator.class);
-		
+
 		return !Objects.isNull(count)? count.getCandidateSeqNum() : increaseBy;
 		
 	}
