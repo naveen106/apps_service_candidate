@@ -5,6 +5,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.FieldNameConstants;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.CompoundIndex;
+import org.springframework.data.mongodb.core.index.CompoundIndexes;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDate;
@@ -13,6 +15,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @Data
 @FieldNameConstants
+@CompoundIndexes({@CompoundIndex(name = "uniqueFields",def = "{'idPrefix':1}",unique = true)})
 @Document("id_sequence")
 public class ID_Generator {
   @Id

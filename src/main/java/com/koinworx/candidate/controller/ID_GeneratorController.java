@@ -11,13 +11,14 @@ import org.springframework.core.type.filter.AssignableTypeFilter;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
 @CrossOrigin(origins = {"http://localhost:3000", "http://localhost:3001", "http://localhost:3002", "http://localhost:3003"})
 @RestController
 @RequestMapping("/idSequence")
-public class ID_SequenceGeneratorController {
+public class ID_GeneratorController {
   
   @Autowired
   ID_GeneratorRepository id_generatorRepository;
@@ -28,6 +29,11 @@ public class ID_SequenceGeneratorController {
   @GetMapping("/{id}")
   public ID_Generator getById(@PathVariable("id")String id){
     return id_generatorRepository.findByIdAndDeletedFalse(id);
+  }
+  
+  @GetMapping("/list")
+  public List<ID_Generator> getAll(){
+    return id_generatorRepository.findByDeletedFalse();
   }
   
   @GetMapping("/candidate/getFieldNames")
