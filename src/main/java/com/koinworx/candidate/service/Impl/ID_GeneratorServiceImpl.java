@@ -23,7 +23,16 @@ public class ID_GeneratorServiceImpl implements Id_GeneratorService {
   public ID_Generator addIdGenerator(ID_Generator id_generator){
     //to avoid duplicacy, I will give only those id_generator objects who are not in databasee already,
     // using Hashset (after getting all class name from different modules)
-    return id_generator!=null?id_generatorRepository.insert(id_generator):null;
+    if(id_generator==null)return null;
+//    final String fieldName = id_generator.getClass().getSimpleName();
+//    ID_Generator id_generator1 = findByFieldName(fieldName);
+//
+//    if(id_generator1==null)
+//      return null;
+//
+//    final String finalId = id_generator1.getIdPrefix()+getCurrentNumber(id_generator);
+//    id_generator.setId(finalId);
+    return id_generatorRepository.insert(id_generator);
   }
   
   @Override
@@ -49,14 +58,18 @@ public class ID_GeneratorServiceImpl implements Id_GeneratorService {
   public <T> Long getCurrentNumber(T generic) {
     
     final long increaseBy = 1;
-    Query query = new Query(Criteria.where(ID_Generator.Fields.fieldName).is(generic.getClass().getSimpleName()));
+    Criteria criteria1 = Criteria.where(ID_Generator.Fields.fieldName).is(generic.getClass().getSimpleName());
+    Criteria criteria2 = Criteria.where(ID_Generator.Fields.deleted).is(false);
+    Criteria criteria = new Criteria().andOperator(criteria1, criteria2);
+    
+    Query query = new Query(criteria);
+    
     Update update = new Update().inc(ID_Generator.Fields.currentNum,increaseBy);
     FindAndModifyOptions options = new FindAndModifyOptions();
     options.upsert(true);
     options.returnNew(true);
     ID_Generator id_generator = mongoTemplate.findAndModify(query,update,options, ID_Generator.class);
     return id_generator != null ? id_generator.getCurrentNum() : null;
-    
   }
   
   
