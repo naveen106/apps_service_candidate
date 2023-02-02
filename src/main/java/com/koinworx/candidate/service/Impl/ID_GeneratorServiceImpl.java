@@ -24,20 +24,21 @@ public class ID_GeneratorServiceImpl implements Id_GeneratorService {
     //to avoid duplicacy, I will give only those id_generator objects who are not in databasee already,
     // using Hashset (after getting all class name from different modules)
     if(id_generator==null)return null;
-    Query query = new Query(Criteria.where(ID_Generator.Fields.fieldName).is(id_generator.getFieldName()));
-    long count = mongoTemplate.count(query,ID_Generator.class);
-    if(count == 0){
-      id_generator.setId(id_generator.getIdPrefix()+(id_generator.getCurrentNum()+1));
-      return id_generatorRepository.insert(id_generator);
-    }
-//    final String fieldName = id_generator.getClass().getSimpleName();
-//    ID_Generator id_generator1 = findByFieldName(fieldName);
-//
-//    if(id_generator1==null)
-//      return null;
-//
-//    final String finalId = id_generator1.getIdPrefix()+getCurrentNumber(id_generator);
-//    id_generator.setId(finalId);
+//    Query query = new Query(Criteria.where(ID_Generator.Fields.fieldName).is(id_generator.getFieldName()));
+//    long count = mongoTemplate.count(query,ID_Generator.class);
+//    if(count == 0){
+//      id_generator.setId(id_generator.getIdPrefix()+(id_generator.getCurrentNum()+1));
+//      return id_generatorRepository.insert(id_generator);
+//    }
+    final String fieldName = id_generator.getClass().getSimpleName();
+    ID_Generator id_generator1 = findByFieldName(fieldName);
+
+    if(id_generator1==null)
+      return null;
+
+    final String finalId = id_generator1.getIdPrefix()+getCurrentNumber(id_generator);
+    id_generator.setId(finalId);
+    return id_generatorRepository.insert(id_generator);
   }
   
   @Override
