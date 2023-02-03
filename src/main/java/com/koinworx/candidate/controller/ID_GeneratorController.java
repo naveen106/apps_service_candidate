@@ -25,6 +25,11 @@ public class ID_GeneratorController {
     return id_generatorRepository.findByIdAndDeletedFalse(id);
   }
   
+  @GetMapping("/fieldName/{fieldName}")
+  public ID_Generator getByFieldName(@PathVariable("fieldName")String fieldName){
+    return id_generatorRepository.findByFieldNameAndDeletedFalse(fieldName);
+  }
+  
   @GetMapping("/list")
   public List<ID_Generator> getAll(){
     return id_generatorRepository.findByDeletedFalse();
