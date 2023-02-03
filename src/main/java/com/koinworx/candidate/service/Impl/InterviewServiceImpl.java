@@ -1,24 +1,22 @@
 package com.koinworx.candidate.service.Impl;
 
-import com.koinworx.candidate.model.*;
+import com.koinworx.candidate.model.Constants;
+import com.koinworx.candidate.model.ID_Generator;
+import com.koinworx.candidate.model.Interview;
+import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.InterviewRepository;
-import com.koinworx.candidate.service.GenericModuleRestClient;
+import com.koinworx.candidate.service.Id_GeneratorService;
 import com.koinworx.candidate.service.InterviewService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoOperations;
-import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
-import java.util.function.Function;
-import java.util.stream.Collectors;
-
 @Service
 public class InterviewServiceImpl implements InterviewService {
 
@@ -26,21 +24,24 @@ public class InterviewServiceImpl implements InterviewService {
     private InterviewRepository interviewRepository;
 
     @Autowired
-    GenericModuleRestClient genericModuleRestClient;
-
-    @Autowired
-    private MongoTemplate mongoTemplate;
+    Id_GeneratorService id_generatorService;
 
     @Autowired
     private MongoOperations mongoOperations;
-    @Autowired
-    private RequirementModuleRestClientServiceImpl requirementModuleRestClientService;
 
     @Override
     public Interview saveInterview(Interview interview){
-        long lastSeqNumber = getInterviewSequenceNo();
-        String id =  Constants.interviewSeqName + lastSeqNumber;  //prefix + sequenceNumber
-        interview.setId(id);
+//        long lastSeqNumber = getInterviewSequenceNo();
+//        String id =  Constants.interviewSeqName + lastSeqNumber;  //prefix + sequenceNumber
+//        interview.setId(id);
+        final String fieldName = interview.getClass().getSimpleName();
+        ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
+
+        if(id_generator==null)
+            return null;
+
+        final String finalId = id_generator.getIdPrefix()+id_generatorService.getCurrentNumber(interview);
+        interview.setId(finalId);
         return interviewRepository.save(interview);
     }
 
@@ -72,7 +73,6 @@ public class InterviewServiceImpl implements InterviewService {
         return null;
     }
 
-
     @Override
     public long getInterviewSequenceNo() {
 
@@ -90,15 +90,4 @@ public class InterviewServiceImpl implements InterviewService {
         return !Objects.isNull(count)? count.getInterviewSeqNum(): increaseBy;
 
     }
-//    @Override
-//    public List<Interview> findByReqId(String requirementId){
-//        Criteria criteria1 = Criteria.where("requirementId").regex(requirementId);
-//        Criteria criteria2 = Criteria.where("deleted").is(false);
-//        Criteria criteria = new Criteria().andOperator(criteria1, criteria2);
-//        Query query = new Query(criteria);
-//
-//        List<Interview> interviews = mongoTemplate.find(query, Interview.class);
-//        return interviews;
-//    }
-
 }

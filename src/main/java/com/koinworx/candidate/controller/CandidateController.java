@@ -75,47 +75,16 @@ public class CandidateController {
 		for (Candidate candidate : canList) {
 			List<DropDown> candidateSkills = candidate.getSkills();
 
-//			for (DropDown ddown : candidateSkills){
-//				skills.add(dropdownMap.get(ddown.getId()));
-//			}
-			
-			//doing the same thing as above for loop, but efficiently
 			List<DropDown> skills = candidateSkills.stream().map(
 							skill -> dropdownMap.get(skill.getId()))
 					.collect(Collectors.toList());
-			
-			candidate.setLocation(dropdownMap.get(candidate.getLocation().getId()));
+
+			candidate.setCountry(dropdownMap.get(candidate.getCountry().getId()));
 			candidate.setCurrency(dropdownMap.get(candidate.getCurrency().getId()));
 			candidate.setSkills(skills);
 		}
-		
-		return canList;
-//		ArrayList<String> list=null;
-//
-//		for(Candidate obj:canList) {
-//			System.out.println("dropdownList:::"+dropdownList);
-//			list=new ArrayList<>();
-//			for(DropDown dp:dropdownList) {
-//
-//				for(int i=0;i<obj.getSkills().size();i++) {
-//
-//					if (obj.getSkills().get(i).equals(dp.getId())) {
-//						list.add(dp.getValue());
-//					}
-//				}
-//				if(obj.getLocation().equals(dp.getId())){
-//					obj.setLocation(dp.getValue());
-//				}
-//if(obj.getCurrency().equals(dp.getId())){
-//	obj.setCurrency(dp.getValue());
-//}
-//
-//			}
-//			obj.setSkills(list);
-//		}
-		//return canList;
 
-		//eturn candidateService.getCandidate();
+		return canList;
 	}
 
 
@@ -133,34 +102,16 @@ public class CandidateController {
 		List<DropDown> skills = candidateSkills.stream().map(
 						skill -> dropdownMap.get(skill.getId()))
 				.collect(Collectors.toList());
-		
+
 		candidate.setSkills(skills);
-		candidate.setLocation(dropdownMap.get(candidate.getLocation().getId()));
+		candidate.setCountry(dropdownMap.get(candidate.getCountry().getId()));
 		candidate.setCurrency(dropdownMap.get(candidate.getCurrency().getId()));
-		
-		
-//		ArrayList<String> list=new ArrayList<>();
-//		for(DropDown dp:dropdownList) {
-//			for(int i=0;i<candidate.getSkills().size();i++) {
-//
-//				if (candidate.getSkills().get(i).equals(dp.getId())) {
-//					list.add(dp.getValue());
-//				}
-//			}
-//			if(candidate.getLocation().equals(dp.getId())){
-//				candidate.setLocation(dp.getValue());
-//			}
-//			if(candidate.getCurrency().equals(dp.getId())){
-//				candidate.setCurrency(dp.getValue());
-//			}
-//		}
-//		candidate.setSkills(list);
 		return candidate;
 	}
 
 	@GetMapping("/propose/{candidateId}/{requirementName}")
-	public List<Requirement> getRequirements(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId){
-			return candidateService.getRequirements(requirementName, candidateId);
+	public List<Requirement> getRequirements(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId) {
+		return candidateService.getRequirements(requirementName, candidateId);
 	}
 
 	//to be called by Requirement module webClient.
@@ -168,7 +119,7 @@ public class CandidateController {
 	public List<Candidate> getAllCandidates(@PathVariable("candidateName") String candidateName) {
 		return candidateService.getCandidateByFirstName(candidateName);
 	}
-	
+
 	@GetMapping("/search")
 	public ResponseEntity<ErrorDetails> getCandidateName() {
 
@@ -177,12 +128,12 @@ public class CandidateController {
 		return new ResponseEntity<>(errorDetails, HttpStatus.BAD_REQUEST);
 
 	}
-	
+
 //	@GetMapping("/propose/{reqId}/{candidateName}")
 //	public List<Candidate>getNonProposedCandidates(@PathVariable("reqId") String reqId, @PathVariable("candidateName") String candidateName){
 //		return candidateService.getNonProposedCandidates(reqId, candidateName);
 //	}
-	
+
 	@GetMapping("/search/{firstName}")
 	public List<Candidate> getCandidateByFirstName(@PathVariable("firstName") String firstName) {
 		return candidateService.getCandidateByFirstName(firstName);
@@ -190,7 +141,7 @@ public class CandidateController {
 
 	@PutMapping("/update")
 	@ResponseBody
-	public String updateCandidate(@RequestParam("candidate") String candidate,@RequestParam(value = "file", required = false) MultipartFile file) throws JsonProcessingException {
+	public Object updateCandidate(@RequestParam("candidate") String candidate, @RequestParam(value = "file", required = false) MultipartFile file) throws JsonProcessingException {
 		String fileId = "";
 
 		ValidatorFactory factory = Validation.byDefaultProvider().configure().buildValidatorFactory();
@@ -198,17 +149,16 @@ public class CandidateController {
 		ObjectMapper mapper = new ObjectMapper().registerModule(module);
 		Candidate candidateEntity = mapper.readValue(candidate, Candidate.class);
 		Optional<Candidate> candidateEnt = candidateRepository.findById(candidateEntity.getId());
-		if (!candidateEnt.isPresent()) {
+
+		if (!candidateEnt.isPresent())
 			return "Candidate not found";
-		}
-		Candidate canEnt = new Candidate();
-		if (candidateEnt.isPresent()) {
-			canEnt = candidateEnt.get();
-		}
+
+		Candidate canEnt = candidateEnt.get();
 		BeanUtils.copyProperties(candidateEntity, canEnt, "fileId");
-		if(file==null){
+
+		if (file == null) {
 			canEnt.setFileId(candidateEnt.get().getFileId());
-		}else if(!file.isEmpty()){
+		} else if (!file.isEmpty()) {
 			try {
 				fileId = fileService.addFile(file);
 			} catch (Exception e) {
@@ -216,16 +166,15 @@ public class CandidateController {
 			}
 			canEnt.setFileId(fileId);
 		}
-		candidateRepository.save(canEnt);
-		candidateService.updateCandidate(canEnt);
-		return "candidate updated successfully";
+		return candidateService.updateCandidate(canEnt);
+
 	}
 
 
 	@DeleteMapping("/remove")
 	@ResponseBody
-	public String deleteCandidate(@RequestBody Candidate candidate){
-		if(candidate == null)
+	public String deleteCandidate(@RequestBody Candidate candidate) {
+		if (candidate == null)
 			return "Candidate must not be null";
 		candidateService.deleteCandidate(candidate);
 		return "Candidate deleted successfully";

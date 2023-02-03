@@ -1,7 +1,6 @@
 package com.koinworx.candidate.controller;
 
 import com.koinworx.candidate.model.Interview;
-import com.koinworx.candidate.model.Requirement;
 import com.koinworx.candidate.service.InterviewService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -35,8 +34,4 @@ public class InterviewController {
     public Interview updateInterview(@RequestBody Interview interview){
         return interviewService.updateInterview(interview);
     }
-//    @GetMapping("/search/{requirementId}")
-//    public List<Interview>  findByReqId(@PathVariable ("requirementId") String requirementId){
-//        return interviewService.findByReqId(requirementId);
-//    }
 }

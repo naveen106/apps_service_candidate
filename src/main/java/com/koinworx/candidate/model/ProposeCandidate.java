@@ -25,15 +25,17 @@ public class ProposeCandidate {
   private String lastName;
   @NotNull(message = "billrate should not be null")
   private Long billRate;
-  @NotNull(message = "status should not be null")
-  private String status;
-//  @NotNull(message = "onBoardingStatus should not be null")
-//  private String onBoardingStatus;
+  @NotNull(message = "candidateStatus should not be null")
+  private DropDown candidateStatus;
+  @NotNull(message = "billUnit should not be null.")
+  private DropDown billUnit;
+  @NotNull(message = "onboardingStatus should not be null")
+  private DropDown onboardingStatus;
   @NotNull(message = "currency should not be null")
   private String currency;
   private String createdDate;
   private Integer createdBy;
   private Date updatedDate;
   private Integer updatedBy;
-  private boolean deleted = false;
+  private Boolean deleted = false;
 }

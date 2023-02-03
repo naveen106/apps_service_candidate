@@ -1,9 +1,9 @@
 package com.koinworx.candidate.model;
 
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.experimental.FieldNameConstants;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.unbrokendome.jackson.beanvalidation.JsonValidated;
@@ -17,9 +17,11 @@ import java.util.List;
 
 @Document(collection = "candidate")
 @Data
+//@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @JsonValidated
+@FieldNameConstants
 public class Candidate {
 	
 	@Id
@@ -54,10 +56,20 @@ public class Candidate {
 	private String expectedCTCGross;
 	@NotNull(message = "ctc in hand should not be null")
 	private String expectedCTCInHand;
-	@NotNull(message = "location should not be null")
-	private DropDown location;
-	
-	@NotNull(message = "value should not be null")
+
+  @NotNull(message = "country should not be null")
+	private DropDown country;
+	@NotNull(message = "city should not be null")
+	private String city;
+	@NotNull(message = "Expected Joining Date should not be null")
+	private String expectedJoiningDate;
+
+	private String lastWorkingDateInCurrentCompany;
+	@NotNull(message = "Expected CTC Onsite should not be null")
+	private String expectedCTCOnsite;
+	@NotNull(message = "Expected Gross CTC Onsite should not be null")
+	private String expectedGrossCTCOnsite;
+	//@NotNull(message = "Application In Process With Any Company should not be null")
 	private String applicationInProcessWithAnyCompany;
 	private String fileId;
 

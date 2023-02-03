@@ -30,8 +30,8 @@ public class OnboardingEmail{
     private String createdDate;
     private Integer createdBy;
     private Date updatedDate;
+    private Date onboardingDate;
     private Integer updatedBy;
     private Boolean deleted=false;
 
 }
-
