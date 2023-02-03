@@ -44,6 +44,8 @@ public class CandidateServiceImpl implements CandidateService {
 //		candidate.setId(id);
 		final String fieldName = candidate.getClass().getSimpleName();
 		ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
+		
+		//if id_generator exist for Candidate in db.
 		if(id_generator != null){
 			final String finalId = id_generator.getIdPrefix() + id_generatorService.getCurrentNumber(candidate);
 			candidate.setId(finalId);
