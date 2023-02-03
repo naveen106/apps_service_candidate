@@ -4,6 +4,7 @@ import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.COEducationRepository;
 import com.koinworx.candidate.service.COEducationService;
 import com.koinworx.candidate.service.FileService;
+import com.koinworx.candidate.service.Id_GeneratorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoOperations;
@@ -15,7 +16,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Optional;
 
 @Service
 public class COEducationServiceImpl implements COEducationService {
@@ -27,6 +27,8 @@ public class COEducationServiceImpl implements COEducationService {
   @Autowired
   FileService fileService;
   
+  @Autowired
+  Id_GeneratorService id_generatorService;
   
   @Override
   public void saveEducation(CandidateOnboarding co, ArrayList<MultipartFile> eduFileList) throws IOException {
@@ -63,10 +65,20 @@ public class COEducationServiceImpl implements COEducationService {
   }
   
   private COEducation setIdAndSave(COEducation coEdu){
-    final long idSuffix = getCOEduSeqNum();
-    final String id = Constants.COEduSeqName + idSuffix;
-    coEdu.setId(id);
-    return coEduRepo.save(coEdu);
+//    final long idSuffix = getCOEduSeqNum();
+//    final String id = Constants.COEduSeqName + idSuffix;
+//    coEdu.setId(id);
+//    return coEduRepo.save(coEdu);
+    final String fieldName = coEdu.getClass().getSimpleName();
+    ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
+  
+    //if id_generator exist for Candidate in db.
+    if(id_generator != null){
+      final String finalId = id_generator.getIdPrefix() + id_generatorService.getCurrentNumber(coEdu);
+      coEdu.setId(finalId);
+      return coEduRepo.save(coEdu);
+    }
+    return null;
   }
   
   public long getCOEduSeqNum() {

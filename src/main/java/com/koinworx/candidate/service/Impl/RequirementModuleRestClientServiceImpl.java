@@ -11,7 +11,7 @@ import java.util.List;
 @Service
 public class RequirementModuleRestClientServiceImpl implements RequirementModuleRestClientService {
   
-  private final String baseUrl = "http://koinworxRequirement:8080/requirement";
+  private final String baseUrl = "http://koinworxRequirement:8080";
   private final WebClient webClient = WebClient.create(baseUrl);
   
   public List<Requirement> retrieveRequirementsByName(String name){
@@ -19,7 +19,7 @@ public class RequirementModuleRestClientServiceImpl implements RequirementModule
 //    pathVariables.put("requirementName", requirementName);
     
     return webClient.get()
-        .uri("/getByReqName/{name}",name)
+        .uri("/requirement/getByReqName/{name}",name)
         .retrieve()
         .bodyToFlux(Requirement.class)
         .collectList()
@@ -29,7 +29,7 @@ public class RequirementModuleRestClientServiceImpl implements RequirementModule
   @Override
   public List<ProposeCandidate> getAllProposedCandidatesByName(String candidateName) {
     return webClient.get()
-        .uri("/proposed/candidate/{firstName}",candidateName)
+        .uri("/requirement/proposed/candidate/{firstName}",candidateName)
         .retrieve()
         .bodyToFlux(ProposeCandidate.class)
         .collectList()
@@ -39,10 +39,21 @@ public class RequirementModuleRestClientServiceImpl implements RequirementModule
   @Override
   public List<ProposeCandidate> getProposeCandidate(String candidateId) {
     return webClient.get()
-        .uri("/proposed/searchBy/{candidateId}",candidateId)
+        .uri("/requirement/proposed/searchBy/{candidateId}",candidateId)
         .retrieve()
         .bodyToFlux(ProposeCandidate.class)
         .collectList()
         .block();
+  }
+  @Override
+  public List<String> getModelPackageClassesList() {
+    return webClient.get()
+        .uri("/idSequence/requirement/getFieldNames")
+        .retrieve()
+        .bodyToMono(List.class)
+        .flatMapIterable(list -> (List<String>)list)
+        .map(o -> o)
+        .collectList().block();
+        
   }
 }

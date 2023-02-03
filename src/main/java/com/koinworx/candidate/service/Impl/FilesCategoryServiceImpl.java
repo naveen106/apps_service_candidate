@@ -2,9 +2,11 @@ package com.koinworx.candidate.service.Impl;
 
 import com.koinworx.candidate.model.Constants;
 import com.koinworx.candidate.model.FilesCategory;
+import com.koinworx.candidate.model.ID_Generator;
 import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.FilesCategoryRepository;
 import com.koinworx.candidate.service.FilesCategoryService;
+import com.koinworx.candidate.service.Id_GeneratorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoOperations;
@@ -31,12 +33,25 @@ public class FilesCategoryServiceImpl implements FilesCategoryService {
     @Autowired
     private MongoOperations mongoOperations;
 
+    @Autowired
+    Id_GeneratorService id_generatorService;
     @Override
     public FilesCategory saveFileCategory(FilesCategory filesCategory){
-        long lastSeqNumber = getFileCategorySequenceNo();
-        String id =  Constants.fileCategorySeqName+lastSeqNumber;  //prefix + sequenceNumber
-        filesCategory.setId(id);
-        return filesCategoryRepository.save(filesCategory);
+//        long lastSeqNumber = getFileCategorySequenceNo();
+//        String id =  Constants.fileCategorySeqName+lastSeqNumber;  //prefix + sequenceNumber
+//        filesCategory.setId(id);
+//        return filesCategoryRepository.save(filesCategory);
+        
+        final String fieldName = filesCategory.getClass().getSimpleName();
+        ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
+    
+        //if id_generator exist for Candidate in db.
+        if(id_generator != null){
+            final String finalId = id_generator.getIdPrefix() + id_generatorService.getCurrentNumber(filesCategory);
+            filesCategory.setId(finalId);
+            return filesCategoryRepository.save(filesCategory);
+        }
+        return null;
     }
 
     @Override

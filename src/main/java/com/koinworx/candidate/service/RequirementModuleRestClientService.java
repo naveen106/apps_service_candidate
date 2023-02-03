@@ -11,4 +11,6 @@ public interface RequirementModuleRestClientService {
   List<ProposeCandidate> getAllProposedCandidatesByName(String candidateName);
   
   List<ProposeCandidate> getProposeCandidate(String candidateid);
+  
+  List<String> getModelPackageClassesList();
 }
