@@ -69,14 +69,11 @@ public class COEducationServiceImpl implements COEducationService {
 //    final String id = Constants.COEduSeqName + idSuffix;
 //    coEdu.setId(id);
 //    return coEduRepo.save(coEdu);
-    final String fieldName = coEdu.getClass().getSimpleName();
-    ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
-  
-    //if id_generator exist for Candidate in db.
-    if(id_generator != null){
-      final String finalId = id_generator.getIdPrefix() + id_generatorService.getCurrentNumber(coEdu);
+    final String className = coEdu.getClass().getSimpleName();
+    final String finalId = id_generatorService.generateId(className);
+    if (finalId!=null) {
       coEdu.setId(finalId);
-      return coEduRepo.save(coEdu);
+      return coEduRepo.insert(coEdu);
     }
     return null;
   }

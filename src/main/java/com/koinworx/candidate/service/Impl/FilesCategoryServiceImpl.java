@@ -41,13 +41,10 @@ public class FilesCategoryServiceImpl implements FilesCategoryService {
 //        String id =  Constants.fileCategorySeqName+lastSeqNumber;  //prefix + sequenceNumber
 //        filesCategory.setId(id);
 //        return filesCategoryRepository.save(filesCategory);
-        
-        final String fieldName = filesCategory.getClass().getSimpleName();
-        ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
     
-        //if id_generator exist for Candidate in db.
-        if(id_generator != null){
-            final String finalId = id_generator.getIdPrefix() + id_generatorService.getCurrentNumber(filesCategory);
+        final String className = filesCategory.getClass().getSimpleName();
+        final String finalId = id_generatorService.generateId(className);
+        if (finalId!=null) {
             filesCategory.setId(finalId);
             return filesCategoryRepository.save(filesCategory);
         }

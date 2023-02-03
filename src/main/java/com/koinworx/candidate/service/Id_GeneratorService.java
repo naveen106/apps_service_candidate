@@ -15,5 +15,6 @@ public interface Id_GeneratorService {
   
   ID_Generator findByFieldName(String fieldName);
   
-  <T> Long getCurrentNumber(T generic);
+  
+  String generateId(String fieldName);
 }

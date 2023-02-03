@@ -66,16 +66,25 @@ public class COExperienceServiceImpl implements COExperienceService {
 //    final String id = Constants.COExpSeqName + idSuffix;
 //    coExp.setId(id);
 //    return coExpRepo.save(coExp);
-    final String fieldName = coExp.getClass().getSimpleName();
-    ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
   
-    //if id_generator exist for Candidate in db.
-    if(id_generator != null){
-      final String finalId = id_generator.getIdPrefix() + id_generatorService.getCurrentNumber(coExp);
+    final String className = coExp.getClass().getSimpleName();
+    final String finalId = id_generatorService.generateId(className);
+    if (finalId!=null) {
       coExp.setId(finalId);
       return coExpRepo.insert(coExp);
     }
     return null;
+    
+//    final String fieldName = coExp.getClass().getSimpleName();
+//    ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
+//
+//    //if id_generator exist for Candidate in db.
+//    if(id_generator != null){
+//      final String finalId = id_generator.getIdPrefix() + id_generatorService.getCurrentNumber(coExp);
+//      coExp.setId(finalId);
+//      return coExpRepo.insert(coExp);
+//    }
+//    return null;
   }
   
   public long getCOExpSequenceNo() {

@@ -109,21 +109,20 @@ public class ID_GeneratorServiceImpl implements Id_GeneratorService {
   }
   
   @Override
-  public <T> Long getCurrentNumber(T generic) {
+  public String generateId(String fieldName) {
     
     final long increaseBy = 1;
-    Criteria criteria1 = Criteria.where(ID_Generator.Fields.fieldName).is(generic.getClass().getSimpleName());
+    Criteria criteria1 = Criteria.where(ID_Generator.Fields.fieldName).is(fieldName);
     Criteria criteria2 = Criteria.where(ID_Generator.Fields.deleted).is(false);
     Criteria criteria = new Criteria().andOperator(criteria1, criteria2);
     
     Query query = new Query(criteria);
     
     Update update = new Update().inc(ID_Generator.Fields.currentNum,increaseBy);
-    FindAndModifyOptions options = new FindAndModifyOptions();
-    options.upsert(true);
-    options.returnNew(true);
+    FindAndModifyOptions options = new FindAndModifyOptions().returnNew(true);
+    
     ID_Generator id_generator = mongoTemplate.findAndModify(query,update,options, ID_Generator.class);
-    return id_generator != null ? id_generator.getCurrentNum() : null;
+    return id_generator != null ? (id_generator.getIdPrefix()+id_generator.getCurrentNum()) : null;
   }
   
   private HashSet<String> getFieldNamesForCandidateModule(){
@@ -148,7 +147,7 @@ public class ID_GeneratorServiceImpl implements Id_GeneratorService {
     id_generator.setFieldName(id_generator.getClass().getSimpleName());
     id_generator.setCurrentNum(1L);
     id_generator.setIdPrefix(Constants.defaultIDGeneratorIdPrefix);
-    id_generator.setDescription("for ID_Generator");
+    id_generator.setDescription(Constants.defaultIDGeneratorDescription);
     return mongoTemplate.insert(id_generator);
   }
   
