@@ -1,7 +1,6 @@
 package com.koinworx.candidate.service.Impl;
 
 import com.koinworx.candidate.model.Constants;
-import com.koinworx.candidate.model.ID_Generator;
 import com.koinworx.candidate.model.Interview;
 import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.InterviewRepository;
@@ -34,15 +33,23 @@ public class InterviewServiceImpl implements InterviewService {
 //        long lastSeqNumber = getInterviewSequenceNo();
 //        String id =  Constants.interviewSeqName + lastSeqNumber;  //prefix + sequenceNumber
 //        interview.setId(id);
-        final String fieldName = interview.getClass().getSimpleName();
-        ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
+        final String className = interview.getClass().getSimpleName();
+        final String finalId = id_generatorService.generateId(className);
+        if (finalId!=null) {
+            interview.setId(finalId);
+            return interviewRepository.insert(interview);
+        }
+        return null;
         
-        if(id_generator==null)
-            return null;
-        
-        final String finalId = id_generator.getIdPrefix()+id_generatorService.getCurrentNumber(interview);
-        interview.setId(finalId);
-        return interviewRepository.save(interview);
+//        final String fieldName = interview.getClass().getSimpleName();
+//        ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
+//
+//        if(id_generator==null)
+//            return null;
+//
+//        final String finalId = id_generator.getIdPrefix()+id_generatorService.getCurrentNumber(interview);
+//        interview.setId(finalId);
+//        return interviewRepository.save(interview);
     }
 
     @Override

@@ -76,13 +76,10 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
 //        String id =  Constants.onboardingCandidateSeqName + lastSeqNumber;  //prefix + sequenceNumber
 //        onboardingCandidate.setId(id);
 //        return onboardingCandidateRepository.save(onboardingCandidate);
-        
-        final String fieldName = onboardingCandidate.getClass().getSimpleName();
-        ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
     
-        //if id_generator exist for onboardingCandidate in db.
-        if(id_generator != null){
-            final String finalId = id_generator.getIdPrefix() + id_generatorService.getCurrentNumber(onboardingCandidate);
+        final String className = onboardingCandidate.getClass().getSimpleName();
+        final String finalId = id_generatorService.generateId(className);
+        if (finalId!=null) {
             onboardingCandidate.setId(finalId);
             return onboardingCandidateRepository.save(onboardingCandidate);
         }

@@ -97,15 +97,13 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
 //    final long idsuffix = getCandidateOnboardingSequenceNo();
 //    final String id = Constants.candidateOnboardingSeqName + idsuffix;
     //co.setId(id);
-    final String fieldName = co.getClass().getSimpleName();
-    ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
-    
-    if(id_generator==null)
-      return false;
-    
-    final String finalId = id_generator.getIdPrefix() + id_generatorService.getCurrentNumber(co);
-    co.setId(finalId);
-    return true;
+    final String className = co.getClass().getSimpleName();
+    final String finalId = id_generatorService.generateId(className);
+    if (finalId!=null) {
+      co.setId(finalId);
+      return true;
+    }
+    return false;
   }
   
   private long getCandidateOnboardingSequenceNo() {

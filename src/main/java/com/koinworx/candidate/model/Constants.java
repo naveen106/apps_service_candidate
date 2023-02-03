@@ -12,4 +12,5 @@ public interface Constants {
   String interviewSeqName = "INT";
   String modelPackageFullyQualifiedName = "com.koinworx.candidate.model";
   String defaultIDGeneratorIdPrefix = "ID_GEN";
+  String defaultIDGeneratorDescription = "for ID_GENARATOR";
 }
