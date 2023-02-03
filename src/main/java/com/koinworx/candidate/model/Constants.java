@@ -10,6 +10,8 @@ public class Constants {
   public static String candidateRequirmentSeqName = "CAN_REQ";
   public static String fileCategorySeqName = "CAT";
   public static String onboardingEmailSeqName = "ONBOARDING_EMAIL";
+  public static String interviewSeqName = "INT";
+
 
 
 }

@@ -26,9 +26,19 @@ public class OnboardingCandidate {
     private String email;
     private String candidateId;
     private String requirementId;
+    private DropDown onboardingEmailSent; //yes/no
+    private String documentUploadedBy;
+    private DropDown offerLetterStatus; //sent, accepted
+    private String BGC;
+    private DropDown visaApplicationSent;   //yes/no
+    private DropDown visaApplicationApproved;  //yes/no
+    private DropDown visaStampingDone;  //yes/no
+    private DropDown travelDateConfirmed;  //yes/no
+    private DropDown joined; //yes/no
+    private DropDown onboardingStatus; //in-progress, completed
     private String createdDate;
     private Integer createdBy;
     private Date updatedDate;
     private Integer updatedBy;
-    private Boolean deleted = false;
+    private boolean deleted = false;
 }

@@ -8,7 +8,8 @@ import org.springframework.web.reactive.function.client.WebClient;
 import java.util.List;
 @Service
 public class GenericModuleRestClientServiceImpl implements GenericModuleRestClient {
-    private final String baseUrl = "http://koinworxGeneric:8080/dropdown";
+   private final String baseUrl = "http://koinworxGeneric:8080/dropdown";
+
     private final WebClient webClient = WebClient.create(baseUrl);
     @Override
     public List<DropDown> getDropdownList() {

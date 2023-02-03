@@ -45,4 +45,13 @@ public class RequirementModuleRestClientServiceImpl implements RequirementModule
         .collectList()
         .block();
   }
+  @Override
+    public List<Requirement> findByReqId(String requirementId){
+      return webClient.get()
+              .uri("/{id}",requirementId)
+              .retrieve()
+              .bodyToFlux(Requirement.class)
+              .collectList()
+              .block();
+  }
 }

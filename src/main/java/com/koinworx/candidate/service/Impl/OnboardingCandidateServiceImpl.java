@@ -22,33 +22,33 @@ import java.util.stream.Collectors;
 @Service
 public class OnboardingCandidateServiceImpl implements OnboardingCandidateService {
 
-    private static class InnerMethods{
+    static class InnerMethods{
     
 //        @Autowired
 //        static GenericModuleRestClient  genericModuleRestClient;
         private static void setDropdowns(OnboardingCandidate onboardingCandidate, Map<String,DropDown>dropDownMap){
             if(dropDownMap==null || onboardingCandidate == null)return;
             
-//            final String onboardingStatusId = onboardingCandidate.getOnboardingStatus()==null ? null : onboardingCandidate.getOnboardingStatus().getId();
-//            final String emailSentId = onboardingCandidate.getOnboardingEmailSent()==null ? null : onboardingCandidate.getOnboardingEmailSent().getId();
-//            final String offerLetterStatusId = onboardingCandidate.getOfferLetterStatus()==null ? null : onboardingCandidate.getOfferLetterStatus().getId();
-//            final String travelDateConfirmedId = onboardingCandidate.getTravelDateConfirmed()==null ? null : onboardingCandidate.getTravelDateConfirmed().getId();
-//            final String visaApprovedId = onboardingCandidate.getVisaApplicationApproved()==null ? null : onboardingCandidate.getVisaApplicationApproved().getId();
-//            final String visaApplicationSentId = onboardingCandidate.getVisaApplicationSent()==null ? null : onboardingCandidate.getVisaApplicationSent().getId();
-//            final String joinedId = onboardingCandidate.getJoined()== null ? null:onboardingCandidate.getJoined().getId();
-//            final String visaStampingDoneId = onboardingCandidate.getVisaStampingDone()==null ? null : onboardingCandidate.getVisaStampingDone().getId();
-//
-//            onboardingCandidate.setOnboardingStatus(dropDownMap.get(onboardingStatusId));
-//            onboardingCandidate.setOnboardingEmailSent(dropDownMap.get(emailSentId));
-//            onboardingCandidate.setOfferLetterStatus(dropDownMap.get(offerLetterStatusId));
-//            onboardingCandidate.setTravelDateConfirmed(dropDownMap.get(travelDateConfirmedId));
-//            onboardingCandidate.setVisaApplicationApproved(dropDownMap.get(visaApprovedId));
-//            onboardingCandidate.setVisaApplicationSent(dropDownMap.get(visaApplicationSentId));
-//            onboardingCandidate.setJoined(dropDownMap.get(joinedId));
-//            onboardingCandidate.setVisaStampingDone(dropDownMap.get(visaStampingDoneId));
+            final String onboardingStatusId = onboardingCandidate.getOnboardingStatus()==null ? null : onboardingCandidate.getOnboardingStatus().getId();
+            final String emailSentId = onboardingCandidate.getOnboardingEmailSent()==null ? null : onboardingCandidate.getOnboardingEmailSent().getId();
+            final String offerLetterStatusId = onboardingCandidate.getOfferLetterStatus()==null ? null : onboardingCandidate.getOfferLetterStatus().getId();
+            final String travelDateConfirmedId = onboardingCandidate.getTravelDateConfirmed()==null ? null : onboardingCandidate.getTravelDateConfirmed().getId();
+            final String visaApprovedId = onboardingCandidate.getVisaApplicationApproved()==null ? null : onboardingCandidate.getVisaApplicationApproved().getId();
+            final String visaApplicationSentId = onboardingCandidate.getVisaApplicationSent()==null ? null : onboardingCandidate.getVisaApplicationSent().getId();
+            final String joinedId = onboardingCandidate.getJoined()== null ? null:onboardingCandidate.getJoined().getId();
+            final String visaStampingDoneId = onboardingCandidate.getVisaStampingDone()==null ? null : onboardingCandidate.getVisaStampingDone().getId();
+
+            onboardingCandidate.setOnboardingStatus(dropDownMap.get(onboardingStatusId));
+            onboardingCandidate.setOnboardingEmailSent(dropDownMap.get(emailSentId));
+            onboardingCandidate.setOfferLetterStatus(dropDownMap.get(offerLetterStatusId));
+            onboardingCandidate.setTravelDateConfirmed(dropDownMap.get(travelDateConfirmedId));
+            onboardingCandidate.setVisaApplicationApproved(dropDownMap.get(visaApprovedId));
+            onboardingCandidate.setVisaApplicationSent(dropDownMap.get(visaApplicationSentId));
+            onboardingCandidate.setJoined(dropDownMap.get(joinedId));
+            onboardingCandidate.setVisaStampingDone(dropDownMap.get(visaStampingDoneId));
         }
         
-        private static Map<String, DropDown> createDropdownMap(List<DropDown> dropdownList){
+        static Map<String, DropDown> createDropdownMap(List<DropDown> dropdownList){
             Map<String, DropDown> dropDownMap = dropdownList.parallelStream()
                 .collect(Collectors.toMap(DropDown::getId,Function.identity(),(v1,v2)->v1));
             return dropDownMap;
@@ -74,26 +74,15 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
 
     @Override
     public OnboardingCandidate getOnboardingCandidateById(String id){
-//         OnboardingCandidate onboardingCandidate = onboardingCandidateRepository.findByIdAndDeletedFalse(id);
-//         List<DropDown> dropdownList = genericModuleRestClient.getDropdownList();
-//
-//         if(onboardingCandidate==null || dropdownList==null) return null;
-//
-//         Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap(dropdownList);
-//         InnerMethods.setDropdowns(onboardingCandidate, dropdownMap);
-//
-//        return onboardingCandidate;
+         OnboardingCandidate onboardingCandidate = onboardingCandidateRepository.findByIdAndDeletedFalse(id);
+         List<DropDown> dropdownList = genericModuleRestClient.getDropdownList();
 
+         if(onboardingCandidate==null || dropdownList==null) return null;
 
+         Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap(dropdownList);
+         InnerMethods.setDropdowns(onboardingCandidate, dropdownMap);
 
-        Optional<OnboardingCandidate> findById = onboardingCandidateRepository.findById(id);
-        if (findById.isPresent()) {
-            OnboardingCandidate onboardingCandidate = findById.get();
-            if (onboardingCandidate.getDeleted()==false)
-                return onboardingCandidate;
-
-        }
-        return null;
+        return onboardingCandidate;
     }
 
     @Override
@@ -153,12 +142,13 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
     
         List<OnboardingCandidate> onboardingCandidates = mongoTemplate.find(query, OnboardingCandidate.class);
         List<DropDown> dropdownList = genericModuleRestClient.getDropdownList();
-    
+
         if(dropdownList == null) return null;
-    
+
         Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap(dropdownList);
-        
-        onboardingCandidates.parallelStream().forEach(OC -> InnerMethods.setDropdowns(OC,dropdownMap));
+
+          onboardingCandidates.parallelStream().forEach(OC -> InnerMethods.setDropdowns(OC,dropdownMap));
+
         return onboardingCandidates;
     }
     @Override

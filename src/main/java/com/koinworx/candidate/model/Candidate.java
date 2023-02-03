@@ -17,7 +17,6 @@ import java.util.List;
 
 @Document(collection = "candidate")
 @Data
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @JsonValidated

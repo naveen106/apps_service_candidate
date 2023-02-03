@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 
 @AllArgsConstructor
@@ -16,19 +17,19 @@ public class Requirement {
   private String requirementName;
   private String description;
   private String date;
-  private String requirementType;
+  private DropDown requirementType;
   private String client;
   private String endClient;
   private String clientSideOwner;
-  private ArrayList<String> skillSet;
+  private List<DropDown> skillSet;
   private Integer noOfExperience;
-  private String country;
+  private DropDown country;
   private String city;
   private Integer noOfPosition;
   private String budget;
-  private String currency;
-  private String severity;
-  private String status;
+  private DropDown currency;
+  private DropDown severity;
+  private DropDown status;
   private String owner;
   private LocalDate createdDate;
   private Integer createdBy;
