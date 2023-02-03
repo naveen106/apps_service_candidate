@@ -12,4 +12,6 @@ public interface ID_GeneratorRepository extends MongoRepository<ID_Generator, St
   Boolean existsByIdAndDeletedFalse(String id);
   
   ID_Generator findByFieldNameAndDeletedFalse(String fieldName);
+  
+  Boolean existsByFieldNameAndDeletedFalse(String fieldName);
 }

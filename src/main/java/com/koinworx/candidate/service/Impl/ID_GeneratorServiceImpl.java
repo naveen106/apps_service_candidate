@@ -1,5 +1,6 @@
 package com.koinworx.candidate.service.Impl;
 
+import com.koinworx.candidate.model.Constants;
 import com.koinworx.candidate.model.ID_Generator;
 import com.koinworx.candidate.repository.ID_GeneratorRepository;
 import com.koinworx.candidate.service.Id_GeneratorService;
@@ -19,26 +20,33 @@ public class ID_GeneratorServiceImpl implements Id_GeneratorService {
   @Autowired
   MongoTemplate mongoTemplate;
   
+  private final String ID_GEN_ClassName = ID_Generator.class.getSimpleName();
+  
   @Override
   public ID_Generator addIdGenerator(ID_Generator id_generator){
     //to avoid duplicacy, I will give only those id_generator objects who are not in databasee already,
     // using Hashset (after getting all class name from different modules)
-    if(id_generator==null)return null;
-//    Query query = new Query(Criteria.where(ID_Generator.Fields.fieldName).is(id_generator.getFieldName()));
-//    long count = mongoTemplate.count(query,ID_Generator.class);
-//    if(count == 0){
-//      id_generator.setId(id_generator.getIdPrefix()+(id_generator.getCurrentNum()+1));
-//      return id_generatorRepository.insert(id_generator);
-//    }
-    final String fieldName = id_generator.getClass().getSimpleName();
-    ID_Generator id_generator1 = findByFieldName(fieldName);
-
-    if(id_generator1==null)
-      return null;
-
-    final String finalId = id_generator1.getIdPrefix()+getCurrentNumber(id_generator);
-    id_generator.setId(finalId);
+    if(id_generator==null) return null;
+    
+ 
+    ID_Generator id_generator1 = id_generatorRepository.findByFieldNameAndDeletedFalse(ID_GEN_ClassName);
+    
+    if(id_generator1==null){
+      if(id_generator.getFieldName().equals(ID_GEN_ClassName)) //if what they are adding is for ID_Generator itself
+        return setAndSaveDefaultValues(id_generator);
+      else
+        id_generator1 = setAndSaveDefaultValues(); //otherwise set default values for this before adding any new document.
+    }
+  
+    //set the document ID
+    id_generator.setId(id_generator1.getIdPrefix()+(id_generator1.getCurrentNum()+1));
+    
+    //increase the count(currentNum) because a new ID_Generator document is being added.
+    increaseCurrentNum();
+    
+    //return the added document
     return id_generatorRepository.insert(id_generator);
+    
   }
   
   @Override
@@ -78,5 +86,31 @@ public class ID_GeneratorServiceImpl implements Id_GeneratorService {
     return id_generator != null ? id_generator.getCurrentNum() : null;
   }
   
+  private ID_Generator setAndSaveDefaultValues(){
+    ID_Generator id_generator = new ID_Generator();
+    id_generator.setId(Constants.defaultIDGeneratorIdPrefix + 1);
+    id_generator.setFieldName(id_generator.getClass().getSimpleName());
+    id_generator.setCurrentNum(1L);
+    id_generator.setIdPrefix(Constants.defaultIDGeneratorIdPrefix);
+    id_generator.setDescription("for ID_Generator");
+    return mongoTemplate.insert(id_generator);
+  }
   
+  private ID_Generator setAndSaveDefaultValues(ID_Generator id_generator){
+    final String fieldName = id_generator.getFieldName();
+    
+    id_generator.setId(id_generator.getIdPrefix()+id_generator.getCurrentNum()+1);
+    id_generator.setCurrentNum(id_generator.getCurrentNum()+1);
+    return id_generatorRepository.insert(id_generator);
+  }
+  
+  private void increaseCurrentNum(){
+    Criteria criteria1 = Criteria.where(ID_Generator.Fields.deleted).is(false);
+    Criteria criteria2 = Criteria.where(ID_Generator.Fields.fieldName).is(ID_GEN_ClassName);
+    Criteria criteria  = new Criteria().andOperator(criteria1,criteria2);
+    Query query = new Query(criteria);
+    Update update = new Update().inc(ID_Generator.Fields.currentNum,1);
+    FindAndModifyOptions options = new FindAndModifyOptions().upsert(true).returnNew(true);
+    mongoTemplate.findAndModify(query,update,options,ID_Generator.class);
+  }
 }
