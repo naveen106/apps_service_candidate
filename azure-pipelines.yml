@@ -39,13 +39,13 @@ steps:
 
 - task: Docker@2
   inputs:
-    containerRegistry: 'koinworx_dockerhub_connection'
+    containerRegistry: 'koinworx_dokerhub-new-connection'
     command: 'login'
 
 - task: Docker@2
   inputs:
-    containerRegistry: 'koinworx_dockerhub_connection'
-    repository: 'suryavanshikoinworx/apps_front_repo'
+    containerRegistry: 'koinworx_dokerhub-new-connection'
+    repository: 'koinworx/koinworx-apps'
     command: 'buildAndPush'
     Dockerfile: '**/Dockerfile'
     tags: 'candidate-$(Build.BuildId)'
