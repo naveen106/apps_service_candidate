@@ -1,5 +1,6 @@
 package com.koinworx.candidate.model;
 
+////////////// DO NOT REMOVE ANY PROPERTY FROM HERE
 public interface Constants {
   String candidateSeqName = "CAN";  //prefix of Ids
   String candidateOnboardingSeqName = "CAND_ONBOARDING";
@@ -11,4 +12,5 @@ public interface Constants {
   String interviewSeqName = "INT";
   String modelPackageFullyQualifiedName = "com.koinworx.candidate.model";
   String defaultIDGeneratorIdPrefix = "ID_GEN";
+  String defaultIDGeneratorDescription = "for ID_GENARATOR";
 }

@@ -42,10 +42,9 @@ public class CandidateServiceImpl implements CandidateService {
 //		long lastSeqNumber = getCandidateSequenceNo();
 //		String id =  Constants.candidateSeqName + lastSeqNumber;  //prefix + sequenceNumber
 //		candidate.setId(id);
-		final String fieldName = candidate.getClass().getSimpleName();
-		ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
-		if(id_generator != null){
-			final String finalId = id_generator.getIdPrefix() + id_generatorService.getCurrentNumber(candidate);
+		final String className = candidate.getClass().getSimpleName();
+		String finalId = id_generatorService.generateId(className);
+		if (finalId != null) {
 			candidate.setId(finalId);
 			return candidateRepository.save(candidate);
 		}

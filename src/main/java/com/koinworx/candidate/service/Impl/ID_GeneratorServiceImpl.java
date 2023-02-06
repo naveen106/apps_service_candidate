@@ -3,14 +3,24 @@ package com.koinworx.candidate.service.Impl;
 import com.koinworx.candidate.model.Constants;
 import com.koinworx.candidate.model.ID_Generator;
 import com.koinworx.candidate.repository.ID_GeneratorRepository;
+import com.koinworx.candidate.service.GenericModuleRestClient;
 import com.koinworx.candidate.service.Id_GeneratorService;
+import com.koinworx.candidate.service.RequirementModuleRestClientService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.config.BeanDefinition;
+import org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider;
+import org.springframework.core.type.filter.AssignableTypeFilter;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 
 @Service
 public class ID_GeneratorServiceImpl implements Id_GeneratorService {
@@ -20,7 +30,37 @@ public class ID_GeneratorServiceImpl implements Id_GeneratorService {
   @Autowired
   MongoTemplate mongoTemplate;
   
+  @Autowired
+  GenericModuleRestClient genericModuleRestClientService;
+  
+  @Autowired
+  RequirementModuleRestClientService requirementModuleRestClientService;
   private final String ID_GEN_ClassName = ID_Generator.class.getSimpleName();
+  
+  @Override
+  public Set<String> getAllFieldNames(){
+    Set<String> modelClassesOfCandidate = getFieldNamesForCandidateModule();
+    List<String> modelClassesOfGeneric = genericModuleRestClientService.getModelPackageClassesList();
+    List<String> modelClassesOfRequirement = requirementModuleRestClientService.getModelPackageClassesList();
+  
+    Set<String> allClassesCombined = new HashSet<>(modelClassesOfCandidate);
+//
+//    System.out.println("\n\n=======================================================================================================================================\n\n");
+//    System.out.println("\n\n"+"generic "+modelClassesOfGeneric+"\n\n");
+//    System.out.println("\n\n"+"candidate "+modelClassesOfCandidate+"\n\n");
+//    System.out.println("\n\n"+"requirement "+modelClassesOfRequirement+"\n\n");
+//
+    allClassesCombined.addAll(modelClassesOfGeneric);
+    allClassesCombined.addAll(modelClassesOfRequirement);
+    
+    Query query = new Query();
+    query.fields().include(ID_Generator.Fields.fieldName);
+    
+    List<ID_Generator> list = mongoTemplate.find(query,ID_Generator.class);
+    list.parallelStream().forEach(id_generator -> allClassesCombined.remove(id_generator.getFieldName()));
+    
+    return allClassesCombined;
+  }
   
   @Override
   public ID_Generator addIdGenerator(ID_Generator id_generator){
@@ -69,30 +109,45 @@ public class ID_GeneratorServiceImpl implements Id_GeneratorService {
   }
   
   @Override
-  public <T> Long getCurrentNumber(T generic) {
+  public String generateId(String fieldName) {
     
     final long increaseBy = 1;
-    Criteria criteria1 = Criteria.where(ID_Generator.Fields.fieldName).is(generic.getClass().getSimpleName());
+    Criteria criteria1 = Criteria.where(ID_Generator.Fields.fieldName).is(fieldName);
     Criteria criteria2 = Criteria.where(ID_Generator.Fields.deleted).is(false);
     Criteria criteria = new Criteria().andOperator(criteria1, criteria2);
     
     Query query = new Query(criteria);
     
     Update update = new Update().inc(ID_Generator.Fields.currentNum,increaseBy);
-    FindAndModifyOptions options = new FindAndModifyOptions();
-    options.upsert(true);
-    options.returnNew(true);
+    FindAndModifyOptions options = new FindAndModifyOptions().returnNew(true);
+    
     ID_Generator id_generator = mongoTemplate.findAndModify(query,update,options, ID_Generator.class);
-    return id_generator != null ? id_generator.getCurrentNum() : null;
+    return id_generator != null ? (id_generator.getIdPrefix()+id_generator.getCurrentNum()) : null;
   }
   
+  private HashSet<String> getFieldNamesForCandidateModule(){
+    ClassPathScanningCandidateComponentProvider provider = new ClassPathScanningCandidateComponentProvider(false);
+    provider.addIncludeFilter(new AssignableTypeFilter(Object.class));
+  
+    Set<BeanDefinition> components = provider.findCandidateComponents(Constants.modelPackageFullyQualifiedName);
+    HashSet<String> classNames = new HashSet<>();
+  
+    for(BeanDefinition component : components) {
+      String fullyQualifiedClassName = component.getBeanClassName();
+      String className = Objects.requireNonNull(fullyQualifiedClassName).substring(fullyQualifiedClassName.lastIndexOf(".") + 1);
+      //dollar sign in class name represents that there is an inner class on the right side of $ sign.
+      if(!className.contains("$"))
+        classNames.add(className);
+    }
+    return classNames;
+  }
   private ID_Generator setAndSaveDefaultValues(){
     ID_Generator id_generator = new ID_Generator();
     id_generator.setId(Constants.defaultIDGeneratorIdPrefix + 1);
     id_generator.setFieldName(id_generator.getClass().getSimpleName());
     id_generator.setCurrentNum(1L);
     id_generator.setIdPrefix(Constants.defaultIDGeneratorIdPrefix);
-    id_generator.setDescription("for ID_Generator");
+    id_generator.setDescription(Constants.defaultIDGeneratorDescription);
     return mongoTemplate.insert(id_generator);
   }
   
@@ -113,4 +168,5 @@ public class ID_GeneratorServiceImpl implements Id_GeneratorService {
     FindAndModifyOptions options = new FindAndModifyOptions().upsert(true).returnNew(true);
     mongoTemplate.findAndModify(query,update,options,ID_Generator.class);
   }
+  
 }

@@ -8,15 +8,26 @@ import org.springframework.web.reactive.function.client.WebClient;
 import java.util.List;
 @Service
 public class GenericModuleRestClientServiceImpl implements GenericModuleRestClient {
-   private final String baseUrl = "http://koinworxGeneric:8080/dropdown";
-
+    private final String baseUrl = "http://koinworxGeneric:8080";
     private final WebClient webClient = WebClient.create(baseUrl);
     @Override
     public List<DropDown> getDropdownList() {
         return webClient.get()
-                .uri("/list")
+                .uri("/dropdown/list")
                 .retrieve()
                 .bodyToFlux(DropDown.class)
                 .collectList().block();
+    }
+
+    @Override
+    public List<String> getModelPackageClassesList() {
+        return webClient.get()
+            .uri("/idSequence/generic/getFieldNames")
+            .retrieve()
+            .bodyToMono(List.class)
+            .flatMapIterable(list -> (List<String>)list)
+            .map(o -> o)
+            .collectList()
+            .block();
     }
 }

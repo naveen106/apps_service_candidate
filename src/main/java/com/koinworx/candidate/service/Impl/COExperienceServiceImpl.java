@@ -4,7 +4,7 @@ import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.COExperienceRepository;
 import com.koinworx.candidate.service.COExperienceService;
 import com.koinworx.candidate.service.FileService;
-import org.springframework.beans.BeanUtils;
+import com.koinworx.candidate.service.Id_GeneratorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoOperations;
@@ -13,10 +13,9 @@ import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Objects;
-import java.util.Optional;
 
 @Service
 public class COExperienceServiceImpl implements COExperienceService {
@@ -25,6 +24,8 @@ public class COExperienceServiceImpl implements COExperienceService {
   @Autowired
   MongoOperations mongoOperations;
   @Autowired
+  Id_GeneratorService id_generatorService;
+  @Autowired
   FileService fileService;
   @Override
   public void saveExperience(CandidateOnboarding co, ArrayList<MultipartFile> expFileList) throws IOException {
@@ -32,6 +33,7 @@ public class COExperienceServiceImpl implements COExperienceService {
     ArrayList<COExperience> experiences = co.getExpList();
     //if there is no experience provided with candidate details, return same object
     if(experiences == null) return;
+    
     addExpCertificates(co, expFileList);
   
     experiences.stream()
@@ -60,10 +62,29 @@ public class COExperienceServiceImpl implements COExperienceService {
   }
   
   private COExperience setIdAndSave(COExperience coExp){
-    final long idSuffix = getCOExpSequenceNo();
-    final String id = Constants.COExpSeqName + idSuffix;
-    coExp.setId(id);
-    return coExpRepo.save(coExp);
+//    final long idSuffix = getCOExpSequenceNo();
+//    final String id = Constants.COExpSeqName + idSuffix;
+//    coExp.setId(id);
+//    return coExpRepo.save(coExp);
+  
+    final String className = coExp.getClass().getSimpleName();
+    final String finalId = id_generatorService.generateId(className);
+    if (finalId!=null) {
+      coExp.setId(finalId);
+      return coExpRepo.insert(coExp);
+    }
+    return null;
+    
+//    final String fieldName = coExp.getClass().getSimpleName();
+//    ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
+//
+//    //if id_generator exist for Candidate in db.
+//    if(id_generator != null){
+//      final String finalId = id_generator.getIdPrefix() + id_generatorService.getCurrentNumber(coExp);
+//      coExp.setId(finalId);
+//      return coExpRepo.insert(coExp);
+//    }
+//    return null;
   }
   
   public long getCOExpSequenceNo() {
