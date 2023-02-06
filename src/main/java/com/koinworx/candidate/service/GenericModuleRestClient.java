@@ -5,7 +5,6 @@ import com.koinworx.candidate.model.DropDown;
 import java.util.List;
 
 public interface GenericModuleRestClient {
-    List<DropDown> getDropdownList();
-  
-  List<String> getModelPackageClassesList();
+  List<DropDown> getDropdownList();
+  String generateId(String fieldName);
 }

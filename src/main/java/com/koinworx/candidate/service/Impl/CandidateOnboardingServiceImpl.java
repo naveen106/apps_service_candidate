@@ -1,10 +1,11 @@
 package com.koinworx.candidate.service.Impl;
 
+import com.koinworx.candidate.config.Constants;
 import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.CandidateOnboardingRepository;
 import com.koinworx.candidate.service.CandidateOnboardingService;
 import com.koinworx.candidate.service.FileService;
-import com.koinworx.candidate.service.Id_GeneratorService;
+import com.koinworx.candidate.service.GenericModuleRestClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoOperations;
@@ -24,10 +25,8 @@ import java.util.Map;
 
 @Service
 public class CandidateOnboardingServiceImpl implements CandidateOnboardingService {
-  
   @Autowired
-  Id_GeneratorService id_generatorService;
-  
+  GenericModuleRestClient genericModuleRestClient;
   @Autowired
   CandidateOnboardingRepository coRepo;
   @Autowired
@@ -97,8 +96,8 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
 //    final long idsuffix = getCandidateOnboardingSequenceNo();
 //    final String id = Constants.candidateOnboardingSeqName + idsuffix;
     //co.setId(id);
-    final String className = co.getClass().getSimpleName();
-    final String finalId = id_generatorService.generateId(className);
+    
+    final String finalId = genericModuleRestClient.generateId(co.getClass().getSimpleName());
     if (finalId!=null) {
       co.setId(finalId);
       return true;

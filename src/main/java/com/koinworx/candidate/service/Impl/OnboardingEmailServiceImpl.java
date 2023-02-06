@@ -4,8 +4,6 @@ import com.koinworx.candidate.model.OnboardingEmail;
 import com.koinworx.candidate.repository.OnboardingEmailRepository;
 import com.koinworx.candidate.service.OnboardingEmailService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.mail.MailException;
-import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
@@ -41,8 +39,7 @@ public class OnboardingEmailServiceImpl implements OnboardingEmailService{
 
     }
     @Override
-    public OnboardingEmail saveEmail(OnboardingEmail onboardingEmail1)
-    {
+    public OnboardingEmail saveEmail(OnboardingEmail onboardingEmail1){
         return Emailrepository.save(onboardingEmail1);
     }
 

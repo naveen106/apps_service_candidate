@@ -1,9 +1,9 @@
 package com.koinworx.candidate.service.Impl;
 
+import com.koinworx.candidate.config.Constants;
 import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.OnboardingCandidateRepository;
 import com.koinworx.candidate.service.GenericModuleRestClient;
-import com.koinworx.candidate.service.Id_GeneratorService;
 import com.koinworx.candidate.service.OnboardingCandidateService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
@@ -67,18 +67,10 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
 
     @Autowired
     private MongoTemplate mongoTemplate;
-
-    @Autowired
-    Id_GeneratorService id_generatorService;
+    
     @Override
     public OnboardingCandidate saveOnboardingCandidate(OnboardingCandidate onboardingCandidate){
-//        long lastSeqNumber = getOnboardingCandidateSequenceNo();
-//        String id =  Constants.onboardingCandidateSeqName + lastSeqNumber;  //prefix + sequenceNumber
-//        onboardingCandidate.setId(id);
-//        return onboardingCandidateRepository.save(onboardingCandidate);
-    
-        final String className = onboardingCandidate.getClass().getSimpleName();
-        final String finalId = id_generatorService.generateId(className);
+        final String finalId = genericModuleRestClient.generateId(onboardingCandidate.getClass().getSimpleName());
         if (finalId!=null) {
             onboardingCandidate.setId(finalId);
             return onboardingCandidateRepository.save(onboardingCandidate);

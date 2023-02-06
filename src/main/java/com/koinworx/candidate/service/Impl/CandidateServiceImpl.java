@@ -1,9 +1,10 @@
 package com.koinworx.candidate.service.Impl;
 
+import com.koinworx.candidate.config.Constants;
 import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.CandidateRepository;
 import com.koinworx.candidate.service.CandidateService;
-import com.koinworx.candidate.service.Id_GeneratorService;
+import com.koinworx.candidate.service.GenericModuleRestClient;
 import com.koinworx.candidate.service.RequirementModuleRestClientService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -35,15 +36,11 @@ public class CandidateServiceImpl implements CandidateService {
 	RequirementModuleRestClientService requirementModuleRestClientService;
 	
 	@Autowired
-	Id_GeneratorService id_generatorService;
+	GenericModuleRestClient genericModuleRestClient;
 	
 	@Override
 	public Candidate saveCandidate(Candidate candidate){
-//		long lastSeqNumber = getCandidateSequenceNo();
-//		String id =  Constants.candidateSeqName + lastSeqNumber;  //prefix + sequenceNumber
-//		candidate.setId(id);
-		final String className = candidate.getClass().getSimpleName();
-		String finalId = id_generatorService.generateId(className);
+		final String finalId = genericModuleRestClient.generateId(candidate.getClass().getSimpleName());
 		if (finalId != null) {
 			candidate.setId(finalId);
 			return candidateRepository.save(candidate);
@@ -84,21 +81,7 @@ public class CandidateServiceImpl implements CandidateService {
 				proposedCandidates.stream().noneMatch(pc->pc.getCandidateId().equals(candidate.getId()))
 				|| proposedCandidates.stream().anyMatch(pc->pc.getCandidateId().equals(candidate.getId()) && !pc.getRequirementId().equals(reqId))
 		).collect(Collectors.toList());
-		
-		
-		//same as above, but this also checks for null pointer exception.
-		
-//		return allCandidates.stream().filter(candidate ->
-//				Optional.ofNullable(candidate.getId())
-//						.map(id -> proposedCandidates.stream().noneMatch(pc -> pc.getCandidateId().equals(id)))
-//						.orElse(false)
-//						|| proposedCandidates.stream().anyMatch(pc ->
-//						Optional.ofNullable(pc.getCandidateId())
-//								.map(pcId -> pcId.equals(candidate.getId()) && !pc.getRequirementId().equals(reqId))
-//								.orElse(false)
-//				)
-//		).collect(Collectors.toList());
-//
+
 	
 	}
 	

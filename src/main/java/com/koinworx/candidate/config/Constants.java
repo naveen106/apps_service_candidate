@@ -1,4 +1,4 @@
-package com.koinworx.candidate.model;
+package com.koinworx.candidate.config;
 
 ////////////// DO NOT REMOVE ANY PROPERTY FROM HERE
 public interface Constants {
