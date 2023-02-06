@@ -21,14 +21,11 @@ public class GenericModuleRestClientServiceImpl implements GenericModuleRestClie
     }
     
     @Override
-    public List<String> getModelPackageClassesList() {
+    public String generateId(String fieldName){
         return webClient.get()
-            .uri("/idSequence/generic/getFieldNames")
+            .uri("/idSequence/generateId/{fieldName}",fieldName)
             .retrieve()
-            .bodyToMono(List.class)
-            .flatMapIterable(list -> (List<String>)list)
-            .map(o -> o)
-            .collectList()
+            .bodyToMono(String.class)
             .block();
     }
 }

@@ -1,10 +1,11 @@
 package com.koinworx.candidate.service.Impl;
 
+import com.koinworx.candidate.config.Constants;
 import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.COEducationRepository;
 import com.koinworx.candidate.service.COEducationService;
 import com.koinworx.candidate.service.FileService;
-import com.koinworx.candidate.service.Id_GeneratorService;
+import com.koinworx.candidate.service.GenericModuleRestClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoOperations;
@@ -28,7 +29,7 @@ public class COEducationServiceImpl implements COEducationService {
   FileService fileService;
   
   @Autowired
-  Id_GeneratorService id_generatorService;
+  GenericModuleRestClient genericModuleRestClient;
   
   @Override
   public void saveEducation(CandidateOnboarding co, ArrayList<MultipartFile> eduFileList) throws IOException {
@@ -65,12 +66,7 @@ public class COEducationServiceImpl implements COEducationService {
   }
   
   private COEducation setIdAndSave(COEducation coEdu){
-//    final long idSuffix = getCOEduSeqNum();
-//    final String id = Constants.COEduSeqName + idSuffix;
-//    coEdu.setId(id);
-//    return coEduRepo.save(coEdu);
-    final String className = coEdu.getClass().getSimpleName();
-    final String finalId = id_generatorService.generateId(className);
+    final String finalId = genericModuleRestClient.generateId(coEdu.getClass().getSimpleName());
     if (finalId!=null) {
       coEdu.setId(finalId);
       return coEduRepo.insert(coEdu);
