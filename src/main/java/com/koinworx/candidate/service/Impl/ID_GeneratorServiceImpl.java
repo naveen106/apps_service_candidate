@@ -64,10 +64,8 @@ public class ID_GeneratorServiceImpl implements Id_GeneratorService {
   
   @Override
   public ID_Generator addIdGenerator(ID_Generator id_generator){
-    //to avoid duplicacy, I will give only those id_generator objects who are not in databasee already,
-    // using Hashset (after getting all class name from different modules)
-    if(id_generator==null) return null;
     
+    if(id_generator==null) return null;
  
     ID_Generator id_generator1 = id_generatorRepository.findByFieldNameAndDeletedFalse(ID_GEN_ClassName);
     
