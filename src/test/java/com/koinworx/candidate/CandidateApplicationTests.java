@@ -1,7 +1,7 @@
 package com.koinworx.candidate;
 
 import com.koinworx.candidate.model.Candidate;
-import com.koinworx.candidate.model.DropDown;
+import com.koinworx.candidate.helper.DropDown;
 import com.koinworx.candidate.repository.CandidateRepository;
 import com.koinworx.candidate.service.CandidateService;
 import org.junit.Test;

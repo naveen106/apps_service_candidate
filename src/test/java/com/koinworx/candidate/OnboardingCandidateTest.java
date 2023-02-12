@@ -1,6 +1,6 @@
 package com.koinworx.candidate;
 
-import com.koinworx.candidate.model.DropDown;
+import com.koinworx.candidate.helper.DropDown;
 import com.koinworx.candidate.model.OnboardingCandidate;
 import com.koinworx.candidate.repository.OnboardingCandidateRepository;
 import com.koinworx.candidate.service.OnboardingCandidateService;

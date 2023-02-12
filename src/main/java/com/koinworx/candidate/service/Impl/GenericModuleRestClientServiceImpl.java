@@ -1,6 +1,6 @@
 package com.koinworx.candidate.service.Impl;
 
-import com.koinworx.candidate.model.DropDown;
+import com.koinworx.candidate.helper.DropDown;
 import com.koinworx.candidate.service.GenericModuleRestClient;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;

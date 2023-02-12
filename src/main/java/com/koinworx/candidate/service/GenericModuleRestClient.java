@@ -1,6 +1,6 @@
 package com.koinworx.candidate.service;
 
-import com.koinworx.candidate.model.DropDown;
+import com.koinworx.candidate.helper.DropDown;
 
 import java.util.List;
 

@@ -1,6 +1,7 @@
 package com.koinworx.candidate.service.Impl;
 
 import com.koinworx.candidate.config.Constants;
+import com.koinworx.candidate.helper.ProposeCandidate;
 import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.CandidateRepository;
 import com.koinworx.candidate.service.CandidateService;

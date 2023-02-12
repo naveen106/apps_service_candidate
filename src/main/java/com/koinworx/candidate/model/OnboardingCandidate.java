@@ -1,5 +1,6 @@
 package com.koinworx.candidate.model;
 
+import com.koinworx.candidate.helper.DropDown;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

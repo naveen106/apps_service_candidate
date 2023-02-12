@@ -1,6 +1,6 @@
 package com.koinworx.candidate.service;
 
-import com.koinworx.candidate.model.ProposeCandidate;
+import com.koinworx.candidate.helper.ProposeCandidate;
 import com.koinworx.candidate.model.Requirement;
 
 import java.util.List;
