@@ -1,7 +1,6 @@
 package com.koinworx.candidate.service.Impl;
 
-import com.koinworx.candidate.controller.CandidateController;
-import com.koinworx.candidate.model.LoadFile;
+import com.koinworx.candidate.helper.LoadFile;
 import com.koinworx.candidate.service.FileService;
 import com.mongodb.BasicDBObject;
 import com.mongodb.DBObject;
@@ -15,7 +14,6 @@ import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.gridfs.GridFsOperations;
 import org.springframework.data.mongodb.gridfs.GridFsTemplate;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;

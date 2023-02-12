@@ -4,7 +4,7 @@ import java.io.IOException;
 
 import org.springframework.web.multipart.MultipartFile;
 
-import com.koinworx.candidate.model.LoadFile;
+import com.koinworx.candidate.helper.LoadFile;
 
 public interface FileService {
 

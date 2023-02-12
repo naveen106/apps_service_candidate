@@ -4,7 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.koinworx.candidate.exception.ErrorDetails;
 import com.koinworx.candidate.model.Candidate;
-import com.koinworx.candidate.model.DropDown;
+import com.koinworx.candidate.helper.DropDown;
 import com.koinworx.candidate.model.Requirement;
 import com.koinworx.candidate.repository.CandidateRepository;
 import com.koinworx.candidate.service.CandidateService;

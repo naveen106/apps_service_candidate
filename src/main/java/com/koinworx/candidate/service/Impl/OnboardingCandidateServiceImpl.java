@@ -1,6 +1,7 @@
 package com.koinworx.candidate.service.Impl;
 
 import com.koinworx.candidate.config.Constants;
+import com.koinworx.candidate.helper.DropDown;
 import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.OnboardingCandidateRepository;
 import com.koinworx.candidate.service.GenericModuleRestClient;
@@ -30,7 +31,7 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
     
 //        @Autowired
 //        static GenericModuleRestClient  genericModuleRestClient;
-        private static void setDropdowns(OnboardingCandidate onboardingCandidate, Map<String,DropDown>dropDownMap){
+        private static void setDropdowns(OnboardingCandidate onboardingCandidate, Map<String, DropDown>dropDownMap){
             if(dropDownMap==null || onboardingCandidate == null)return;
             
             final String onboardingStatusId = onboardingCandidate.getOnboardingStatus()==null ? null : onboardingCandidate.getOnboardingStatus().getId();
