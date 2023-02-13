@@ -66,7 +66,7 @@ public class OnboardingCandidateController {
 
     @GetMapping("/search_firstName/{firstName}/{requirementId}")
     public List<OnboardingCandidate> getOnboardingCandidateByFirstName(@PathVariable("firstName") String firstName,@PathVariable("requirementId") String requirementId) {
-       // List list =  restTemplate.getForObject(
+        // List list =  restTemplate.getForObject(
               //  "http://localhost:8083/proposed/search_firstName/"+firstName,List.class);
       //  return list;
         return onboardingCandidateService.getOnboardingCandidateFirstName(firstName,requirementId);

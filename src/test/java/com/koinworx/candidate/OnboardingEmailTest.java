@@ -15,6 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
+import java.util.Date;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -38,13 +39,17 @@ public class OnboardingEmailTest {
         onboardingEmail.setBcc("test@gmail.com");
         onboardingEmail.setSubject("welcome to koinworx");
         onboardingEmail.setLink("www.koinworx.com");
-
+        onboardingEmail.setCreatedDate("10-01-2023");
+        onboardingEmail.setCreatedBy(1);
+        onboardingEmail.setUpdatedDate(new Date(2022-11-22));
+        onboardingEmail.setUpdatedBy(2);
+        onboardingEmail.setDeleted(false);
         when(repository.save(onboardingEmail)).thenReturn(onboardingEmail);
         assertEquals(onboardingEmail,service.saveEmail(onboardingEmail));
     }
     @Test
     public void sendEmailTest(){
-        when(repository.findAll()).thenReturn(Stream.of(new OnboardingEmail("koinworxbv@gmail.com","koinworxbv@gmail.com","koinworxbv@gmail.com","test","test","www.koinworx.com",null,null,null,null,null,true)).collect(Collectors.toList()));
+        when(repository.findAll()).thenReturn(Stream.of(new OnboardingEmail("koinworxbv@gmail.com","koinworxbv@gmail.com","koinworxbv@gmail.com","test","test","www.koinworx.com","19-01-2022",1,new Date(19-01-2022),new Date(19-01-2022),2,false)).collect(Collectors.toList()));
         Assert.assertTrue(ResponseEntity.ok("mail has been sent successfully").hasBody());
     }
 

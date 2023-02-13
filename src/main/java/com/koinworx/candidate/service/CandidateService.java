@@ -16,8 +16,6 @@ public interface CandidateService {
 
 	public Candidate getCandidate(String id);
 	
-	
-	
 	public List<Candidate> getCandidateByFirstName(String firstName);
 	
 	List<Candidate>getNonProposedCandidates(String reqId, String candidateName);

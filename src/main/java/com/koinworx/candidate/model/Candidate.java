@@ -73,7 +73,7 @@ public class Candidate {
 	//@NotNull(message = "Application In Process With Any Company should not be null")
 	private String applicationInProcessWithAnyCompany;
 	private String fileId;
-	
+
 	private String createdDate;
 	private Integer createdBy;
 	private Date updatedDate;

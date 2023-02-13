@@ -90,14 +90,15 @@ public class CandidateServiceImpl implements CandidateService {
 	public List<Requirement> getRequirements(String requirementName, String candidateId) {
 			List<Requirement> requirements = requirementModuleRestClientService.retrieveRequirementsByName(requirementName);
 			List<ProposeCandidate> proposeCandidates = requirementModuleRestClientService.getProposeCandidate(candidateId);
-			
+			System.out.println(".....................requirement name"+requirements+"..................");
+			System.out.println(".........................proposeCandidate id"+proposeCandidates+"...............");
 			if(proposeCandidates == null || proposeCandidates.size() == 0)
 				return requirements;
-			
-			List<Requirement>filteredRequirements =  requirements.stream().filter(requirement ->
+
+			List<Requirement> filteredRequirements =  requirements.stream().filter(requirement ->
 					proposeCandidates.stream().noneMatch(pc->pc.getRequirementId().equals(requirement.getId()))
 			).collect(Collectors.toList());
-			
+		System.out.println(".....................requirement name"+filteredRequirements+"..................");
 			return filteredRequirements;
 	}
 	
