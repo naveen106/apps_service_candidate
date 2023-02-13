@@ -3,7 +3,6 @@ package com.koinworx.candidate.controller;
 import com.koinworx.candidate.model.Department;
 import com.koinworx.candidate.repository.DepartmentRepository;
 import com.koinworx.candidate.service.DepartmentService;
-import com.koinworx.candidate.service.Id_GeneratorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,8 +16,6 @@ public class DepartmentController {
     DepartmentRepository departmentRepository;
     @Autowired
     DepartmentService departmentService;
-    @Autowired
-    Id_GeneratorService id_generatorService;
 
     @GetMapping("/list")
     public List<Department> getAllDepartment(){

@@ -3,7 +3,7 @@ package com.koinworx.candidate.service.Impl;
 import com.koinworx.candidate.model.Designation;
 import com.koinworx.candidate.repository.DesignationRepository;
 import com.koinworx.candidate.service.DesignationService;
-import com.koinworx.candidate.service.Id_GeneratorService;
+import com.koinworx.candidate.service.GenericModuleRestClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
@@ -18,13 +18,13 @@ public class DesignationServiceImpl implements DesignationService {
     @Autowired
     DesignationRepository designationRepository;
     @Autowired
-    Id_GeneratorService id_generatorService;
+    GenericModuleRestClient genericModuleRestClient;
 
     @Override
     public Designation addDesignation(Designation designation) {
         if (designation == null)
             return null;
-        final String id = id_generatorService.generateId(designation.getClass().getSimpleName());
+        final String id = genericModuleRestClient.generateId(designation.getClass().getSimpleName());
         if (id != null) {
             designation.setId(id);
             return designationRepository.insert(designation);

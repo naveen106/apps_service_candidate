@@ -32,7 +32,7 @@ public class EmploymentTypeController {
     }
 
     @PostMapping("/add")
-    public void add(@RequestBody EmploymentType employmentType){
+    public void addEmploymentType(@RequestBody EmploymentType employmentType){
         employmentTypeService.addEmploymentType(employmentType);
     }
     @PutMapping("/update")

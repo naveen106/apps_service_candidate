@@ -2,9 +2,8 @@ package com.koinworx.candidate.service.Impl;
 
 import com.koinworx.candidate.model.EmploymentStatus;
 import com.koinworx.candidate.repository.EmploymentStatusRepository;
-import com.koinworx.candidate.repository.EmploymentTypeRepository;
 import com.koinworx.candidate.service.EmploymentStatusService;
-import com.koinworx.candidate.service.Id_GeneratorService;
+import com.koinworx.candidate.service.GenericModuleRestClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
@@ -21,12 +20,12 @@ public class EmploymentStatusServiceImpl implements EmploymentStatusService {
     EmploymentStatusRepository employmentStatusRepository;
 
     @Autowired
-    Id_GeneratorService id_generatorService;
+    GenericModuleRestClient genericModuleRestClient;
 
     @Override
     public EmploymentStatus addEmploymentStatus(EmploymentStatus employmentStatus){
         if(employmentStatus == null)return null;
-        final String id = id_generatorService.generateId(employmentStatus.getClass().getSimpleName());
+        final String id = genericModuleRestClient.generateId(employmentStatus.getClass().getSimpleName());
         if(id!=null) {
             employmentStatus.setId(id);
             return employmentStatusRepository.insert(employmentStatus);

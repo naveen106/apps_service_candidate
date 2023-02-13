@@ -3,7 +3,6 @@ package com.koinworx.candidate.controller;
 import com.koinworx.candidate.model.EmploymentStatus;
 import com.koinworx.candidate.repository.EmploymentStatusRepository;
 import com.koinworx.candidate.service.EmploymentStatusService;
-import com.koinworx.candidate.service.Id_GeneratorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,8 +16,6 @@ public class EmploymentStatusController {
     EmploymentStatusRepository employmentStatusRepository;
     @Autowired
     EmploymentStatusService employmentStatusService;
-    @Autowired
-    Id_GeneratorService id_generatorService;
 
     @GetMapping("/list")
     public List<EmploymentStatus> getAllEmploymentStatus(){
@@ -27,7 +24,6 @@ public class EmploymentStatusController {
 
     @GetMapping("/{id}")
     public EmploymentStatus getEmploymentStatus(@PathVariable("id") String id){
-        id_generatorService.getAllFieldNames();
         return employmentStatusRepository.findByIdAndDeletedFalse(id);
     }
 

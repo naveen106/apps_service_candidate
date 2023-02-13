@@ -3,7 +3,7 @@ package com.koinworx.candidate.service.Impl;
 import com.koinworx.candidate.model.Department;
 import com.koinworx.candidate.repository.DepartmentRepository;
 import com.koinworx.candidate.service.DepartmentService;
-import com.koinworx.candidate.service.Id_GeneratorService;
+import com.koinworx.candidate.service.GenericModuleRestClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
@@ -18,13 +18,13 @@ public class DepartmentServiceImpl implements DepartmentService {
     @Autowired
     DepartmentRepository departmentRepository;
     @Autowired
-    Id_GeneratorService id_generatorService;
+    GenericModuleRestClient genericModuleRestClient;
 
     @Override
     public Department addDepartment(Department department) {
         if (department == null)
             return null;
-        final String id = id_generatorService.generateId(department.getClass().getSimpleName());
+        final String id = genericModuleRestClient.generateId(department.getClass().getSimpleName());
         if (id != null) {
             department.setId(id);
             return departmentRepository.insert(department);

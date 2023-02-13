@@ -3,7 +3,6 @@ package com.koinworx.candidate.controller;
 import com.koinworx.candidate.model.Designation;
 import com.koinworx.candidate.repository.DesignationRepository;
 import com.koinworx.candidate.service.DesignationService;
-import com.koinworx.candidate.service.Id_GeneratorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,8 +16,6 @@ public class DesignationController {
     DesignationRepository designationRepository;
     @Autowired
     DesignationService designationService;
-    @Autowired
-    Id_GeneratorService id_generatorService;
 
     @GetMapping("/list")
     public List<Designation> getAllDesignation(){
@@ -27,7 +24,6 @@ public class DesignationController {
 
     @GetMapping("/{id}")
     public Designation getDesignation(@PathVariable("id") String id){
-        id_generatorService.getAllFieldNames();
         return designationRepository.findByIdAndDeletedFalse(id);
     }
 

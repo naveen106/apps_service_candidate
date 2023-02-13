@@ -27,12 +27,5 @@ public class GenericModuleRestClientServiceImpl implements GenericModuleRestClie
             .bodyToMono(String.class)
             .block();
     }
-    @Override
-    public String generateId(String fieldName) {
-        return webClient.get()
-                .uri("/idSequence/generateId/{fieldName}",fieldName)
-                .retrieve()
-                .bodyToMono(String.class)
-                .block();
-    }
+
 }
