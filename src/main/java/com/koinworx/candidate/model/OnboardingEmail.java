@@ -15,8 +15,6 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 public class OnboardingEmail{
-    @Id
-    private String id;
     @Email
     @NotNull(message = "You need to enter email in to")
     private String to;
