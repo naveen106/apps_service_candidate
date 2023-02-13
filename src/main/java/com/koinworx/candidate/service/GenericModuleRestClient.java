@@ -6,6 +6,6 @@ import java.util.List;
 
 public interface GenericModuleRestClient {
     List<DropDown> getDropdownList();
-  
+    String generateId(String fieldName);
   List<String> getModelPackageClassesList();
 }

@@ -58,8 +58,8 @@ public class OnboardingEmailServiceImpl implements OnboardingEmailService{
     public OnboardingEmail saveEmail(OnboardingEmail onboardingEmail1)
     {
         long lastSeqNumber = getOnboardingEmailSequenceNo();
-        String id =  Constants.onboardingEmailSeqName + lastSeqNumber;  //prefix + sequenceNumber
-        onboardingEmail1.setId(id);
+//        String id =  Constants.onboardingEmailSeqName + lastSeqNumber;  //prefix + sequenceNumber
+//        onboardingEmail1.setId(id);
         return Emailrepository.save(onboardingEmail1);
     }
     @Override

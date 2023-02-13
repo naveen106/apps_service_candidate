@@ -13,4 +13,5 @@ public interface Constants {
   String modelPackageFullyQualifiedName = "com.koinworx.candidate.model";
   String defaultIDGeneratorIdPrefix = "ID_GEN";
   String defaultIDGeneratorDescription = "for ID_GENARATOR";
+  String onboardingEmailSeqName="Onboarding_Email";
 }
