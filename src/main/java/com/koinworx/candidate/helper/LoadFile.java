@@ -1,4 +1,4 @@
-package com.koinworx.candidate.model;
+package com.koinworx.candidate.helper;
 
 import org.springframework.data.mongodb.core.mapping.Document;
 

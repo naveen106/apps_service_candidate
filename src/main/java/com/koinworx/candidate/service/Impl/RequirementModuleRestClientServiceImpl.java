@@ -1,6 +1,6 @@
 package com.koinworx.candidate.service.Impl;
 
-import com.koinworx.candidate.model.ProposeCandidate;
+import com.koinworx.candidate.helper.ProposeCandidate;
 import com.koinworx.candidate.model.Requirement;
 import com.koinworx.candidate.service.RequirementModuleRestClientService;
 import org.springframework.stereotype.Service;

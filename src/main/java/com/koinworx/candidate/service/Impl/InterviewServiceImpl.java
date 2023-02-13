@@ -1,10 +1,10 @@
 package com.koinworx.candidate.service.Impl;
 
-import com.koinworx.candidate.model.Constants;
+import com.koinworx.candidate.config.Constants;
 import com.koinworx.candidate.model.Interview;
 import com.koinworx.candidate.model.SequenceGenerator;
 import com.koinworx.candidate.repository.InterviewRepository;
-import com.koinworx.candidate.service.Id_GeneratorService;
+import com.koinworx.candidate.service.GenericModuleRestClient;
 import com.koinworx.candidate.service.InterviewService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
@@ -23,7 +23,7 @@ public class InterviewServiceImpl implements InterviewService {
     private InterviewRepository interviewRepository;
 
     @Autowired
-    Id_GeneratorService id_generatorService;
+    GenericModuleRestClient genericModuleRestClient;
     
     @Autowired
     private MongoOperations mongoOperations;
@@ -33,8 +33,7 @@ public class InterviewServiceImpl implements InterviewService {
 //        long lastSeqNumber = getInterviewSequenceNo();
 //        String id =  Constants.interviewSeqName + lastSeqNumber;  //prefix + sequenceNumber
 //        interview.setId(id);
-        final String className = interview.getClass().getSimpleName();
-        final String finalId = id_generatorService.generateId(className);
+        final String finalId = genericModuleRestClient.generateId(interview.getClass().getSimpleName());
         if (finalId!=null) {
             interview.setId(finalId);
             return interviewRepository.insert(interview);
