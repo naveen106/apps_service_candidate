@@ -1,7 +1,5 @@
 package com.koinworx.candidate.repository;
 
-import com.koinworx.candidate.model.Department;
-import com.koinworx.candidate.model.Designation;
 import com.koinworx.candidate.model.EmploymentStatus;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
