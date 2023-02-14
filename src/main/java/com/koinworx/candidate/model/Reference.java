@@ -11,12 +11,10 @@ import java.time.LocalDate;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Document("Reference")
 public class Reference {
-  @Id
-  private String id;
   private String refCompany;
   private String refName;
+  private String email;  
   private Long refPhone;
   private String refDesignation;
   private Integer createdBy;
