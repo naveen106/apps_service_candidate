@@ -127,7 +127,8 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
     return temp != null && temp.getSubmitted();
   }
   
-  public void addDocuments(CandidateOnboarding co, ArrayList<MultipartFile> docs)throws IOException {
+  @Override
+  public void addDocumentsAndIdentities(CandidateOnboarding co, ArrayList<MultipartFile> docs, ArrayList<MultipartFile> identityFileList)throws IOException {
     if(docs == null)return;
     ArrayList<LoadFile> documents = new ArrayList<>();
     docs.parallelStream().forEach(file->{
@@ -143,6 +144,21 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
       }
     });
     co.setDocuments(documents);
+  
+    ArrayList<LoadFile> identities = new ArrayList<>();
+    identityFileList.parallelStream().forEach(file->{
+      try{
+        LoadFile loadFile = new LoadFile();
+        loadFile.setFileId(fileService.addFile(file));
+        loadFile.setFilename(file.getOriginalFilename());
+        loadFile.setFileType(file.getContentType());
+        loadFile.setDocumentType("Identity"); //we should not use hard coded value, but just using it for now.
+        identities.add(loadFile);
+      }catch(IOException e){
+        throw new RuntimeException("\ncould not add the file.\n",e);
+      }
+    });
+    co.setIdentityProofs(identities);
   }
   
   

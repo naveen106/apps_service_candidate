@@ -16,5 +16,7 @@ public class LoadFile {
 	private String filename;
 	private String fileType;
 	private String fileSize;
+	
+	private  String comments;
 	private byte[] file;
 }

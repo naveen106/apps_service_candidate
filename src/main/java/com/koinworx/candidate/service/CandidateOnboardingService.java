@@ -12,7 +12,7 @@ public interface CandidateOnboardingService {
   CandidateOnboarding save(CandidateOnboarding co, boolean submit);
   boolean alreadyExists(CandidateOnboarding co);
   
-  void addDocuments(CandidateOnboarding co, ArrayList<MultipartFile> files)throws IOException;
+  void addDocumentsAndIdentities(CandidateOnboarding co, ArrayList<MultipartFile> files, ArrayList<MultipartFile> identityFileList)throws IOException;
   
   List<CandidateOnboarding> getAll();
   
