@@ -27,8 +27,10 @@ public class CandidateOnboarding {
   private ArrayList<LoadFile> documents;
   private ArrayList<LoadFile> expCertificates;
   private ArrayList<LoadFile> eduCertificates;
+  private  ArrayList<LoadFile> identityProofs;
   @DBRef  private ArrayList<COExperience> expList;
   @DBRef  private ArrayList<COEducation> eduList;
+  @DBRef private ArrayList<Reference> references;
   private Boolean submitted = false;   //submitted(true) or saved(false)
   private String createdDate;
   private Integer createdBy;
