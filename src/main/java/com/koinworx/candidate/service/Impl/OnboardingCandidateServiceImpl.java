@@ -17,17 +17,14 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
 public class OnboardingCandidateServiceImpl implements OnboardingCandidateService {
 
-    private static class InnerMethods{
+    static class InnerMethods{
     
 //        @Autowired
 //        static GenericModuleRestClient  genericModuleRestClient;
@@ -42,7 +39,7 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
             final String visaApplicationSentId = onboardingCandidate.getVisaApplicationSent()==null ? null : onboardingCandidate.getVisaApplicationSent().getId();
             final String joinedId = onboardingCandidate.getJoined()== null ? null:onboardingCandidate.getJoined().getId();
             final String visaStampingDoneId = onboardingCandidate.getVisaStampingDone()==null ? null : onboardingCandidate.getVisaStampingDone().getId();
-        
+
             onboardingCandidate.setOnboardingStatus(dropDownMap.get(onboardingStatusId));
             onboardingCandidate.setOnboardingEmailSent(dropDownMap.get(emailSentId));
             onboardingCandidate.setOfferLetterStatus(dropDownMap.get(offerLetterStatusId));
@@ -53,7 +50,7 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
             onboardingCandidate.setVisaStampingDone(dropDownMap.get(visaStampingDoneId));
         }
         
-        private static Map<String, DropDown> createDropdownMap(List<DropDown> dropdownList){
+        static Map<String, DropDown> createDropdownMap(List<DropDown> dropdownList){
             Map<String, DropDown> dropDownMap = dropdownList.parallelStream()
                 .collect(Collectors.toMap(DropDown::getId,Function.identity(),(v1,v2)->v1));
             return dropDownMap;
@@ -83,12 +80,12 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
     public OnboardingCandidate getOnboardingCandidateById(String id){
          OnboardingCandidate onboardingCandidate = onboardingCandidateRepository.findByIdAndDeletedFalse(id);
          List<DropDown> dropdownList = genericModuleRestClient.getDropdownList();
-         
+
          if(onboardingCandidate==null || dropdownList==null) return null;
-         
+
          Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap(dropdownList);
          InnerMethods.setDropdowns(onboardingCandidate, dropdownMap);
-        
+
         return onboardingCandidate;
     }
 
@@ -149,12 +146,13 @@ public class OnboardingCandidateServiceImpl implements OnboardingCandidateServic
     
         List<OnboardingCandidate> onboardingCandidates = mongoTemplate.find(query, OnboardingCandidate.class);
         List<DropDown> dropdownList = genericModuleRestClient.getDropdownList();
-    
+
         if(dropdownList == null) return null;
-    
+
         Map<String, DropDown> dropdownMap = InnerMethods.createDropdownMap(dropdownList);
-        
-        onboardingCandidates.parallelStream().forEach(OC -> InnerMethods.setDropdowns(OC,dropdownMap));
+
+          onboardingCandidates.parallelStream().forEach(OC -> InnerMethods.setDropdowns(OC,dropdownMap));
+
         return onboardingCandidates;
     }
     @Override

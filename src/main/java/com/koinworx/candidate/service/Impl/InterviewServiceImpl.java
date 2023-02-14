@@ -39,7 +39,7 @@ public class InterviewServiceImpl implements InterviewService {
             return interviewRepository.insert(interview);
         }
         return null;
-        
+
 //        final String fieldName = interview.getClass().getSimpleName();
 //        ID_Generator id_generator = id_generatorService.findByFieldName(fieldName);
 //

@@ -29,7 +29,7 @@ public class InterviewController {
     public Interview getInterview(@PathVariable("id") String id) {
         return interviewService.getInterview(id);
     }
-    
+
     @PutMapping("/update")
     public Interview updateInterview(@RequestBody Interview interview){
         return interviewService.updateInterview(interview);

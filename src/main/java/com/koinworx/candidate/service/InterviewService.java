@@ -13,6 +13,6 @@ public interface InterviewService {
     public Interview getInterview(String id);
 
     public long getInterviewSequenceNo();
-    
+
     Interview updateInterview(Interview interview);
 }

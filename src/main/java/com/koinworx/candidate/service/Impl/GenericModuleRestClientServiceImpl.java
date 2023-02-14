@@ -6,7 +6,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import java.util.List;
-
 @Service
 public class GenericModuleRestClientServiceImpl implements GenericModuleRestClient {
     private final String baseUrl = "http://koinworxGeneric:8080";
@@ -19,7 +18,7 @@ public class GenericModuleRestClientServiceImpl implements GenericModuleRestClie
                 .bodyToFlux(DropDown.class)
                 .collectList().block();
     }
-    
+
     @Override
     public String generateId(String fieldName){
         return webClient.get()
@@ -28,4 +27,5 @@ public class GenericModuleRestClientServiceImpl implements GenericModuleRestClie
             .bodyToMono(String.class)
             .block();
     }
+
 }

@@ -11,7 +11,8 @@ import java.util.List;
 @Service
 public class RequirementModuleRestClientServiceImpl implements RequirementModuleRestClientService {
   
-  private final String baseUrl = "http://koinworxRequirement:8080";
+ private final String baseUrl = "http://koinworxRequirement:8080";
+
   private final WebClient webClient = WebClient.create(baseUrl);
   
   public List<Requirement> retrieveRequirementsByName(String name){
@@ -54,6 +55,6 @@ public class RequirementModuleRestClientServiceImpl implements RequirementModule
         .flatMapIterable(list -> (List<String>)list)
         .map(o -> o)
         .collectList().block();
-        
+
   }
 }

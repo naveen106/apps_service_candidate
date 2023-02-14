@@ -44,10 +44,10 @@ public class CandidateController {
 	private FileService fileService;
 	@Autowired
 	private MongoTemplate mongoTemplate;
-	
+
 	@Autowired
 	private CandidateRepository candidateRepository;
-	
+
 	@Autowired
 	private GenericModuleRestClient restClient;
 	@PostMapping("/add")
@@ -61,101 +61,101 @@ public class CandidateController {
 		candidateEntity.setCreatedDate(candidateService.getCurrentDate());
 		return candidateService.saveCandidate(candidateEntity);
 	}
-	
+
 	@GetMapping("/list")
 	public List<Candidate> getCandidates() {
 		List<DropDown> dropdownList = restClient.getDropdownList();
-		
-		
+
+
 		Map<String, DropDown> dropdownMap = dropdownList.stream()
 				.collect(Collectors.toMap(DropDown::getId, Function.identity(), (v1, v2) -> v1));
-		
+
 		List<Candidate> canList = candidateService.getCandidate();
-		
+
 		for (Candidate candidate : canList) {
 			List<DropDown> candidateSkills = candidate.getSkills();
-			
+
 			List<DropDown> skills = candidateSkills.stream().map(
 							skill -> dropdownMap.get(skill.getId()))
 					.collect(Collectors.toList());
-			
+
 			candidate.setCountry(dropdownMap.get(candidate.getCountry().getId()));
 			candidate.setCurrency(dropdownMap.get(candidate.getCurrency().getId()));
 			candidate.setSkills(skills);
 		}
-		
+
 		return canList;
 	}
-	
-	
+
+
 	@GetMapping("/{id}")
 	public Candidate getCandidate(@PathVariable("id") String id) {
-		
+
 		List<DropDown> dropdownList = restClient.getDropdownList();
 		Candidate candidate = candidateService.getCandidate(id);
-		
+
 		//map(dropDownId, dropdown obj), //Function.identity() will return dropdown object.
 		Map<String, DropDown> dropdownMap = dropdownList.stream()
 				.collect(Collectors.toMap(DropDown::getId, Function.identity(), (v1, v2) -> v1));
-		
+
 		List<DropDown> candidateSkills = candidate.getSkills();
 		List<DropDown> skills = candidateSkills.stream().map(
 						skill -> dropdownMap.get(skill.getId()))
 				.collect(Collectors.toList());
-		
+
 		candidate.setSkills(skills);
 		candidate.setCountry(dropdownMap.get(candidate.getCountry().getId()));
 		candidate.setCurrency(dropdownMap.get(candidate.getCurrency().getId()));
 		return candidate;
 	}
-	
+
 	@GetMapping("/propose/{candidateId}/{requirementName}")
 	public List<Requirement> getRequirements(@PathVariable("requirementName") String requirementName, @PathVariable("candidateId") String candidateId) {
 		return candidateService.getRequirements(requirementName, candidateId);
 	}
-	
+
 	//to be called by Requirement module webClient.
 	@GetMapping("/getCanByName/{candidateName}")
 	public List<Candidate> getAllCandidates(@PathVariable("candidateName") String candidateName) {
 		return candidateService.getCandidateByFirstName(candidateName);
 	}
-	
+
 	@GetMapping("/search")
 	public ResponseEntity<ErrorDetails> getCandidateName() {
-		
+
 		String errorMessageDescription = "please Enter first letter";
 		ErrorDetails errorDetails = new ErrorDetails(new Date(), errorMessageDescription);
 		return new ResponseEntity<>(errorDetails, HttpStatus.BAD_REQUEST);
-		
+
 	}
 
 //	@GetMapping("/propose/{reqId}/{candidateName}")
 //	public List<Candidate>getNonProposedCandidates(@PathVariable("reqId") String reqId, @PathVariable("candidateName") String candidateName){
 //		return candidateService.getNonProposedCandidates(reqId, candidateName);
 //	}
-	
+
 	@GetMapping("/search/{firstName}")
 	public List<Candidate> getCandidateByFirstName(@PathVariable("firstName") String firstName) {
 		return candidateService.getCandidateByFirstName(firstName);
 	}
-	
+
 	@PutMapping("/update")
 	@ResponseBody
 	public Object updateCandidate(@RequestParam("candidate") String candidate, @RequestParam(value = "file", required = false) MultipartFile file) throws JsonProcessingException {
 		String fileId = "";
-		
+
 		ValidatorFactory factory = Validation.byDefaultProvider().configure().buildValidatorFactory();
 		BeanValidationModule module = new BeanValidationModule(factory);
 		ObjectMapper mapper = new ObjectMapper().registerModule(module);
 		Candidate candidateEntity = mapper.readValue(candidate, Candidate.class);
 		Optional<Candidate> candidateEnt = candidateRepository.findById(candidateEntity.getId());
-		
+
 		if (!candidateEnt.isPresent())
 			return "Candidate not found";
-		
+
 		Candidate canEnt = candidateEnt.get();
 		BeanUtils.copyProperties(candidateEntity, canEnt, "fileId");
-		
+
 		if (file == null) {
 			canEnt.setFileId(candidateEnt.get().getFileId());
 		} else if (!file.isEmpty()) {
@@ -167,10 +167,10 @@ public class CandidateController {
 			canEnt.setFileId(fileId);
 		}
 		return candidateService.updateCandidate(canEnt);
-		
+
 	}
-	
-	
+
+
 	@DeleteMapping("/remove")
 	@ResponseBody
 	public String deleteCandidate(@RequestBody Candidate candidate) {
@@ -179,8 +179,8 @@ public class CandidateController {
 		candidateService.deleteCandidate(candidate);
 		return "Candidate deleted successfully";
 	}
-
-
-
-
+	
+	
+	
+	
 }
