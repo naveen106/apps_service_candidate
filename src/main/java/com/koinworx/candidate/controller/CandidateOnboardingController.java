@@ -52,7 +52,8 @@ public class CandidateOnboardingController {
     @RequestParam("co") String co,
     @RequestParam(value = "expFileList", required = false) ArrayList<MultipartFile> expFileList,
     @RequestParam(value = "eduFileList", required = false) ArrayList<MultipartFile> eduFileList,
-    @RequestParam(value = "docsList", required = false) ArrayList<MultipartFile> docsList
+    @RequestParam(value = "docsList", required = false) ArrayList<MultipartFile> docsList,
+    @RequestParam(value = "identityFileList", required = false) ArrayList<MultipartFile> identityFileList
   )throws IOException {
   
     ValidatorFactory factory = Validation.byDefaultProvider().configure().buildValidatorFactory();
@@ -63,7 +64,7 @@ public class CandidateOnboardingController {
     CandidateOnboarding co2 = mapper.readValue(co, CandidateOnboarding.class);
     //System.out.println("\n\nThis object is in OnboardingController \"co2\":\n"+co2+"\n\n");
     
-    coService.addDocuments(co2, docsList);
+    coService.addDocumentsAndIdentities(co2, docsList, identityFileList);
     coExperienceService.saveExperience(co2, expFileList);
     coEducationService.saveEducation(co2, eduFileList);
     
@@ -79,7 +80,8 @@ public class CandidateOnboardingController {
       @RequestParam("co") String co,
       @RequestParam(value = "expFileList", required = false) ArrayList<MultipartFile> expFileList,
       @RequestParam(value = "eduFileList", required = false) ArrayList<MultipartFile> eduFileList,
-      @RequestParam(value = "docsList", required = false) ArrayList<MultipartFile> docsList
+      @RequestParam(value = "docsList", required = false) ArrayList<MultipartFile> docsList,
+      @RequestParam(value = "identityFileList", required = false) ArrayList<MultipartFile> identityFileList
   )throws IOException{
     
     ValidatorFactory factory = Validation.byDefaultProvider().configure().buildValidatorFactory();
@@ -92,7 +94,7 @@ public class CandidateOnboardingController {
     if(coService.alreadyExists(co2))
       return "Form already submitted.";
       
-    coService.addDocuments(co2, docsList);
+    coService.addDocumentsAndIdentities(co2, docsList, identityFileList);
     coExperienceService.saveExperience(co2, expFileList);
     coEducationService.saveEducation(co2,eduFileList);
   
