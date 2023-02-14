@@ -153,7 +153,7 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
         loadFile.setFilename(file.getOriginalFilename());
         loadFile.setFileType(file.getContentType());
         loadFile.setDocumentType("Identity"); //we should not use hard coded value, but just using it for now.
-        documents.add(loadFile);
+        identities.add(loadFile);
       }catch(IOException e){
         throw new RuntimeException("\ncould not add the file.\n",e);
       }
