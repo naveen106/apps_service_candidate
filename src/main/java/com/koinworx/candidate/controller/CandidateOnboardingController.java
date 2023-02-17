@@ -1,6 +1,7 @@
 package com.koinworx.candidate.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.koinworx.candidate.helper.SuccessResponse;
 import com.koinworx.candidate.model.CandidateOnboarding;
 import com.koinworx.candidate.service.COEducationService;
 import com.koinworx.candidate.service.COExperienceService;
@@ -48,7 +49,7 @@ public class CandidateOnboardingController {
 
 
   @PostMapping("/save")
-  public CandidateOnboarding saveFormData(
+  public SuccessResponse<CandidateOnboarding> saveFormData(
     @RequestParam("co") String co,
     @RequestParam(value = "expFileList", required = false) ArrayList<MultipartFile> expFileList,
     @RequestParam(value = "eduFileList", required = false) ArrayList<MultipartFile> eduFileList,
@@ -68,15 +69,15 @@ public class CandidateOnboardingController {
     coExperienceService.saveExperience(co2, expFileList);
     coEducationService.saveEducation(co2, eduFileList);
     
-    coService.save(co2,false);
-    return co2;
+    return coService.save(co2,false);
+    
   }
   
   
   
   @PostMapping("/submit")
   @ResponseBody
-  public Object submitFormData(
+  public SuccessResponse<CandidateOnboarding> submitFormData(
       @RequestParam("co") String co,
       @RequestParam(value = "expFileList", required = false) ArrayList<MultipartFile> expFileList,
       @RequestParam(value = "eduFileList", required = false) ArrayList<MultipartFile> eduFileList,
@@ -91,19 +92,22 @@ public class CandidateOnboardingController {
     //making object of the provided string 'co'
     CandidateOnboarding co2 = mapper.readValue(co, CandidateOnboarding.class);
     
-    if(coService.alreadyExists(co2))
-      return "Form already submitted.";
+    if(coService.alreadyExists(co2)) {
+      SuccessResponse<CandidateOnboarding>response = new SuccessResponse<>();
+      response.setResponseMessage("Form already submitted.");
+      return response;
+    }
       
     coService.addDocumentsAndIdentities(co2, docsList, identityFileList);
     coExperienceService.saveExperience(co2, expFileList);
     coEducationService.saveEducation(co2,eduFileList);
   
-    coService.save(co2, true); //submit = true
+    return coService.save(co2, true); //submit = true
     
-    if(co2.getSubmitted())
-      return "Form submitted successfully!";
-    
-    return "Something went wrong, please try again.";
+//    if(co2.getSubmitted())
+//      return "Form submitted successfully!";
+//
+//    return "Something went wrong, please try again.";
   }
 
 }
