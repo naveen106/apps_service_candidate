@@ -2,6 +2,7 @@ package com.koinworx.candidate.repository;
 
 import com.koinworx.candidate.model.EmploymentStatus;
 import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.mongodb.repository.Query;
 
 import java.util.List;
 

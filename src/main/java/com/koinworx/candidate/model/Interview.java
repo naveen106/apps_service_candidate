@@ -17,6 +17,7 @@ public class Interview {
 
     @Id
     private String id;
+    private String proposeCandidateId;
     private String candidateId;
     private String requirementId;
     private LocalDateTime interviewDateTime;
