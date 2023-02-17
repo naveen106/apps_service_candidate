@@ -9,6 +9,7 @@ import java.util.List;
 @Service
 public class GenericModuleRestClientServiceImpl implements GenericModuleRestClient {
     private final String baseUrl = "http://koinworxGeneric:8080";
+
     private final WebClient webClient = WebClient.create(baseUrl);
     @Override
     public List<DropDown> getDropdownList() {
