@@ -81,17 +81,22 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
 //
 //    coRepo.save(co);
 //    return co;
-    
+
     if(co2 == null && setId(co)){
         if(submit)
           co.setSubmitted(true);
         coRepo.save(co);
         return co;
     }
+    assert co2 != null;
+    if(co2.getSubmitted()){
+      return null;
+    }
     return null;
+
     
   }
-  
+
   
   private boolean setId(CandidateOnboarding co){
 //    final long idsuffix = getCandidateOnboardingSequenceNo();
