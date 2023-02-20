@@ -30,22 +30,6 @@ public class EmpAddressServiceImpl implements EmpAddressService {
     @Autowired
     MongoOperations mongoOperations;
 
-//    @Override
-//    public void saveAddress(EmployeeDetails employeeDetails) {
-//        List<EmpAddress> empAddresses = employeeDetails.getEmpAddress();
-//        empAddresses.stream()
-//                .filter(empAdd -> empAdd.getId() == null || !empAddressRepository.findById(empAdd.getId()).isPresent())
-//                .forEach(this::setIdAndSave);
-//        employeeDetails.setEmpAddress(empAddresses); //set saved educations
-//    }
-//    private EmpAddress setIdAndSave(EmpAddress empAddress){
-//        final String finalId = genericModuleRestClientService.generateId(empAddress.getClass().getSimpleName());
-//        if (finalId!=null) {
-//            empAddress.setId(finalId);
-//            return empAddressRepository.insert(empAddress);
-//        }
-//        return null;
-//    }
 
     @Override
     public EmpAddress saveEmpAddress(EmpAddress empAddress) {
