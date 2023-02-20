@@ -2,6 +2,7 @@ package com.koinworx.candidate.service.Impl;
 
 import com.koinworx.candidate.config.Constants;
 import com.koinworx.candidate.helper.LoadFile;
+import com.koinworx.candidate.helper.SuccessResponse;
 import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.CandidateOnboardingRepository;
 import com.koinworx.candidate.service.CandidateOnboardingService;
@@ -68,7 +69,7 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
   }
   
   @Override
-  public CandidateOnboarding save(CandidateOnboarding co, boolean submit) {
+  public SuccessResponse save(CandidateOnboarding co, boolean submit) {
     CandidateOnboarding co2 = coRepo.findByIdAndDeletedFalse(co.getId());
     
     //if there is no document in db, set new id.
@@ -81,20 +82,43 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
 //
 //    coRepo.save(co);
 //    return co;
-
-    if(co2 == null && setId(co)){
-        if(submit)
-          co.setSubmitted(true);
-        coRepo.save(co);
-        return co;
-    }
-    assert co2 != null;
-    if(co2.getSubmitted()){
-      return null;
-    }
-    return null;
-
     
+    SuccessResponse<CandidateOnboarding> successResponse = new SuccessResponse<>();
+    
+    if(co2!=null ){
+      
+      if(co2.getSubmitted()){
+        successResponse.setResponseMessage("Form already submitted.");
+        return successResponse;
+      }
+      
+      if(submit)  //if request is for submit
+        co.setSubmitted(true); //set submitted to true.
+      
+      successResponse.setResponseValue(coRepo.save(co));
+      successResponse.setResponseMessage("Form saved.");
+      return successResponse;
+    }
+    
+    setId(co);
+    successResponse.setResponseValue(coRepo.save(co));
+    successResponse.setResponseMessage("Form saved.");
+    return successResponse;
+    
+//
+//    if(co.getId()==null && setId(co)){
+//        if(submit)
+//          co.setSubmitted(true);
+//        coRepo.save(co);
+//        return co;
+//    }
+//    else {
+//      if(!co2.getSubmitted())
+//        co.s
+//      coRepo.save(co);
+//    }
+//
+  
   }
 
   
@@ -127,9 +151,8 @@ public class CandidateOnboardingServiceImpl implements CandidateOnboardingServic
   }
   
   public boolean alreadyExists(CandidateOnboarding co){
-    Query query = new Query(Criteria.where("id").is(co.getId()));
-    CandidateOnboarding temp = mongoTemplate.findOne(query, CandidateOnboarding.class);
-    return temp != null && temp.getSubmitted();
+    CandidateOnboarding candidateOnboarding = coRepo.findByIdAndDeletedFalse(co.getId());
+    return candidateOnboarding != null && candidateOnboarding.getSubmitted();
   }
   
   @Override

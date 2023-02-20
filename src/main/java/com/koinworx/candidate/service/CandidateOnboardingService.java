@@ -1,5 +1,6 @@
 package com.koinworx.candidate.service;
 
+import com.koinworx.candidate.helper.SuccessResponse;
 import com.koinworx.candidate.model.CandidateOnboarding;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -9,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 public interface CandidateOnboardingService {
-  CandidateOnboarding save(CandidateOnboarding co, boolean submit);
+  SuccessResponse<CandidateOnboarding> save(CandidateOnboarding co, boolean submit);
   boolean alreadyExists(CandidateOnboarding co);
   
   void addDocumentsAndIdentities(CandidateOnboarding co, ArrayList<MultipartFile> files, ArrayList<MultipartFile> identityFileList)throws IOException;
