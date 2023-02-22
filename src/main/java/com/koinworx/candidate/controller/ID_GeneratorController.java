@@ -15,10 +15,10 @@ import java.util.Set;
 
 @CrossOrigin(origins = {"http://localhost:3000", "http://localhost:3001", "http://localhost:3002", "http://localhost:3003"})
 @RestController
-@RequestMapping("/idSequence")
+@RequestMapping("/candidate/idSequence")
 public class ID_GeneratorController {
 
-  @GetMapping("/candidate/getFieldNames")
+  @GetMapping("/getFieldNames")
   public Set<String> getAllFieldNames() {
       ClassPathScanningCandidateComponentProvider provider = new ClassPathScanningCandidateComponentProvider(false);
       provider.addIncludeFilter(new AssignableTypeFilter(Object.class));

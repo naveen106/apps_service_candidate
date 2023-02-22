@@ -1,10 +1,7 @@
 package com.koinworx.candidate.controller;
 
-import com.koinworx.candidate.model.EmpAddress;
 import com.koinworx.candidate.model.EmpEmergencyContact;
-import com.koinworx.candidate.repository.EmpAddressRepository;
 import com.koinworx.candidate.repository.EmpEmgContRepository;
-import com.koinworx.candidate.service.EmpAddressService;
 import com.koinworx.candidate.service.EmpEmgContService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -15,7 +12,7 @@ import java.util.List;
 
 @RestController
 @CrossOrigin(origins = {"http://localhost:3000","http://localhost:3001","http://localhost:3002","http://localhost:3003"})
-@RequestMapping("/empEmgCont")
+@RequestMapping("/candidate/empEmgCont")
 public class EmpEmgContController {
         @Autowired
         private EmpEmgContService empEmgContService;

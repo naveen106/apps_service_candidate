@@ -21,7 +21,7 @@ import java.util.Map;
 
 @RestController
 @CrossOrigin(origins = {"http://localhost:3000", "http://localhost:3001", "http://localhost:3002", "http://localhost:3003"})
-@RequestMapping(value = "candidate/onboarding")
+@RequestMapping(value = "/candidate/onboarding")
 public class CandidateOnboardingController {
   
   @Autowired CandidateOnboardingService coService;
