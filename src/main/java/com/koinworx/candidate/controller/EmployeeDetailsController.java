@@ -16,24 +16,14 @@ import java.util.List;
 public class EmployeeDetailsController {
 
     @Autowired
-    EmployeeDetailRepository employeeDetailRepository;
-    @Autowired
     EmployeeDetailService employeeDetailService;
-    @Autowired
-    EmpAddressService empAddressService;
 
-    @PostMapping("/add")
+    @PostMapping("/addOrUpdate")
     public EmployeeDetails addOrUpdateEmpDetail(@Valid @RequestBody EmployeeDetails employeeDetails) throws IOException {
         employeeDetails.setCreatedDate(employeeDetailService.getCurrentDate());
         return employeeDetailService.addOrUpdateEmpDetail(employeeDetails);
 
     }
-    @GetMapping("/getById/{id}")
-    public EmployeeDetails getEmpDetailById(@PathVariable("id") String id) {
-
-        return employeeDetailRepository.findByIdAndDeletedFalse(id);
-    }
-
     @GetMapping("/list")
     public List<EmployeeDetails> getEmpDetail() {return employeeDetailService.getEmpDetail();}
 
@@ -41,19 +31,19 @@ public class EmployeeDetailsController {
     public EmployeeDetails getEmpDetail(@PathVariable("id") String id) {
         return employeeDetailService.getEmpDetail(id);
     }
-    @PutMapping("/update")
-    @ResponseBody
-    public String updateEmpDetail(@RequestBody EmployeeDetails employeeDetails) {
-        if (employeeDetails == null) {
-            return "Employee Details can not be null";
-        }
-        if (employeeDetails.getId() == null) {
-            return "Employee Detail id can not be null";
-        }
-        employeeDetailService.updateEmpDetail(employeeDetails);
-        return "Employee Detail updated successfully";
-
-    }
+//    @PutMapping("/update")
+//    @ResponseBody
+//    public String updateEmpDetail(@RequestBody EmployeeDetails employeeDetails) {
+//        if (employeeDetails == null) {
+//            return "Employee Details can not be null";
+//        }
+//        if (employeeDetails.getId() == null) {
+//            return "Employee Detail id can not be null";
+//        }
+//        employeeDetailService.updateEmpDetail(employeeDetails);
+//        return "Employee Detail updated successfully";
+//
+//    }
     @DeleteMapping("/delete")
     @ResponseBody
     public String deleteEmpDetail(@RequestBody EmployeeDetails employeeDetails){
