@@ -23,7 +23,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping("/files_category")
+@RequestMapping("/candidate/files_category")
 public class FilesCategoryController {
 
     @Autowired
