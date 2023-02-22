@@ -24,7 +24,9 @@ public class Employee {
     private String firstName;
     private String lastName;
     private String joiningDate;
+    @DBRef
     private EmploymentStatus status;
+    @DBRef
     private EmploymentType employmentType;
     private String createdDate;
     private Integer createdBy;

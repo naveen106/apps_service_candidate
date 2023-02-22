@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.*;
@@ -19,7 +20,9 @@ public class EmployeeDetails {
     private String firstName;
     private String lastName;
     private String joiningDate;
+    @DBRef
     private EmploymentStatus status;
+    @DBRef
     private EmploymentType employmentType;
     private List<EmpAddress> empAddress;
     private List<EmpEmergencyContact> empEmergencyContact;
