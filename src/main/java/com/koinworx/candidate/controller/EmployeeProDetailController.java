@@ -11,7 +11,7 @@ import java.util.List;
 
 @RestController
 @CrossOrigin(origins = {"http://localhost:3000","http://localhost:3001","http://localhost:3002","http://localhost:3003"})
-@RequestMapping("/empProDetail")
+@RequestMapping("/candidate/empProDetail")
 public class EmployeeProDetailController {
     @Autowired
     private EmpProfDetailService empProfDetailService;

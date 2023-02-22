@@ -12,7 +12,7 @@ import java.io.IOException;
 import java.util.List;
 @RestController
 @CrossOrigin(origins = {"http://localhost:3000","http://localhost:3001","http://localhost:3002","http://localhost:3003"})
-@RequestMapping("/employeeDetails")
+@RequestMapping("/candidate/employeeDetails")
 public class EmployeeDetailsController {
 
     @Autowired
