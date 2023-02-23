@@ -19,7 +19,9 @@ public class EmpProfessionalDetails {
     @Id
     private String id;
     private String effectiveDate;
+    @DBRef
     private Department department;
+    @DBRef
     private Designation designation;
     private String salary;
     private DropDown currency;

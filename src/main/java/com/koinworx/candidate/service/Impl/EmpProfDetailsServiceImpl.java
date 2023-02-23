@@ -6,6 +6,7 @@ import com.koinworx.candidate.service.EmpProfDetailService;
 import com.koinworx.candidate.service.GenericModuleRestClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoOperations;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
@@ -21,6 +22,8 @@ public class EmpProfDetailsServiceImpl implements EmpProfDetailService {
 
     @Autowired
     MongoOperations mongoOperations;
+    @Autowired
+    MongoTemplate mongoTemplate;
     @Autowired
     EmpProfessionalRepository empProfessionalRepository;
     @Autowired
@@ -39,7 +42,7 @@ public class EmpProfDetailsServiceImpl implements EmpProfDetailService {
     @Override
     public List<EmpProfessionalDetails> getEmpProDetail() {
         Query query = new Query(Criteria.where("deleted").is(false));
-        List<EmpProfessionalDetails> empProfessionalDetailsList = mongoOperations.find(query, EmpProfessionalDetails.class);
+        List<EmpProfessionalDetails> empProfessionalDetailsList = mongoTemplate.find(query, EmpProfessionalDetails.class);
         return empProfessionalDetailsList;
     }
 

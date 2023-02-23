@@ -14,7 +14,7 @@ public class GenericModuleRestClientServiceImpl implements GenericModuleRestClie
     @Override
     public List<DropDown> getDropdownList() {
         return webClient.get()
-                .uri("/dropdown/list")
+                .uri("/generic/dropdown/list")
                 .retrieve()
                 .bodyToFlux(DropDown.class)
                 .collectList().block();
@@ -23,7 +23,7 @@ public class GenericModuleRestClientServiceImpl implements GenericModuleRestClie
     @Override
     public String generateId(String fieldName){
         return webClient.get()
-            .uri("/idSequence/generateId/{fieldName}",fieldName)
+            .uri("/generic/idSequence/generateId/{fieldName}",fieldName)
             .retrieve()
             .bodyToMono(String.class)
             .block();
