@@ -49,7 +49,7 @@ public class RequirementModuleRestClientServiceImpl implements RequirementModule
   @Override
   public List<String> getModelPackageClassesList() {
     return webClient.get()
-        .uri("/idSequence/requirement/getFieldNames")
+        .uri("/requirement/idSequence/getFieldNames")
         .retrieve()
         .bodyToMono(List.class)
         .flatMapIterable(list -> (List<String>)list)
