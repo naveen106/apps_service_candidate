@@ -51,13 +51,15 @@ public class CandidateController {
 	@Autowired
 	private GenericModuleRestClient restClient;
 	@PostMapping("/add")
-	public Candidate saveCandidate(@RequestParam("candidate") String candidate, @RequestParam("file") MultipartFile file) throws IOException {
+	public Candidate saveCandidate(@RequestParam("candidate") String candidate, @RequestParam(value = "file", required = false) MultipartFile file) throws IOException {
 		ValidatorFactory factory = Validation.byDefaultProvider().configure().buildValidatorFactory();
 		BeanValidationModule module = new BeanValidationModule(factory);
 		ObjectMapper mapper = new ObjectMapper().registerModule(module);
 		Candidate candidateEntity = mapper.readValue(candidate, Candidate.class);
-		String fileId = fileService.addFile(file);
-		candidateEntity.setFileId(fileId);
+		if(file != null) {
+			String fileId = fileService.addFile(file);
+			candidateEntity.setFileId(fileId);
+		}
 		candidateEntity.setCreatedDate(candidateService.getCurrentDate());
 		return candidateService.saveCandidate(candidateEntity);
 	}
