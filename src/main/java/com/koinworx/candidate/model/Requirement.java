@@ -33,7 +33,7 @@ public class Requirement {
     private DropDown status;
     private String owner;
     private LoadFile jobDescription;
-    private LocalDate createdDate;
+    private String createdDate;
     private Integer createdBy;
     private String updatedDate;
     private Integer updatedBy;
