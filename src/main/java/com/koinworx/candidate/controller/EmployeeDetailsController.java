@@ -1,8 +1,6 @@
 package com.koinworx.candidate.controller;
 
 import com.koinworx.candidate.model.EmployeeDetails;
-import com.koinworx.candidate.repository.EmployeeDetailRepository;
-import com.koinworx.candidate.service.EmpAddressService;
 import com.koinworx.candidate.service.EmployeeDetailService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -31,19 +29,10 @@ public class EmployeeDetailsController {
     public EmployeeDetails getEmpDetail(@PathVariable("id") String id) {
         return employeeDetailService.getEmpDetail(id);
     }
-//    @PutMapping("/update")
-//    @ResponseBody
-//    public String updateEmpDetail(@RequestBody EmployeeDetails employeeDetails) {
-//        if (employeeDetails == null) {
-//            return "Employee Details can not be null";
-//        }
-//        if (employeeDetails.getId() == null) {
-//            return "Employee Detail id can not be null";
-//        }
-//        employeeDetailService.updateEmpDetail(employeeDetails);
-//        return "Employee Detail updated successfully";
-//
-//    }
+    @GetMapping("getByEmpId/{employeeId}")
+    public List<EmployeeDetails> getEmpDetailEmpId(@PathVariable("employeeId") String employeeId) {
+        return employeeDetailService.getEmpDetailEmpId(employeeId);
+    }
     @DeleteMapping("/delete")
     @ResponseBody
     public String deleteEmpDetail(@RequestBody EmployeeDetails employeeDetails){

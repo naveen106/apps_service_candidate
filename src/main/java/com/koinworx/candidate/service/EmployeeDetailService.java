@@ -16,4 +16,5 @@ public interface EmployeeDetailService {
         public String getCurrentDate();
         public void updateEmpDetail(EmployeeDetails employeeDetails);
        public void deleteEmpDetail(EmployeeDetails employeeDetails);
+       public List<EmployeeDetails> getEmpDetailEmpId(String employeeId);
 }
