@@ -1,9 +1,6 @@
 package com.koinworx.candidate.service.Impl;
 
-import com.koinworx.candidate.model.EmpAddress;
-import com.koinworx.candidate.model.EmpEmergencyContact;
-import com.koinworx.candidate.model.EmpProfessionalDetails;
-import com.koinworx.candidate.model.EmployeeDetails;
+import com.koinworx.candidate.model.*;
 import com.koinworx.candidate.repository.EmpAddressRepository;
 import com.koinworx.candidate.repository.EmployeeDetailRepository;
 import com.koinworx.candidate.service.EmployeeDetailService;
@@ -98,6 +95,22 @@ public class EmployeeDetailsServiceImpl implements EmployeeDetailService {
                 return employeeDetails;
         }
         return null;
+    }
+    @Override
+    public List<EmployeeDetails> getEmpDetailEmpId(String employeeId) {
+//        Optional<EmployeeDetails> findById = employeeDetailRepository.findById(employeeId);
+//
+//        if (findById.isPresent()) {
+//            EmployeeDetails employeeDetails = findById.get();
+//            if (employeeDetails.getDeleted()==false)
+//                return employeeDetails;
+//        }
+//        return null;
+        Criteria criteria1=Criteria.where("employeeId").regex(employeeId);
+        Criteria criteria2 = Criteria.where("deleted").is(false);
+        Criteria criteria = new Criteria().andOperator(criteria1,criteria2);
+        Query query = new Query(criteria);
+        return mongoOperations.find(query, EmployeeDetails.class);
     }
 
     @Override
