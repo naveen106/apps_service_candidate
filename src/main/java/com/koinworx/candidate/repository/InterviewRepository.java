@@ -8,4 +8,6 @@ import java.util.List;
 public interface InterviewRepository extends MongoRepository<Interview,String> {
   List<Interview> findByDeletedFalse();
   Interview findByIdAndDeletedFalse(String id);
+  
+  List<Interview> findByCandidateIdAndDeletedFalse(String id);
 }

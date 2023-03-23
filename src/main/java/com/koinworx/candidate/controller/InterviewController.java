@@ -1,6 +1,7 @@
 package com.koinworx.candidate.controller;
 
 import com.koinworx.candidate.model.Interview;
+import com.koinworx.candidate.repository.InterviewRepository;
 import com.koinworx.candidate.service.InterviewService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -14,6 +15,9 @@ public class InterviewController {
 
     @Autowired
     private InterviewService interviewService;
+    
+    @Autowired
+    InterviewRepository interviewRepository;
 
     @PostMapping("/add")
     public Interview saveInterview(@Valid @RequestBody Interview interview){
@@ -30,6 +34,11 @@ public class InterviewController {
         return interviewService.getInterview(id);
     }
 
+    @GetMapping("/candidateId/{id}")
+    public List<Interview> getByCandidateId(@PathVariable("id") String id){
+        return interviewRepository.findByCandidateIdAndDeletedFalse(id);
+    }
+    
     @PutMapping("/update")
     public Interview updateInterview(@RequestBody Interview interview){
         return interviewService.updateInterview(interview);
