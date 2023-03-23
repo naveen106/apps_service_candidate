@@ -152,6 +152,15 @@ public class EmployeeServiceImpl implements EmployeeService {
         }
         return employees;
     }
+    @Override
+    public Employee getEmployeeSeqId(Employee employee){
+        final String id = genericModuleRestClient.generateId(employee.getClass().getSimpleName());
+        if(id!=null) {
+            employee.setId(id);
+        }
+        return employeeRepository.insert(employee);
+    }
+
 }
 
 

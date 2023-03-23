@@ -14,4 +14,5 @@ public interface EmployeeService {
    List<Employee> getEmployee();
    public Employee getEmployee(String id);
    List<Employee> search(String id, String firstName, String lastName, String joiningDate,String status,String employmentType);
+    Employee getEmployeeSeqId(Employee employee);
 }
