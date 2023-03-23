@@ -70,6 +70,10 @@ public class EmployeeController {
 
         return employeeService.search(id, firstName, lastName, joiningDate, status,employmentType);
     }
+    @GetMapping("/getSeqId")
+    public Employee getEmployeeSeqId(Employee employee){
+        return employeeService.getEmployeeSeqId(employee);
+    }
 
 
 }
