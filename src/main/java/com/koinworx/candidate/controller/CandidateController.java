@@ -56,6 +56,8 @@ public class CandidateController {
 		BeanValidationModule module = new BeanValidationModule(factory);
 		ObjectMapper mapper = new ObjectMapper().registerModule(module);
 		Candidate candidateEntity = mapper.readValue(candidate, Candidate.class);
+		if (candidateEntity.getEmail() == null || candidateEntity.getEmail().trim().isEmpty()) {
+			candidateEntity.setEmail(null); }
 		if(file != null) {
 			String fileId = fileService.addFile(file);
 			candidateEntity.setFileId(fileId);
